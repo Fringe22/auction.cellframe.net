@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="style.js">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+    <title>Cellframe</title>
+</head>
+<body>
+    <div class="all">
+        <div class="background">
+            <div class="header flex">
+                <div class="icon">
+                    <a href="https://nicepage.com"><img src="images/cellframe-logo-dashboard.svg" alt=""></a>
+                </div>
+
+
+                <div class="auctions flex desctop">
+                    <div class="header-hrefs" id="headersID" style="opacity: 0;">
+                        <a class="header-href" id="">auctions</a>
+                        <a class="header-href" id="header-href2">sometitle1</a>
+                        <a class="header-href" id="header-href3">sometitle2</a>
+                        <a class="header-href" id="header-href4">sometitle3</a>
+                        <a class="header-href" id="header-href5">sometitle4</a>
+                    </div>
+                    <div class="nav-icon" id="nav-icon1">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+
+                <div class="auctions mobile">
+                    <div class="nav-icon accordion-menu" id="nav-icon1-mobile">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-hrefs-mobile auctions mobile panel" id="headersID-mobile" style="opacity: 0;">
+              <a class="header-href" id="">auctions</a>
+              <a class="header-href" id="header-href2">sometitle1</a>
+              <a class="header-href" id="header-href3">sometitle2</a>
+              <a class="header-href" id="header-href4">sometitle3</a>
+              <a class="header-href" id="header-href5">sometitle4</a>
+          </div>
+
+
+
+
+
+            
+            <div class="width pk none">
+                <div class="menu-button flex">
+                    <a class="button classes button1" id="button1" onclick="(document.getElementById('applicantsID').style.display='block');(document.getElementById('latestID').style.display='none');">APPLICANTS</a>
+                    <a class="button classes" id="button2" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='block');">LATEST</a>
+                    <a class="button classes" id="button3" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">ACTIVE</a>
+                    <a class="button classes" id="button4" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">FUTURE</a>
+                    <a class="button classes" id="button5" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">WINNERS</a>
+                </div>
+                <div class="white-area">
+                    <div class="applicants" id="applicantsID">
+                    <div class="texts">
+                        <div class="flex">
+                            <div class="top-text-first">
+                                <div class="high-text">First</div>
+                                <div class="bottom-text">1</div>
+                            </div>
+                            <div class="top-text-last">
+                                <div class="high-text">Last</div>
+                                <div class="bottom-text">8</div>
+                            </div>
+                            <div class="top-text-total">
+                                <div class="high-text">Total</div>
+                                <div class="bottom-text">1,700,000 UNIT</div>
+                            </div>
+                            <div class="top-href">
+                                <div class="bid-button bid pk-bid" onclick="swa()"><a>+ Bid</a></div>
+                            </div>
+                        </div>
+                        <div class="bid-button bid mobile-bid"><a onclick="swa()">+ Bid</a></div>
+                    </div>
+                    <div class="wrapper">
+
+                      <div class="table">
+
+                        <div class="row header">
+                          <div class="cell">
+                            Latest bidds
+                          </div>
+                          <div class="cell">
+                            Bidder
+                          </div>
+                          <div class="cell">
+                            Crowdloan
+                          </div>
+                          <div class="cell">
+                            Leases
+                          </div>
+                          <div class="cell">
+                            Value
+                          </div>
+                        </div>
+
+                        <div class="row">
+                          <div class="cell latest-bidds" data-title="Latest-bidds">
+                            2,002
+                          </div>
+                          <div class="cell bidder" data-title="Bidder">
+                            NAME 1
+                          </div>
+                          <div class="cell crownloan" data-title="Crowdloan">
+                            No
+                          </div>
+                          <div class="cell leases" data-title="Leases">
+                            1-2
+                          </div>
+                          <div class="cell value" data-title="Value">
+                            100.000 UNIT
+                          </div>
+                        </div>
+
+                        <div class="row">
+                          <div class="cell latest-bidds" data-title="Latest-bidds">
+                            2,002
+                          </div>
+                          <div class="cell bidder" data-title="Bidder">
+                            NAME 1
+                          </div>
+                          <div class="cell crownloan" data-title="Crowdloan">
+                            No
+                          </div>
+                          <div class="cell leases" data-title="Leases">
+                            1-2
+                          </div>
+                          <div class="cell value" data-title="Value">
+                            100.000 UNIT
+                          </div>
+                        </div>
+
+                      </div>
+
+                    </div>
+                </div>
+                <div class="latest" id="latestID">
+                    <div class="latest-text">Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. <br><br>
+
+                        Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. </div>
+                </div>
+                </div>
+                <div class="footer">
+                </div>
+            </div>
+            
+
+
+
+
+
+
+
+
+
+            <div class="width mobile2">
+              <div class="menu-button flex">
+                  <a class="button classes button1 accordion" id="button1" onclick="(document.getElementById('applicantsID').style.display='block');(document.getElementById('latestID').style.display='none');">APPLICANTS</a>
+                  <div class="white-area panel">
+                    <div class="applicants" id="applicantsID">
+                    <div class="texts">
+                        <div class="flex">
+                            <div class="top-text-first">
+                                <div class="high-text">First</div>
+                                <div class="bottom-text">1</div>
+                            </div>
+                            <div class="top-text-last">
+                                <div class="high-text">Last</div>
+                                <div class="bottom-text">8</div>
+                            </div>
+                            <div class="top-text-total">
+                                <div class="high-text">Total</div>
+                                <div class="bottom-text">1,700,000 UNIT</div>
+                            </div>
+                            <div class="top-href">
+                                <div class="bid-button bid pk-bid"><a onclick="swa()">+ Bid</a></div>
+                            </div>
+                        </div>
+                        <div class="bid-button bid mobile-bid"onclick="swa()"><div class="bid-text">+ Bid</div></div>
+                    </div>
+                    <div class="wrapper">
+  
+                      <div class="table">
+  
+                        <div class="row header">
+                          <div class="cell">
+                            Latest bidds
+                          </div>
+                          <div class="cell">
+                            Bidder
+                          </div>
+                          <div class="cell">
+                            Crowdloan
+                          </div>
+                          <div class="cell">
+                            Leases
+                          </div>
+                          <div class="cell">
+                            Value
+                          </div>
+                        </div>
+  
+                        <div class="row">
+                          <div class="cell latest-bidds" data-title="Latest-bidds">
+                            2,002
+                          </div>
+                          <div class="cell bidder" data-title="Bidder">
+                            NAME 1
+                          </div>
+                          <div class="cell crownloan" data-title="Crowdloan">
+                            No
+                          </div>
+                          <div class="cell leases" data-title="Leases">
+                            1-2
+                          </div>
+                          <div class="cell value" data-title="Value">
+                            100.000 UNIT
+                          </div>
+                        </div>
+  
+                        <div class="row">
+                          <div class="cell latest-bidds" data-title="Latest-bidds">
+                            2,002
+                          </div>
+                          <div class="cell bidder" data-title="Bidder">
+                            NAME 1
+                          </div>
+                          <div class="cell crownloan" data-title="Crowdloan">
+                            No
+                          </div>
+                          <div class="cell leases" data-title="Leases">
+                            1-2
+                          </div>
+                          <div class="cell value" data-title="Value">
+                            100.000 UNIT
+                          </div>
+                        </div>
+  
+                      </div>
+  
+                    </div>
+                </div>
+  
+                </div>   
+                  <a class="button classes accordion" id="button2" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='block');">LATEST</a>
+                  <div class="latest panel" id="latestID">
+                    <div class="latest-text">Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. <br><br>
+  
+                        Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. </div>
+                </div>
+                  <a class="button classes accordion" id="button3" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">ACTIVE</a>
+                  <div class="panel">some text</div>
+                  <a class="button classes accordion" id="button4" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">FUTURE</a>
+                  <div class="panel">some text</div>
+                  <a class="button classes accordion" id="button5" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">WINNERS</a>
+                  <div class="panel">some text</div>
+                </div>
+
+              <div class="footer-mobile">
+              </div>
+          </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </div>
+        <div id="overlay">
+            <div class="popup">
+              <button class="close" title="Закрыть окно" onclick="swa2()"></button>
+              <div class="zatemnenie"><window> <a class="close_window"></a>
+
+                <form method="post">
+
+                <input name="name" type="" placeholder="Adress">
+
+                <input name="email" type="" placeholder="Name">
+
+                <input name="submit" type="submit" value ="Input">
+
+                </form>
+            </div>
+          </div>
+    </div>
+</body>
+</html>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+<script>
+     $('a.button').on('click', function(){
+    $('a.button').removeClass('active');
+    $('a.button').removeClass('button1');
+    $('a.button').removeClass('hover');
+    $('a.button').addClass('classes');
+    $(this).removeClass('classes');
+    $(this).addClass('active');
+});
+$(function() {
+    $('#nav-icon1').click(function(){
+        $(this).toggleClass('open');
+    });
+});
+$(function() {
+    $('#nav-icon1-mobile').click(function(){
+        $(this).toggleClass('open');
+    });
+});
+
+
+document.getElementById('nav-icon1').addEventListener("click", hiddenCloseclick);
+	function hiddenCloseclick() {
+	let x = document.getElementById('headersID');
+      if (x.style.opacity == "0"){
+	  x.style.opacity = "1";
+	  } else {
+	 x.style.opacity = "0"}
+    };
+
+
+document.getElementById('nav-icon1-mobile').addEventListener("click", hiddenCloseclick2);
+function hiddenCloseclick2() {
+let y = document.getElementById('headersID-mobile');
+    if (y.style.opacity == "0"){
+    y.style.opacity = "1";
+    } else {
+    y.style.opacity = "0"}
+};
+
+
+var b = document.getElementById('overlay');
+function swa(){
+	b.style.visibility = 'visible';
+	b.style.opacity = '1';
+	b.style.transition = 'all 0.7s ease-out 0s';
+}
+function swa2(){
+	b.style.visibility = 'hidden';
+	b.style.opacity = '0';
+}
+
+
+var acc = document.getElementsByClassName("accordion-menu");
+var i;
+
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+
+    var panel = document.getElementById('headersID-mobile');;
+    if (panel.style.maxHeight) {
+      panel.style.maxHeight = null;
+    } else {
+      panel.style.maxHeight = panel.scrollHeight + "px";
+    } 
+  });
+}
+
+var acc = document.getElementsByClassName("accordion");
+var i;
+
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var panel = this.nextElementSibling;
+    if (panel.style.maxHeight) {
+      panel.style.maxHeight = null;
+    } else {
+      panel.style.maxHeight = panel.scrollHeight + "px";
+    } 
+  });
+}
+
+</script>
