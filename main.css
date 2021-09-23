@@ -142,7 +142,7 @@ a {
 }
 a.button {
     width: 100px;
-    background-color: rgba(213, 31, 93, 0.7);
+    background-color: #2d176a;
     display: inline-block;
     color: #fff;
     font-weight: 500;
