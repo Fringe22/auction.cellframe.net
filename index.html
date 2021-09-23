@@ -30,112 +30,147 @@
                 </div>
             </div>
 
-            <div class="content">
-
-                <div class="menu-button flex">
-                    <a class="auction-tab tab button1" id="button1" onclick="(document.getElementById('applicantsID').style.display='block');(document.getElementById('latestID').style.display='none');">APPLICANTS</a>
-                    <a class="auction-tab tab" id="button2" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='block');">LATEST</a>
-                    <a class="auction-tab tab" id="button3" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">ACTIVE</a>
-                    <a class="auction-tab tab" id="button4" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">FUTURE</a>
-                    <a class="auction-tab tab" id="button5" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">WINNERS</a>
-                </div>
-                <div class="white-area">
-                    <div class="applicants" id="applicantsID">
-                    <div class="auction-info">
-                        <div class="info">
-                            <div class="indicator">
-                                <div class="high-text">First</div>
-                                <div class="bottom-text">1</div>
-                            </div>
-                            <div class="indicator">
-                                <div class="high-text">Last</div>
-                                <div class="bottom-text">8</div>
-                            </div>
-                            <div class="indicator">
-                                <div class="high-text">Total</div>
-                                <div class="bottom-text">1,700,000 UNIT</div>
-                            </div>
-                            </div>
-                            <div class="add-bid">
-                                <div class="bid-button bid pk-bid" onclick="swa()"><a>+ Bid</a></div>
-                            </div>
-
-
+            <section class="accordion">
+                <section class="accordion-tabs">
+                  <button class="accordion-tab accordion-active" data-actab-group="0" data-actab-id="0">Applicants</button>
+                  <button class="accordion-tab" data-actab-group="0" data-actab-id="1">Latest</button>
+                  <button class="accordion-tab" data-actab-group="0" data-actab-id="2">Active</button>
+                  <button class="accordion-tab" data-actab-group="0" data-actab-id="3">Future</button>
+                  <button class="accordion-tab" data-actab-group="0" data-actab-id="4">Winners</button>
+                </section>
+                <section class="accordion-content">
+                  <article class="accordion-item accordion-active" data-actab-group="0" data-actab-id="0">
+                    <div class="accordion-item__label">
+                      <h4 class="accordion-item__title">Applicants</h4>
                     </div>
-                    <div class="wrapper">
 
-                      <div class="table">
-
-                        <div class="row header">
-                          <div class="cell">
-                            Latest bidds
+                    <div class="accordion-item__container">
+                      <div class="auction-info">
+                        <div class="info">
+                          <div class="indicator">
+                              <div class="high-text">First</div>
+                              <div class="bottom-text">1</div>
                           </div>
-                          <div class="cell">
-                            Bidder
+                          <div class="indicator">
+                              <div class="high-text">Last</div>
+                              <div class="bottom-text">8</div>
                           </div>
-                          <div class="cell">
-                            Crowdloan
+                          <div class="indicator">
+                              <div class="high-text">Total</div>
+                              <div class="bottom-text">1,700,000 UNIT</div>
                           </div>
-                          <div class="cell">
-                            Leases
-                          </div>
-                          <div class="cell">
-                            Value
+                      </div>
+                          <div class="add-bid">
+                              <div class="bid-button bid pk-bid" onclick="swa()"><a>+ Bid</a></div>
                           </div>
                         </div>
+                      <div class="wrapper">
 
-                        <div class="row">
-                          <div class="cell latest-bidds" data-title="Latest-bidds">
-                            2,002
-                          </div>
-                          <div class="cell bidder" data-title="Bidder">
-                            NAME 1
-                          </div>
-                          <div class="cell crownloan" data-title="Crowdloan">
-                            No
-                          </div>
-                          <div class="cell leases" data-title="Leases">
-                            1-2
-                          </div>
-                          <div class="cell value" data-title="Value">
-                            100.000 UNIT
-                          </div>
-                        </div>
+                        <div class="table">
 
-                        <div class="row">
-                          <div class="cell latest-bidds" data-title="Latest-bidds">
-                            2,002
+                          <div class="row header">
+                            <div class="cell">
+                              Latest bidds
+                            </div>
+                            <div class="cell">
+                              Bidder
+                            </div>
+                            <div class="cell">
+                              Crowdloan
+                            </div>
+                            <div class="cell">
+                              Leases
+                            </div>
+                            <div class="cell">
+                              Value
+                            </div>
                           </div>
-                          <div class="cell bidder" data-title="Bidder">
-                            NAME 1
+
+                          <div class="row">
+                            <div class="cell latest-bidds" data-title="Latest-bidds">
+                              2,002
+                            </div>
+                            <div class="cell bidder" data-title="Bidder">
+                              NAME 1
+                            </div>
+                            <div class="cell crownloan" data-title="Crowdloan">
+                              No
+                            </div>
+                            <div class="cell leases" data-title="Leases">
+                              1-2
+                            </div>
+                            <div class="cell value" data-title="Value">
+                              100.000 UNIT
+                            </div>
                           </div>
-                          <div class="cell crownloan" data-title="Crowdloan">
-                            No
+
+                          <div class="row">
+                            <div class="cell latest-bidds" data-title="Latest-bidds">
+                              2,002
+                            </div>
+                            <div class="cell bidder" data-title="Bidder">
+                              NAME 1
+                            </div>
+                            <div class="cell crownloan" data-title="Crowdloan">
+                              No
+                            </div>
+                            <div class="cell leases" data-title="Leases">
+                              1-2
+                            </div>
+                            <div class="cell value" data-title="Value">
+                              100.000 UNIT
+                            </div>
                           </div>
-                          <div class="cell leases" data-title="Leases">
-                            1-2
-                          </div>
-                          <div class="cell value" data-title="Value">
-                            100.000 UNIT
-                          </div>
+
                         </div>
 
                       </div>
-
+                            </div>
+                  </article>
+                  <article class="accordion-item" data-actab-group="0" data-actab-id="1">
+                    <h4 class="accordion-item__label">Latest</h4>
+                    <div class="accordion-item__container">
+                      <p>reprehenderit temporibus, assumenda cupiditate consequatur soluta odit ex repudiandae delectus cumque, provident hic sed quod? Quis, nam. Similique eaque quae vel recusandae expedita qui sint fugiat, nisi assumenda et ex molestiae atque deleniti magni, ipsam libero!</p>
                     </div>
-                </div>
-                <div class="latest" id="latestID">
-                    <div class="latest-text">Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. <br><br>
+                  </article>
+                  <article class="accordion-item" data-actab-group="0" data-actab-id="2">
+                    <h4 class="accordion-item__label">Active</h4>
+                    <div class="accordion-item__container">
+                      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptates, deserunt minima? Ut facere minus, ipsa dolore animi quis alias eos, porro corporis quod esse quidem. Maxime a aperiam perspiciatis architecto?</p>
+                    </div>
+                  </article>
+                  <article class="accordion-item" data-actab-group="0" data-actab-id="3">
+                    <h4 class="accordion-item__label">Future</h4>
+                    <div class="accordion-item__container">
+                      <p>psum dolor sit amet, consectetur adipisicing elit. Voluptates, deserunt minima? Ut facere minus, ipsa dolore</p>
+                    </div>
+                  </article>
+                  <article class="accordion-item" data-actab-group="0" data-actab-id="4">
+                    <h4 class="accordion-item__label">Winners</h4>
+                    <div class="accordion-item__container">
+                      <p>aborum similique facere quae. Quo cupiditate ad iste qui aliquam quibusdam quod, ut doloremque ipsa quas soluta, sapiente possimus, tempora rerum ab nesciunt vitae molestiae dolor earum illum repudiandae! Voluptas sed, soluta facere nisi perferendis cupiditate! Dicta et praesentium non ab, quod commodi, illo saepe accusantium tempora autem eos nemo. Animi, pariatur placeat laudantium dolorib!</p>
+                    </div>
+                  </article>
+                </section>
+              </section>
 
-                        Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. </div>
-                </div>
-                </div>
 
 
-                </div>
 
-                <div class="footer">
-                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
