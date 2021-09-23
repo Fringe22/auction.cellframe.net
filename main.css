@@ -162,14 +162,15 @@ a.button {
 
 
 }
-  a.classes:hover {
+a.tab:hover {
     background: #FF0057;
-  }
-  a.classes:active {
+}
+a.tab:active {
     background: #ea004f;
-    color: #fff ;}
+    color: #fff ;
+}
 
-    a.active{
+a.active{
         background-color: #d51f5d;;
     }
 a.button1{
