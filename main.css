@@ -752,7 +752,7 @@ padding: 0 40px 40px 40px;
 }
   
 .active:after {
-    content: "\2212";
+   /* content: "\2212";*/
 }
   
 .panel {
