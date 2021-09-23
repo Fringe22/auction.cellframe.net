@@ -27,7 +27,14 @@ a {
 }
 
 /* HEADER */
-.icon{
+.logo{
+    width: auto;
+    max-width: none;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
 }
 
 .buttons:last-child {
@@ -71,7 +78,11 @@ a {
     background: #ce1c58;
 }
 
-
+@media screen and (max-width: 568px) {
+    .button {
+        min-height: 38px;
+            }
+}
 #headersID{
     transition: all 1s ease;
 }
