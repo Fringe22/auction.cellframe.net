@@ -1,21 +1,26 @@
-body {
-  font-family: blinker,sans-serif;
-      overflow-x: hidden;
+html {
+    background: radial-gradient(circle,#65113f -115%,#070024 100%); 
+}
+    
+ body {
+    font-family: blinker,sans-serif;
+    overflow-x: hidden;
 
 }
+
+a {
+    color: #7957d5;
+    cursor: pointer;
+    text-decoration: none;
+}
+
 .pk{
     display: block;
 }
 .mobile2{
     display: none;
 }
-.background{
-    height: 110%;
-    background-image:url(images/bg.jpeg);
-    background-repeat:repeat;
-    background-attachment:fixed;
-    min-height: 980px;
-}
+
 .all{
     margin: -8px;
 
@@ -23,19 +28,50 @@ body {
 
 /* HEADER */
 .icon{
-    padding-top: 70px;
-    margin-left: 10%;
 }
-.header-hrefs{
-    justify-content: flex-end;
+
+.buttons:last-child {
+    margin-bottom: -.5rem;
+}
+.buttons {
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
     flex-wrap: wrap;
-
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
 }
-.header-href{
-    margin-right: 30px;
-    margin-top: 3px;
-
+.buttons .button {
+    margin-bottom: .5rem;
 }
+
+.button {
+    position: relative;
+    padding: 0 24px;
+    min-height: 50px;
+    font-weight: 800;
+    font-size: 1.1em;
+    border: 0;
+    color: #fff;
+    background: #ea004f;
+    cursor: pointer;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.button:hover {
+    background: #ce1c58;
+}
+
+
 #headersID{
     transition: all 1s ease;
 }
