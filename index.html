@@ -7,58 +7,60 @@
     <link rel="stylesheet" href="main.css">
     <link rel="stylesheet" href="all.js">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Blinker&display=swap" rel="stylesheet">
     <title>Cellframe | Auction</title>
     <meta name="description" content="Post-quantum low-level distributed framework for intra-blockchain chains, the protocol of the future Internet of Cellframe">
 
 </head>
 <body>
-    <div class="all">
-        <div class="background">
+  <div class="auction">
             <div class="app-header">
                 <div class="logo">
                     <a href="https://auction.cellframe.net"><img src="images/logo/cellframe-logo.svg" alt=""></a>
                 </div>
 
                 <div data-connect="" class="buttons">
-                  <button data-connect="" type="button" class="button button btn-sm">
+                  <button data-connect="" type="button" class="button">
                     <span>
                     Connect Wallet
                     </span>
-                  </button> 
+                  </button>
                 </div>
             </div>
-      
 
-            
-              <div class="width pk none">
+            <div class="content">
+
                 <div class="menu-button flex">
-                    <a class="button tab button1" id="button1" onclick="(document.getElementById('applicantsID').style.display='block');(document.getElementById('latestID').style.display='none');">APPLICANTS</a>
-                    <a class="button tab" id="button2" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='block');">LATEST</a>
-                    <a class="button tab" id="button3" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">ACTIVE</a>
-                    <a class="button tab" id="button4" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">FUTURE</a>
-                    <a class="button tab" id="button5" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">WINNERS</a>
+                    <a class="auction-tab tab button1" id="button1" onclick="(document.getElementById('applicantsID').style.display='block');(document.getElementById('latestID').style.display='none');">APPLICANTS</a>
+                    <a class="auction-tab tab" id="button2" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='block');">LATEST</a>
+                    <a class="auction-tab tab" id="button3" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">ACTIVE</a>
+                    <a class="auction-tab tab" id="button4" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">FUTURE</a>
+                    <a class="auction-tab tab" id="button5" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">WINNERS</a>
                 </div>
                 <div class="white-area">
                     <div class="applicants" id="applicantsID">
-                    <div class="texts">
-                        <div class="flex">
-                            <div class="top-text-first">
+                    <div class="auction-info">
+                        <div class="info">
+                            <div class="indicator">
                                 <div class="high-text">First</div>
                                 <div class="bottom-text">1</div>
                             </div>
-                            <div class="top-text-last">
+                            <div class="indicator">
                                 <div class="high-text">Last</div>
                                 <div class="bottom-text">8</div>
                             </div>
-                            <div class="top-text-total">
+                            <div class="indicator">
                                 <div class="high-text">Total</div>
                                 <div class="bottom-text">1,700,000 UNIT</div>
                             </div>
-                            <div class="top-href">
+                            </div>
+                            <div class="add-bid">
                                 <div class="bid-button bid pk-bid" onclick="swa()"><a>+ Bid</a></div>
                             </div>
-                        </div>
-                        <div class="bid-button bid mobile-bid"><a onclick="swa()">+ Bid</a></div>
+
+
                     </div>
                     <div class="wrapper">
 
@@ -128,10 +130,14 @@
                         Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. </div>
                 </div>
                 </div>
+
+
+                </div>
+
                 <div class="footer">
                 </div>
-            </div>
-            
+
+
 
 
 
@@ -146,7 +152,7 @@
                   <a class="button tab button1 accordion" id="button1" onclick="(document.getElementById('applicantsID').style.display='block');(document.getElementById('latestID').style.display='none');">APPLICANTS</a>
                   <div class="white-area panel">
                     <div class="applicants" id="applicantsID">
-                    <div class="texts">
+                    <div class="auction-info">
                         <div class="flex">
                             <div class="top-text-first">
                                 <div class="high-text">First</div>
@@ -167,9 +173,9 @@
                         <div class="bid-button bid mobile-bid"onclick="swa()"><div class="bid-text">+ Bid</div></div>
                     </div>
                     <div class="wrapper">
-  
+
                       <div class="table">
-  
+
                         <div class="row header">
                           <div class="cell">
                             Latest bidds
@@ -187,7 +193,7 @@
                             Value
                           </div>
                         </div>
-  
+
                         <div class="row">
                           <div class="cell latest-bidds" data-title="Latest-bidds">
                             2,002
@@ -205,7 +211,7 @@
                             100.000 UNIT
                           </div>
                         </div>
-  
+
                         <div class="row">
                           <div class="cell latest-bidds" data-title="Latest-bidds">
                             2,002
@@ -223,17 +229,17 @@
                             100.000 UNIT
                           </div>
                         </div>
-  
+
                       </div>
-  
+
                     </div>
                 </div>
-  
-                </div>   
+
+                </div>
                   <a class="button tab accordion" id="button2" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='block');">LATEST</a>
                   <div class="latest panel" id="latestID">
                     <div class="latest-text">Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. <br><br>
-  
+
                         Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. </div>
                 </div>
                   <a class="button tab accordion" id="button3" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">ACTIVE</a>
@@ -249,25 +255,9 @@
           </div>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        </div>
         <div id="overlay">
             <div class="popup">
-              <button class="close" title="Закрыть окно" onclick="swa2()"></button>
+              <button class="close" title="Close" onclick="swa2()"></button>
               <div class="zatemnenie"><window> <a class="close_window"></a>
 
                 <form method="post">
@@ -285,4 +275,3 @@
 </body>
 </html>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
-
