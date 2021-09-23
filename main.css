@@ -698,42 +698,307 @@ window input {
 
 
 .accordion {
-    background-color: #eee;
-    color: #444;
-    cursor: pointer;
-    padding: 18px;
-    width: 100%;
+  background: #2d176a;
+  margin: 50px;
+}
+.accordion-tabs {
+  display: none;
+}
+
+.accordion-tab {
+  color: #fff;
+  text-transform: uppercase;
+}
+.accordion-tabs :focus {
+  outline: none;
+}
+.accordion-item {
+  border-bottom: 1px solid #eaeaea;
+  background: #fff;
+
+}
+.accordion-item:last-child {
+  border: none;
+}
+.accordion-item__label {
+  margin: 0;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: padding 0.2s ease;
+  position: relative;
+  background: #fff;
+}
+.accordion-item__label:after {
+  content: "";
+  height: 4px;
+  width: 4px;
+  position: absolute;
+  top: -4px;
+  right: 1.25rem;
+  bottom: 0;
+  margin: auto;
+  border: 3px solid transparent;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  border-color: transparent #2d176a #2d176a transparent;
+  opacity: 1;
+  transition: opacity 0.1s ease;
+}
+.accordion-item__label:hover {
+  background: #ea004f;
+}
+.accordion-item__container {
+  padding: 0 1.25em;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: padding 0.2s ease, opacity 0.5s 0.15s ease;
+}
+.accordion-active {
+  background: #fff;
+}
+.accordion-active .accordion-item__label {
+  padding-bottom: 0;
+  cursor: inherit;
+}
+.accordion-active .accordion-item__label:hover {
+  background: none;
+}
+.accordion-active .accordion-item__label:after {
+  opacity: 0;
+}
+.accordion-active .accordion-item__container {
+  padding: 1.25em;
+  height: auto;
+  opacity: 1;
+}
+.accordion-active .accordion-item__container p:first-child, .accordion-active .accordion-item__container h1:first-child, .accordion-active .accordion-item__container h2:first-child, .accordion-active .accordion-item__container h3:first-child, .accordion-active .accordion-item__container h4:first-child, .accordion-active .accordion-item__container h5:first-child, .accordion-active .accordion-item__container h6:first-child {
+  margin-top: 0;
+}
+.accordion-active .accordion-item__container p:last-child, .accordion-active .accordion-item__container h1:last-child, .accordion-active .accordion-item__container h2:last-child, .accordion-active .accordion-item__container h3:last-child, .accordion-active .accordion-item__container h4:last-child, .accordion-active .accordion-item__container h5:last-child, .accordion-active .accordion-item__container h6:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 580px) {
+  .accordion-item__title {
+    display: none;
+  }
+  .row {
+    display: flex;
+  }
+
+  .accordion-tabs {
+    display: flex;
+    background: rgba(68, 127, 255, 0.1);
+  }
+  .accordion-tabs .accordion-tab {
+    background: rgba(68, 127, 255, 0.1);
+    padding: 1rem 2rem;
+    font: inherit;
+    flex: 1;
     border: none;
-    text-align: left;
-    outline: none;
-    font-size: 15px;
-    transition: 0.4s;
-}
+    cursor: pointer;
+    transition: background 0.1s ease;
 
-.active, .accordion:hover {
-    background-color: #ea004f;
-}
+  }
+  .accordion-tabs .accordion-tab:hover {
+    background: rgba(249, 249, 249, 0.1);
+  }
+  .accordion-tabs .accordion-tab:last-child {
+    border-right: 0;
+  }
+  .accordion-tabs .accordion-tab.accordion-active {
+    background: #ea004f;
+  }
 
-.accordion:after {
-    content: '\002B';
-    color: #777;
-    font-weight: bold;
-    float: right;
-    margin-left: 5px;
-}
-
-.active:after {
-   /* content: "\2212";*/
-}
-
-.panel {
-    padding: 0;
+  .accordion-item {
+    display: none;
+    background: #fff;
+    min-height: 260px;
     background-color: white;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.2s ease-out;
+    border-top: 3px solid #ea004f;
+    padding: 20px;
+  }
+  .accordion-item__label, .accordion-item__container {
+    padding: 0;
+    transition: inherit;
+  }
+  .accordion-item__label {
+  /*  margin-bottom: 1.5rem; */
+  }
+  .accordion-item.accordion-active {
+    display: block;
+  }
+  .accordion-item.accordion-active .accordion-item__container {
+    padding: 0;
+  }
+
+
+
+}
+* {
+  box-sizing: border-box;
 }
 
-.bid-text{
+.accordion {
+  box-shadow: 0 1em 2em -0.9em rgba(0, 0, 0, 0.7);
+  border-radius: 3px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 900px;
+  margin: 100px auto;
+}
+
+.accordion + p {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 300;
+  font-size: 0.9rem;
+  margin-top: 2rem;
+}
+
+
+.applicants {
+  display: flex;
+  flex-direction: column;
+}
+.width{
+    max-width: 1300px;
+    margin-top: 70px;
+    margin-right: auto;
+    margin-left: auto;
+}
+.auction-info{
+    display: flex;
+    padding: 2em;
+    justify-content: space-between;
+}
+
+.info {
+  display: flex;
+  width: 100%;
+  max-width: 300px;
+  justify-content: space-between;
+}
+
+.indicator {
+
+}
+
+
+
+.bottom-text{
+    margin-top: 15px;
+
+    font-weight: 500;
+    font-size: 1.25rem;
+}
+
+
+/* Bid button */
+
+
+.bid-button {
+  background-color: #ea004f;
+	border-radius:3px;
+	border:1px solid #ea004f;
+	display:inline-block;
+	cursor:pointer;
+	color:#fff;
+	font-size:20px;
+	padding:14px 30px;
+	text-decoration:none;
+  -webkit-transition: all .3s ease;
+  -moz-transition: all .3s ease;
+  -ms-transition: all .3s ease;
+  -o-transition: all .3s ease;
+  transition: all .3s ease;
+}
+.bid-button:hover {
+	background-color:#fff;
+  color: #ea004f;
+}
+
+
+/* Table */
+
+.wrapper {
+  display: flex;
+  padding: 0 2em;
+
+}
+
+.table {
+  margin: 0 0 40px 0;
+  width: 100%;
+  display: table;
+}
+@media screen and (max-width: 580px) {
+  .table {
+    display: flex !important;
+    flex-direction: column;
+  }
+
+  .auction-info {
+    padding: 1em 2em;
+    flex-direction: column;
+}
+.bid-button {
+    width: 100%;
     text-align: center;
+    padding: 12px;
+    margin-top: 1em;
+}
+.wrapper {
+    padding: 0;
+}
+}
+
+.row {
+  display: table-row;
+
+  background: #fff;
+}
+
+.row:nth-of-type(odd) {
+  background: #EBECF1;
+}
+.row.header {
+  font-weight: 500;
+  color: #fff;
+  background: #21033C;
+
+}
+
+@media screen and (max-width: 580px) {
+  .row {
+    padding: 14px 0 7px;
+    display: flex;
+    flex-direction: column;
+  }
+  .row.header {
+    padding: 0;
+    height: 6px;
+  }
+  .row.header .cell {
+    display: none;
+  }
+  .row .cell {
+    margin-bottom: 10px;
+  }
+  .row .cell:before {
+    margin-bottom: 3px;
+    content: attr(data-title);
+    min-width: 98px;
+    font-size: 10px;
+    line-height: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #A4A3C0;
+    display: block;
+  }
+}
+
+.cell {
+  padding: 10px 12px;
+  display: table-cell;
 }
