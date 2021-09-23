@@ -571,7 +571,6 @@ window input {
 .bid-button {
   background-color: #ea004f;
 	border-radius:3px;
-	border: 2px solid #ea004f;
 	display:inline-block;
 	cursor:pointer;
 	color:#fff;
@@ -586,57 +585,13 @@ window input {
   text-transform: uppercase;
 }
 .bid-button:hover {
-	background-color:#fff;
-  color: #ea004f;
+	background: #ce1c58;
+  color: #fff;
 }
 .mobile-bid{
     display: none;
 }
 
-@media screen and (max-width: 1006px) {
-    .none{
-        display: none;
-    }
-    a.button1{
-        background-color: rgba(213, 31, 93, 0.7);;
-        color: #fff;
-    }
-
-
-    a.button{
-        width: auto;
-        margin-right: -0.1%;
-    }
-  .menu-button{
-    display: flex;
-    flex-direction: column;
-    margin-right: 10%;
-    margin-left: 10%;
-    }
-    .pk{
-        display: none;
-    }
-    .mobile2{
-        display: block;
-    }
-    .latest{
-        display: block;
-    }
-    .white-area{
-        min-height: 0px;
-        border-top: 0px solid #ea004f;
-        margin-left: 0px;
-        margin-right: 0px;
-    }
-    .latest-text{
-        padding-top: 0px;
-        padding: 10px;
-    }
-    .footer-mobile{
-        height: 50vh;
-    }
-
-}
 
 
 
@@ -919,12 +874,11 @@ h4.accordion-item__title {
 .bid-button {
   background-color: #ea004f;
 	border-radius:3px;
-	border:1px solid #ea004f;
 	display:inline-block;
 	cursor:pointer;
 	color:#fff;
 	font-size:20px;
-	padding:14px 30px;
+	padding:12px 30px;
 	text-decoration:none;
   -webkit-transition: all .3s ease;
   -moz-transition: all .3s ease;
@@ -933,8 +887,8 @@ h4.accordion-item__title {
   transition: all .3s ease;
 }
 .bid-button:hover {
-	background-color:#fff;
-  color: #ea004f;
+	background: #ce1c58;
+  color: #fff;
 }
 
 
