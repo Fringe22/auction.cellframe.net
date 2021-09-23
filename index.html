@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="main.css">
-    <link rel="stylesheet" href="style.js">
+    <link rel="stylesheet" href="all.js">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
     <title>Cellframe | Auction</title>
     <meta name="description" content="Post-quantum low-level distributed framework for intra-blockchain chains, the protocol of the future Internet of Cellframe">
@@ -14,8 +14,8 @@
 <body>
     <div class="all">
         <div class="background">
-            <div class="app-header flex">
-                <div class="icon">
+            <div class="app-header">
+                <div class="logo">
                     <a href="https://auction.cellframe.net"><img src="images/logo/cellframe-logo.svg" alt=""></a>
                 </div>
 
@@ -30,13 +30,13 @@
       
 
             
-            <div class="width pk none">
+              <div class="width pk none">
                 <div class="menu-button flex">
-                    <a class="button classes button1" id="button1" onclick="(document.getElementById('applicantsID').style.display='block');(document.getElementById('latestID').style.display='none');">APPLICANTS</a>
-                    <a class="button classes" id="button2" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='block');">LATEST</a>
-                    <a class="button classes" id="button3" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">ACTIVE</a>
-                    <a class="button classes" id="button4" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">FUTURE</a>
-                    <a class="button classes" id="button5" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">WINNERS</a>
+                    <a class="button tab button1" id="button1" onclick="(document.getElementById('applicantsID').style.display='block');(document.getElementById('latestID').style.display='none');">APPLICANTS</a>
+                    <a class="button tab" id="button2" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='block');">LATEST</a>
+                    <a class="button tab" id="button3" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">ACTIVE</a>
+                    <a class="button tab" id="button4" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">FUTURE</a>
+                    <a class="button tab" id="button5" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">WINNERS</a>
                 </div>
                 <div class="white-area">
                     <div class="applicants" id="applicantsID">
@@ -143,7 +143,7 @@
 
             <div class="width mobile2">
               <div class="menu-button flex">
-                  <a class="button classes button1 accordion" id="button1" onclick="(document.getElementById('applicantsID').style.display='block');(document.getElementById('latestID').style.display='none');">APPLICANTS</a>
+                  <a class="button tab button1 accordion" id="button1" onclick="(document.getElementById('applicantsID').style.display='block');(document.getElementById('latestID').style.display='none');">APPLICANTS</a>
                   <div class="white-area panel">
                     <div class="applicants" id="applicantsID">
                     <div class="texts">
@@ -230,17 +230,17 @@
                 </div>
   
                 </div>   
-                  <a class="button classes accordion" id="button2" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='block');">LATEST</a>
+                  <a class="button tab accordion" id="button2" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='block');">LATEST</a>
                   <div class="latest panel" id="latestID">
                     <div class="latest-text">Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. <br><br>
   
                         Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. </div>
                 </div>
-                  <a class="button classes accordion" id="button3" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">ACTIVE</a>
+                  <a class="button tab accordion" id="button3" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">ACTIVE</a>
                   <div class="panel">some text</div>
-                  <a class="button classes accordion" id="button4" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">FUTURE</a>
+                  <a class="button tab accordion" id="button4" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">FUTURE</a>
                   <div class="panel">some text</div>
-                  <a class="button classes accordion" id="button5" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">WINNERS</a>
+                  <a class="button tab accordion" id="button5" onclick="(document.getElementById('applicantsID').style.display='none');(document.getElementById('latestID').style.display='none')">WINNERS</a>
                   <div class="panel">some text</div>
                 </div>
 
@@ -285,87 +285,4 @@
 </body>
 </html>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
-<script>
-     $('a.button').on('click', function(){
-    $('a.button').removeClass('active');
-    $('a.button').removeClass('button1');
-    $('a.button').removeClass('hover');
-    $('a.button').addClass('classes');
-    $(this).removeClass('classes');
-    $(this).addClass('active');
-});
-$(function() {
-    $('#nav-icon1').click(function(){
-        $(this).toggleClass('open');
-    });
-});
-$(function() {
-    $('#nav-icon1-mobile').click(function(){
-        $(this).toggleClass('open');
-    });
-});
 
-
-document.getElementById('nav-icon1').addEventListener("click", hiddenCloseclick);
-	function hiddenCloseclick() {
-	let x = document.getElementById('headersID');
-      if (x.style.opacity == "0"){
-	  x.style.opacity = "1";
-	  } else {
-	 x.style.opacity = "0"}
-    };
-
-
-document.getElementById('nav-icon1-mobile').addEventListener("click", hiddenCloseclick2);
-function hiddenCloseclick2() {
-let y = document.getElementById('headersID-mobile');
-    if (y.style.opacity == "0"){
-    y.style.opacity = "1";
-    } else {
-    y.style.opacity = "0"}
-};
-
-
-var b = document.getElementById('overlay');
-function swa(){
-	b.style.visibility = 'visible';
-	b.style.opacity = '1';
-	b.style.transition = 'all 0.7s ease-out 0s';
-}
-function swa2(){
-	b.style.visibility = 'hidden';
-	b.style.opacity = '0';
-}
-
-
-var acc = document.getElementsByClassName("accordion-menu");
-var i;
-
-for (i = 0; i < acc.length; i++) {
-  acc[i].addEventListener("click", function() {
-
-    var panel = document.getElementById('headersID-mobile');;
-    if (panel.style.maxHeight) {
-      panel.style.maxHeight = null;
-    } else {
-      panel.style.maxHeight = panel.scrollHeight + "px";
-    } 
-  });
-}
-
-var acc = document.getElementsByClassName("accordion");
-var i;
-
-for (i = 0; i < acc.length; i++) {
-  acc[i].addEventListener("click", function() {
-    this.classList.toggle("active");
-    var panel = this.nextElementSibling;
-    if (panel.style.maxHeight) {
-      panel.style.maxHeight = null;
-    } else {
-      panel.style.maxHeight = panel.scrollHeight + "px";
-    } 
-  });
-}
-
-</script>
