@@ -1,7 +1,7 @@
 html {
-    background: radial-gradient(circle,#65113f -115%,#070024 100%); 
+    background: radial-gradient(circle,#65113f -115%,#070024 100%);
 }
-    
+
  body {
     font-family: blinker,sans-serif;
     overflow-x: hidden;
@@ -9,7 +9,7 @@ html {
 }
 
 a {
-    color: #7957d5;
+
     cursor: pointer;
     text-decoration: none;
 }
@@ -21,10 +21,7 @@ a {
     display: none;
 }
 
-.all{
-    margin: -8px;
 
-}
 
 /* HEADER */
 .logo{
@@ -58,10 +55,10 @@ a {
 }
 
 .button {
+    font-family: blinker,sans-serif;
     position: relative;
     padding: 0 24px;
     min-height: 50px;
-    font-weight: 800;
     font-size: 1.1em;
     border: 0;
     color: #fff;
@@ -87,26 +84,11 @@ a {
     transition: all 1s ease;
 }
 
-.auctions{
-    padding-top: 78px;
-    margin-left: auto;
-    margin-right: 10%;
-    font-size: 14px;
-}
-.auctions a{
-    color: white;
-    text-decoration: none;
-}
-.auctions a:hover{
-    color: rgb(241, 57, 97);
-}
-.icon img{
-    width: 170px;
-}
+
 .flex{
     display: flex;
 }
-.app-header{
+
 .app-header {
     padding: 16px 32px 16px 36px;
     margin: 0;
@@ -119,28 +101,17 @@ a {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-}
-}
-.bid img{
-    width: 70px;
-    transition: all 0.7s ease;
-}
-.bid img:hover{
-    width: 80px;
-    transition: all 0.7s ease;
+    max-width: -webkit-fill-available;
+    background: #070024;
 }
 
 
-.menu-button{
-    margin-top: 70px;
-    justify-content: flex-start;
-
-    margin-right: 10%;
-    margin-left: 10%;
-    flex-wrap: wrap;
-
+.content {
+  max-width: 900px;
+  margin: auto;
+  padding: 7em 0;
 }
-a.button {
+a.auction-tab {
     width: 100px;
     background-color: #2d176a;
     display: inline-block;
@@ -179,26 +150,16 @@ a.button1{
 }
 .white-area{
     background-color: white;
-    min-height: 700px;
-    margin-right: 10.1%;
-    margin-left: 10%;
-    padding-bottom: 100px;
     border-top: 3px solid #ea004f;
+    padding-bottom: 5em;
 
 }
 
-.top-text-first{
 
-}
-.top-text-last{
-    margin-left: 5vw;
-}
-.top-text-total{
-    margin-left: 5vw;
-}
-.top-href{
-    margin-left: auto;
-  /*  margin-right: 20px;*/
+
+.applicants {
+  display: flex;
+  flex-direction: column;
 }
 .width{
     max-width: 1300px;
@@ -206,12 +167,25 @@ a.button1{
     margin-right: auto;
     margin-left: auto;
 }
-.texts{
-    padding: 40px;
+.auction-info{
+    display: flex;
+    padding: 2em;
+    justify-content: space-between;
 }
-.high-text{
-  /*  font-weight: 300; */
+
+.info {
+  display: flex;
+  width: 100%;
+  max-width: 300px;
+  justify-content: space-between;
 }
+
+.indicator {
+
+}
+
+
+
 .bottom-text{
     margin-top: 15px;
 
@@ -289,9 +263,7 @@ table.iksweb td{
     .mobile{
         display:unset
     }
-    .desctop{
-        display:none
-    }
+
     .nav-icon{
             margin-left: auto;
     }
@@ -378,7 +350,7 @@ table.iksweb td{
     }
     .header-hrefs-mobile{
         padding-top: 50px;
-        
+
         font-size: 14px;
         background-color: white;
         padding-bottom: 50px;
@@ -528,9 +500,8 @@ window input {
 /* Table */
 
 .wrapper {
-  margin: 0 auto;
-padding: 0 40px 40px 40px;
-/* max-width: 100%; */
+  display: flex;
+  padding: 0 2em;
 }
 
 .table {
@@ -738,11 +709,11 @@ padding: 0 40px 40px 40px;
     font-size: 15px;
     transition: 0.4s;
 }
-  
+
 .active, .accordion:hover {
     background-color: #ea004f;
 }
-  
+
 .accordion:after {
     content: '\002B';
     color: #777;
@@ -750,11 +721,11 @@ padding: 0 40px 40px 40px;
     float: right;
     margin-left: 5px;
 }
-  
+
 .active:after {
    /* content: "\2212";*/
 }
-  
+
 .panel {
     padding: 0;
     background-color: white;
@@ -766,5 +737,3 @@ padding: 0 40px 40px 40px;
 .bid-text{
     text-align: center;
 }
-
-
