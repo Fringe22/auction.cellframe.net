@@ -59,9 +59,20 @@ body {
 .flex{
     display: flex;
 }
-.header{
-    min-width: 100px;
-    max-width: 1500px;
+.app-header{
+.app-header {
+    padding: 16px 32px 16px 36px;
+    margin: 0;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
 }
 .bid img{
     width: 70px;
