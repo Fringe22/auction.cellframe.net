@@ -93,7 +93,6 @@ a {
     padding: 16px 32px 16px 36px;
     margin: 0;
     width: 100%;
-    position: fixed;
     top: 0;
     left: 0;
     z-index: 1;
@@ -102,7 +101,7 @@ a {
     align-items: center;
     justify-content: space-between;
     max-width: -webkit-fill-available;
-    background: #070024;
+
 }
 
 
@@ -518,16 +517,16 @@ window input {
 
 .row {
   display: table-row;
-  background: #fff;
+  background: rgba(255,255,255,0.05);
 }
 
 .row:nth-of-type(odd) {
-  background: #EBECF1;
+  background: rgba(255,255,255,0.08);
 }
 .row.header {
   font-weight: 500;
   color: #fff;
-  background: #21033C;
+  background: #2d176a;
 
 }
 
@@ -572,18 +571,19 @@ window input {
 .bid-button {
   background-color: #ea004f;
 	border-radius:3px;
-	border:1px solid #ea004f;
+	border: 2px solid #ea004f;
 	display:inline-block;
 	cursor:pointer;
 	color:#fff;
 	font-size:20px;
-	padding:14px 30px;
+	padding: 12px 30px;
 	text-decoration:none;
   -webkit-transition: all .3s ease;
   -moz-transition: all .3s ease;
   -ms-transition: all .3s ease;
   -o-transition: all .3s ease;
   transition: all .3s ease;
+  text-transform: uppercase;
 }
 .bid-button:hover {
 	background-color:#fff;
@@ -698,7 +698,7 @@ window input {
 
 
 .accordion {
-  background: #2d176a;
+
   margin: 50px;
 }
 .accordion-tabs {
@@ -709,12 +709,19 @@ window input {
   color: #fff;
   text-transform: uppercase;
 }
+
+.accordion-content {
+  background: #080025;
+  border: 6px solid #2d176a;
+
+}
 .accordion-tabs :focus {
   outline: none;
 }
 .accordion-item {
-  border-bottom: 1px solid #eaeaea;
-  background: #fff;
+  border-bottom: 1px solid #2d176a;
+  background: #080025;
+  color: #fff;
 
 }
 .accordion-item:last-child {
@@ -726,7 +733,7 @@ window input {
   cursor: pointer;
   transition: padding 0.2s ease;
   position: relative;
-  background: #fff;
+
 }
 .accordion-item__label:after {
   content: "";
@@ -740,7 +747,7 @@ window input {
   border: 3px solid transparent;
   border-radius: 2px;
   transform: rotate(45deg);
-  border-color: transparent #2d176a #2d176a transparent;
+  border-color: transparent #fff #fff transparent;
   opacity: 1;
   transition: opacity 0.1s ease;
 }
@@ -755,7 +762,7 @@ window input {
   transition: padding 0.2s ease, opacity 0.5s 0.15s ease;
 }
 .accordion-active {
-  background: #fff;
+  /*background: #fff;*/
 }
 .accordion-active .accordion-item__label {
   padding-bottom: 0;
@@ -767,6 +774,13 @@ window input {
 .accordion-active .accordion-item__label:after {
   opacity: 0;
 }
+
+h4.accordion-item__title {
+  margin-block-start: 0em !important;
+    margin-block-end: 0em;
+  text-transform: uppercase;
+}
+
 .accordion-active .accordion-item__container {
   padding: 1.25em;
   height: auto;
@@ -783,6 +797,8 @@ window input {
   .accordion-item__title {
     display: none;
   }
+
+
   .row {
     display: flex;
   }
@@ -792,7 +808,7 @@ window input {
     background: rgba(68, 127, 255, 0.1);
   }
   .accordion-tabs .accordion-tab {
-    background: rgba(68, 127, 255, 0.1);
+    background: #080025;
     padding: 1rem 2rem;
     font: inherit;
     flex: 1;
@@ -808,17 +824,18 @@ window input {
     border-right: 0;
   }
   .accordion-tabs .accordion-tab.accordion-active {
-    background: #ea004f;
+    background: #2d176a;
   }
 
   .accordion-item {
     display: none;
     background: #fff;
     min-height: 260px;
-    background-color: white;
-    border-top: 3px solid #ea004f;
+    background: #080025;
+
     padding: 20px;
   }
+
   .accordion-item__label, .accordion-item__container {
     padding: 0;
     transition: inherit;
@@ -826,6 +843,8 @@ window input {
   .accordion-item__label {
   /*  margin-bottom: 1.5rem; */
   }
+
+
   .accordion-item.accordion-active {
     display: block;
   }
@@ -933,19 +952,24 @@ window input {
   display: table;
 }
 @media screen and (max-width: 580px) {
+  .accordion {
+    margin: 20px auto;
+}
   .table {
     display: flex !important;
     flex-direction: column;
   }
-
+  .accordion-content {
+    margin: 0 16px;
+  }
   .auction-info {
-    padding: 1em 2em;
+    padding: 1em 0;
     flex-direction: column;
 }
 .bid-button {
     width: 100%;
     text-align: center;
-    padding: 12px;
+    padding: 10px;
     margin-top: 1em;
 }
 .wrapper {
@@ -956,16 +980,15 @@ window input {
 .row {
   display: table-row;
 
-  background: #fff;
+
 }
 
 .row:nth-of-type(odd) {
-  background: #EBECF1;
+
 }
 .row.header {
   font-weight: 500;
   color: #fff;
-  background: #21033C;
 
 }
 
