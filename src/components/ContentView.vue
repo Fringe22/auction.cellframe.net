@@ -67,11 +67,6 @@
                   <div class="bottom-text">1,700,000 UNIT</div>
                 </div>
               </div>
-              <div class="add-bid">
-                <div class="bid-button bid pk-bid" onclick="swa()">
-                  <a>+ Bid</a>
-                </div>
-              </div>
             </div>
             <div class="wrapper">
               <div class="table">
@@ -81,6 +76,40 @@
                   <div class="cell">Crowdloan</div>
                   <div class="cell">Leases</div>
                   <div class="cell">Value</div>
+                  <div class="cell">Action</div>
+                </div>
+
+                <div v-for="(part, index) in this.partipants" :key="index" class="row">
+                  <div class="cell latest-bidds" data-title="Latest-bidds">
+                    {{part.last_score}}
+                  </div>
+                  <div class="cell bidder" data-title="Bidder">{{part.bidder.substring(0,6)+'...'+part.bidder.substring(part.bidder.length-4,part.bidder.length)}}</div>
+                  <div class="cell crownloan" data-title="Crowdloan">{{part.isCrowdloan ? 'YES' : 'NO'}}</div>
+                  <div class="cell leases" data-title="Leases">{{part.st_rng}}-{{part.end_rng}}</div>
+                  <div class="cell value" data-title="Value">{{part.totalValue}}</div>
+                  <div class="cell action">
+                    <div class="add-bid">
+                      <div class="bid-button bid pk-bid" @click="showBidModal(index)">
+                        <a>+ Bid</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="cell latest-bidds" data-title="Latest-bidds">
+                    2,002
+                  </div>
+                  <div class="cell bidder" data-title="Bidder">NAME 1</div>
+                  <div class="cell crownloan" data-title="Crowdloan">No</div>
+                  <div class="cell leases" data-title="Leases">1-2</div>
+                  <div class="cell value" data-title="Value">100.000 UNIT</div>
+                  <div class="cell action">
+                    <div class="add-bid">
+                      <div class="bid-button bid pk-bid" onclick="swa()">
+                        <a>+ Bid</a>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="row">
@@ -91,16 +120,13 @@
                   <div class="cell crownloan" data-title="Crowdloan">No</div>
                   <div class="cell leases" data-title="Leases">1-2</div>
                   <div class="cell value" data-title="Value">100.000 UNIT</div>
-                </div>
-
-                <div class="row">
-                  <div class="cell latest-bidds" data-title="Latest-bidds">
-                    2,002
+                  <div class="cell action">
+                    <div class="add-bid">
+                      <div class="bid-button bid pk-bid" onclick="swa()">
+                        <a>+ Bid</a>
+                      </div>
+                    </div>
                   </div>
-                  <div class="cell bidder" data-title="Bidder">NAME 1</div>
-                  <div class="cell crownloan" data-title="Crowdloan">No</div>
-                  <div class="cell leases" data-title="Leases">1-2</div>
-                  <div class="cell value" data-title="Value">100.000 UNIT</div>
                 </div>
               </div>
             </div>
@@ -159,20 +185,130 @@
           </div>
         </article>
       </section>
+      <modal name="vote-modal" :width="300" :height="300">
+        <div class="bid-modal">
+          <h1 align="center">Contribute</h1>
+          <div class="inner-div">
+            <div style="margin-bottom: 10px;">
+              <span>Range: </span>
+              <input style="" type="number" min="1" max="8" v-model.number="st_rng" /> ~
+              <input type="number" min="1" max="8" v-model.number="end_rng"/>
+            </div>
+            <div style="margin-bottom: 10px;">
+              <span>Value: </span> <input v-model.number="amount" />
+            </div>
+            <div class="vote-button" @click="voteToProject()">BID</div>
+          </div>
+        </div>
+      </modal>
     </section>
   </div>
 </template>
 
 <script>
+import Web3 from 'web3'
+import Primary from '../../contracts/Primary.json'
+import Participant from '../../contracts/Participant.json'
 
 export default {
   name: 'ContentView',
   data: () => ({
-    current: 0
+    current: 0,
+    web3Obj: new Web3(Web3.givenProvider || 'ws://localhost:8545'),
+    contractObj: {},
+    ethereum: window.ethereum,
+    networkId: '1',
+    account: '',
+    partipants: [],
+    st_rng: 1,
+    end_rng: 1,
+    amount: 0,
+    cur_participant: ''
   }),
+  computed: {
+    web3 () {
+      return this.$store.state.web3
+    },
+    chainId () {
+      if (this.$store.state.web3.isInjected === false) {
+        return 1
+      } else {
+        return this.$store.state.myChainId
+      }
+    }
+  },
+
+  created () {
+    console.log('created')
+    if (window.ethereum) {
+      this.web3Obj.eth.getAccounts().then(result => {
+        this.account = result[0]
+        console.log(this.account)
+      })
+      window.ethereum.on('chainChanged', networkId => {
+        this.chainChanged(networkId)
+      })
+      window.ethereum.on('accountsChanged', async (accounts) => {
+        this.account = accounts[0]
+      })
+    }
+
+    this.web3Obj.eth.net.getId().then(result => {
+      this.chainChanged(result)
+    })
+  },
+
   methods: {
+    async getParticipants () {
+      await this.contractObj.methods.getDeployedPartipants().call().then(async res => {
+        const promises = res.map(async address => {
+          const partContractObj = new this.web3Obj.eth.Contract(Participant.abi, address)
+          const res = await partContractObj.methods.getParticipantInfo().call()
+          return res
+        })
+        this.partipants = await Promise.all(promises)
+        this.partipants = this.partipants.map((pat, i) => ({
+          ...pat,
+          last_score: Web3.utils.fromWei(pat.last_score, 'ether'),
+          totalValue: Web3.utils.fromWei(pat.totalValue, 'ether'),
+          address: res[i]
+        }))
+        console.log(this.partipants)
+      })
+    },
+
+    chainChanged (networkId) {
+      this.networkId = networkId
+      console.log('chainChanged - networkID: ', networkId)
+      if (Number(networkId) === 5777) {
+        this.web3Obj = new Web3(Web3.givenProvider || 'ws://localhost:8545')
+        this.contractAddr = Primary.deployedAddress
+        this.contractObj = new this.web3Obj.eth.Contract(Primary.abi, this.contractAddr)
+      } else {
+        console.log('please change your network to ethereum mainnet')
+      }
+      this.getParticipants()
+    },
+
     onChangeTab (index) {
       this.current = index
+    },
+
+    showBidModal (index) {
+      this.st_rng = this.partipants[index].st_rng
+      this.end_rng = this.partipants[index].end_rng
+      this.amount = 10
+      this.cur_participant = this.partipants[index].address
+      this.$modal.show('vote-modal')
+    },
+
+    async voteToProject () {
+      const partContractObj = new this.web3Obj.eth.Contract(Participant.abi, this.cur_participant)
+      await partContractObj.methods.vote(this.st_rng, this.end_rng).send({from: this.account, value: Web3.utils.toWei(`${this.amount}`, 'ether')}).then(res => {
+        console.log(res)
+        document.location.reload()
+      })
+      this.$modal.hide('vote-modal')
     }
   }
 }
@@ -199,6 +335,37 @@ a {
 }
 .mobile2 {
   display: none;
+}
+
+.bid-modal {
+  background: #080025;
+  border: 6px solid #2d176a;
+  height: 100%;
+  width: 100%;
+}
+
+.inner-div {
+  font-size: 20px;
+  padding: 20px;
+}
+
+.vote-button {
+  background-color: #ea004f;
+  border-radius: 3px;
+  text-align: center;
+  /* display: inline-block; */
+  margin-top: 10px;
+  cursor: pointer;
+  color: #fff;
+  font-size: 25px;
+  padding: 3px 5px;
+  text-decoration: none;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
 }
 
 /* HEADER */
@@ -340,9 +507,6 @@ a.button1 {
   justify-content: space-between;
 }
 
-.indicator {
-}
-
 .bottom-text {
   margin-top: 15px;
 
@@ -355,8 +519,7 @@ table {
   margin-top: 50px;
   max-width: 95%;
 }
-.iksweb {
-}
+
 table.iksweb {
   width: 100%;
   border-collapse: collapse;
@@ -468,8 +631,7 @@ table.iksweb td {
     width: 20px;
     height: 10px;
   }
-  .menu-button {
-  }
+
   .mobile {
     display: unset;
   }
@@ -709,8 +871,8 @@ window input {
   display: inline-block;
   cursor: pointer;
   color: #fff;
-  font-size: 20px;
-  padding: 12px 30px;
+  font-size: 15px;
+  padding: 3px 5px;
   text-decoration: none;
   -webkit-transition: all 0.3s ease;
   -moz-transition: all 0.3s ease;
@@ -842,9 +1004,7 @@ window input {
   opacity: 0;
   transition: padding 0.2s ease, opacity 0.5s 0.15s ease;
 }
-.accordion-active {
-  /*background: #fff;*/
-}
+
 .accordion-active .accordion-item__label {
   padding-bottom: 0;
   cursor: inherit;
@@ -932,9 +1092,6 @@ h4.accordion-item__title {
     padding: 0;
     transition: inherit;
   }
-  .accordion-item__label {
-    /*  margin-bottom: 1.5rem; */
-  }
 
   .accordion-item.accordion-active {
     display: block;
@@ -986,9 +1143,6 @@ h4.accordion-item__title {
   justify-content: space-between;
 }
 
-.indicator {
-}
-
 .bottom-text {
   margin-top: 15px;
 
@@ -1004,8 +1158,8 @@ h4.accordion-item__title {
   display: inline-block;
   cursor: pointer;
   color: #fff;
-  font-size: 20px;
-  padding: 12px 30px;
+  font-size: 15px;
+  padding: 3px 5px;
   text-decoration: none;
   -webkit-transition: all 0.3s ease;
   -moz-transition: all 0.3s ease;
@@ -1060,8 +1214,6 @@ h4.accordion-item__title {
   display: table-row;
 }
 
-.row:nth-of-type(odd) {
-}
 .row.header {
   font-weight: 500;
   color: #fff;

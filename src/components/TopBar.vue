@@ -5,21 +5,101 @@
     </div>
 
     <div data-connect="" class="buttons">
-      <button data-connect="" type="button" class="button">
-        <span>
-        Connect Wallet
-        </span>
+      <button v-if="!account" type="button" class="button" @click="connectWallet(1)">
+        <span> Connect Wallet </span>
+      </button>
+      <button v-else type="button" class="button" @click="connectWallet(2)">
+        <img class="metamask_icon" src="../assets/providers/metamask.svg">
+        <span  class="lg:block">{{this.account.substring(0,6)+"..."+this.account.substring(this.account.length-4,this.account.length)}}</span>
       </button>
     </div>
   </div>
 </template>
 
 <script>
+import Web3 from 'web3'
+
 export default {
   name: 'TopBar',
   data () {
     return {
-      msg: 'Welcome to Your Vue.js App'
+      web3Obj: new Web3(Web3.givenProvider || 'ws://localhost:8545'),
+      contractObj: {},
+      ethereum: window.ethereum,
+      networkId: '1',
+      account: ''
+    }
+  },
+
+  computed: {
+    web3 () {
+      return this.$store.state.web3
+    },
+    cahinId () {
+      if (this.$store.state.web3.isInjected === false) {
+        return 1
+      } else {
+        return this.$store.state.myChainId
+      }
+    }
+  },
+
+  created () {
+    console.log('created')
+    if (window.ethereum) {
+      this.web3Obj.eth.getAccounts().then(result => {
+        this.account = result[0]
+        console.log(this.account)
+      })
+      window.ethereum.on('chainChanged', networkId => {
+        this.chainChanged(networkId)
+      })
+      window.ethereum.on('accountsChanged', async (accounts) => {
+        this.account = accounts[0]
+      })
+    }
+
+    this.web3Obj.eth.net.getId().then(result => {
+      this.chainChanged(result)
+    })
+  },
+
+  methods: {
+    connectWallet: async function (param) {
+      if (param === 1) {
+        await window.ethereum.request({method: 'eth_requestAccounts'}).then(result => {
+          document.location.reload()
+        })
+      } else {
+        console.log('here', this.$store.state.web3.coinbase)
+        let params = [
+          {
+            from: this.$store.state.web3.coinbase,
+            to: ''
+          }
+        ]
+        await window.ethereum
+          .request({
+            method: 'eth_sendTransaction',
+            params
+          })
+          .then(result => {
+            console.log(result)
+          })
+          .catch(error => {
+            console.log(error)
+          })
+      }
+    },
+    chainChanged (networkId) {
+      this.networkId = networkId
+      console.log('chainChanged - networkID: ', networkId)
+      if (Number(networkId) === 1) {
+        this.web3Obj = new Web3(Web3.givenProvider || 'ws://localhost:8545')
+        this.contractAddr = '0x76f65b43eeeeererer'
+      } else {
+        console.log('please change your network to ethereum mainnet')
+      }
     }
   }
 }
@@ -39,6 +119,12 @@ export default {
   align-items: center;
   justify-content: space-between;
   max-width: -webkit-fill-available;
+}
+
+.metamask_icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 5px;
 }
 
 /* HEADER */

@@ -49,7 +49,9 @@ module.exports = {
       {
         test: /\.js$/,
         loader: 'babel-loader',
-        include: [resolve('src'), resolve('test'), resolve('node_modules/webpack-dev-server/client')]
+        include: [resolve('src'), resolve('test'), resolve('node_modules/webpack-dev-server/client'), 
+              resolve('node_modules/web3-eth-contract/lib'), resolve('node_modules/web3-eth-accounts/lib'),
+              resolve('node_modules/web3-core-helpers/lib'), resolve('node_modules//web3-core-method/lib')]
       },
       {
         test: /\.(png|jpe?g|gif|svg)(\?.*)?$/,
