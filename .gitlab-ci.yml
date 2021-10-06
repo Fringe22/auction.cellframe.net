@@ -1,0 +1,18 @@
+job_test:
+  rules:
+    - if: $CI_COMMIT_REF_NAME == "test"
+  script:
+    - cd /home/gitlab-runner/ansible
+    - ansible-playbook playbook2.yml
+  tags:
+    - testing
+
+#job_deploy:
+#  rules:
+#    - if: $CI_COMMIT_REF_NAME == "master" 
+#  script:
+#    - rsync -av --delete --no-perms --no-owner --no-group --exclude ".git*" $CI_PROJECT_DIR/ /mnt/nfsshare/html
+#    - rsync -avb --delete /mnt/nfsshare/html /mnt/nfsshare/html-backup --backup-dir=/mnt/nfsshare/html-backup/increment/`date +%Y-%m-%d-%H-%M`/
+#  tags:
+#    - production
+
