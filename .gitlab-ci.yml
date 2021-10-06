@@ -3,7 +3,8 @@ job_test:
     - if: $CI_COMMIT_REF_NAME == "test"
   script:
     - cd /home/gitlab-runner/ansible
-    - ansible-playbook playbook2.yml
+    - ansible all -m ping
+#    - ansible-playbook playbook2.yml
   tags:
     - testing
 
