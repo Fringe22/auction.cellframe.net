@@ -94,7 +94,7 @@ export default {
     chainChanged (networkId) {
       this.networkId = networkId
       console.log('chainChanged - networkID: ', networkId)
-      if (Number(networkId) === 3) {
+      if (Number(networkId) === 5777) {
         this.web3Obj = new Web3(Web3.givenProvider || 'ws://localhost:8545')
         this.contractAddr = '0x76f65b43eeeeererer'
       } else {

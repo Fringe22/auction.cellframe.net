@@ -1,6 +1,6 @@
 {
   "contractName": "Primary",
-  "deployedAddress": "0xFd3a9AaC9935db925ACdAF4f1795009F5a4F1CE2",
+  "deployedAddress": "0x613bC531573520D8B7AaE71C5B812cf0Eb0778e7",
   "abi": [
     {
       "inputs": [
@@ -8,16 +8,6 @@
           "internalType": "address",
           "name": "cellSlotsAddress_",
           "type": "address"
-        },
-        {
-          "internalType": "uint256",
-          "name": "slotId_",
-          "type": "uint256"
-        },
-        {
-          "internalType": "uint256",
-          "name": "maxRange_",
-          "type": "uint256"
         }
       ],
       "stateMutability": "nonpayable",
@@ -40,82 +30,9 @@
       "inputs": [
         {
           "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "name": "applicants",
-      "outputs": [
-        {
-          "internalType": "address",
-          "name": "",
-          "type": "address"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "address",
-          "name": "",
-          "type": "address"
-        }
-      ],
-      "name": "applications",
-      "outputs": [
-        {
-          "internalType": "string",
-          "name": "project_name",
-          "type": "string"
-        },
-        {
-          "internalType": "bool",
-          "name": "project_type",
-          "type": "bool"
-        },
-        {
-          "internalType": "string",
-          "name": "link",
-          "type": "string"
-        },
-        {
-          "internalType": "string",
-          "name": "brief",
-          "type": "string"
-        },
-        {
-          "internalType": "uint256",
-          "name": "start_range",
+          "name": "isActive",
           "type": "uint256"
         },
-        {
-          "internalType": "uint256",
-          "name": "end_range",
-          "type": "uint256"
-        },
-        {
-          "internalType": "uint256",
-          "name": "applyTime",
-          "type": "uint256"
-        },
-        {
-          "internalType": "bool",
-          "name": "approved",
-          "type": "bool"
-        },
-        {
-          "internalType": "bool",
-          "name": "declined",
-          "type": "bool"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
-      "inputs": [
         {
           "internalType": "string",
           "name": "_name",
@@ -154,6 +71,11 @@
     },
     {
       "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "isActive",
+          "type": "uint256"
+        },
         {
           "internalType": "address",
           "name": "applicant",
@@ -218,6 +140,63 @@
       "type": "function"
     },
     {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "auctions",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "numOfApplicants",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "maxRange",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "minimalCellSlotPrice",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "auctionState",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "isActive",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "manager",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "blockedType_",
+          "type": "bool"
+        }
+      ],
+      "name": "blockParticipant",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
       "inputs": [],
       "name": "cellSlots",
       "outputs": [
@@ -231,7 +210,13 @@
       "type": "function"
     },
     {
-      "inputs": [],
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "isActive",
+          "type": "uint256"
+        }
+      ],
       "name": "claimBack",
       "outputs": [],
       "stateMutability": "payable",
@@ -239,6 +224,29 @@
     },
     {
       "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "range",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "price",
+          "type": "uint256"
+        }
+      ],
+      "name": "createActiveAuction",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "isActive",
+          "type": "uint256"
+        },
         {
           "internalType": "address",
           "name": "_participant",
@@ -275,13 +283,36 @@
           "type": "string"
         }
       ],
-      "name": "createParticipant",
+      "name": "createApprovedParticipant",
       "outputs": [],
       "stateMutability": "nonpayable",
       "type": "function"
     },
     {
       "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "range",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "price",
+          "type": "uint256"
+        }
+      ],
+      "name": "createFutureAuction",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "isActive",
+          "type": "uint256"
+        },
         {
           "internalType": "address",
           "name": "applicant",
@@ -291,25 +322,6 @@
       "name": "decline",
       "outputs": [],
       "stateMutability": "payable",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "name": "deployedParticipants",
-      "outputs": [
-        {
-          "internalType": "contract Participant",
-          "name": "",
-          "type": "address"
-        }
-      ],
-      "stateMutability": "view",
       "type": "function"
     },
     {
@@ -327,10 +339,183 @@
     },
     {
       "inputs": [],
+      "name": "getActiveAuction",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "auctionState",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address[]",
+          "name": "applicants",
+          "type": "address[]"
+        },
+        {
+          "internalType": "uint256",
+          "name": "maxRange",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "minimalCellSlotPrice",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "isActive",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "applicant",
+          "type": "address"
+        }
+      ],
+      "name": "getApplication",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "project_name",
+              "type": "string"
+            },
+            {
+              "internalType": "bool",
+              "name": "project_type",
+              "type": "bool"
+            },
+            {
+              "internalType": "string",
+              "name": "link",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "brief",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "start_range",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "end_range",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "applyTime",
+              "type": "uint256"
+            },
+            {
+              "internalType": "int256",
+              "name": "state",
+              "type": "int256"
+            }
+          ],
+          "internalType": "struct Primary.Application",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "isActive",
+          "type": "uint256"
+        }
+      ],
       "name": "getDeployedPartipants",
       "outputs": [
         {
           "internalType": "contract Participant[]",
+          "name": "",
+          "type": "address[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getFutureAuction",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "auctionState",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address[]",
+          "name": "applicants",
+          "type": "address[]"
+        },
+        {
+          "internalType": "uint256",
+          "name": "maxRange",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "minimalCellSlotPrice",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        }
+      ],
+      "name": "getPassedAuction",
+      "outputs": [
+        {
+          "internalType": "contract Participant[]",
+          "name": "",
+          "type": "address[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getPassedAuctionCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getWinnerParticipants",
+      "outputs": [
+        {
+          "internalType": "address[]",
           "name": "",
           "type": "address[]"
         }
@@ -352,38 +537,7 @@
       "type": "function"
     },
     {
-      "inputs": [],
-      "name": "maxRange",
-      "outputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
-      "inputs": [],
-      "name": "minimalCellSlotPrice",
-      "outputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
       "inputs": [
-        {
-          "internalType": "uint256",
-          "name": "_slotId",
-          "type": "uint256"
-        },
         {
           "internalType": "address",
           "name": "ownerAddress",
@@ -402,23 +556,34 @@
     },
     {
       "inputs": [],
-      "name": "numOfApplicants",
+      "name": "owner",
       "outputs": [
         {
-          "internalType": "uint256",
+          "internalType": "address",
           "name": "",
-          "type": "uint256"
+          "type": "address"
         }
       ],
       "stateMutability": "view",
       "type": "function"
     },
     {
-      "inputs": [],
-      "name": "owner",
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "passedAuctions",
       "outputs": [
         {
-          "internalType": "address",
+          "internalType": "contract Participant",
           "name": "",
           "type": "address"
         }
@@ -440,13 +605,6 @@
         }
       ],
       "name": "rawFulfillRandomness",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [],
-      "name": "releaseSlot",
       "outputs": [],
       "stateMutability": "nonpayable",
       "type": "function"
@@ -475,6 +633,11 @@
       "inputs": [
         {
           "internalType": "uint256",
+          "name": "isActive",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
           "name": "price",
           "type": "uint256"
         }
@@ -482,32 +645,6 @@
       "name": "setMinimalCellSlotPrice",
       "outputs": [],
       "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [],
-      "name": "slotId",
-      "outputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
-      "inputs": [],
-      "name": "slotOwner",
-      "outputs": [
-        {
-          "internalType": "address",
-          "name": "",
-          "type": "address"
-        }
-      ],
-      "stateMutability": "view",
       "type": "function"
     },
     {
@@ -542,8 +679,14 @@
       "type": "function"
     },
     {
-      "inputs": [],
-      "name": "winnerAddress",
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "winnerParticipants",
       "outputs": [
         {
           "internalType": "address",

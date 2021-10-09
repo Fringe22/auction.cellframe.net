@@ -52,7 +52,7 @@
           </div>
 
           <div class="accordion-item__container">
-            <div class="auction-info">
+            <div v-if="this.activeAuction.auctionState == 1 || this.activeAuction.auctionState == 2"  class="auction-info">
               <div class="info">
                 <div class="indicator">
                   <div class="high-text">First</div>
@@ -64,9 +64,86 @@
                 </div>
                 <div class="indicator">
                   <div class="high-text">Total</div>
-                  <div class="bottom-text">1,700,000 UNIT</div>
+                  <div class="bottom-text">1,700,000 CELL</div>
                 </div>
               </div>
+              <div class="add-bid">
+                <div class="bid-button bid pk-bid" @click="showApplyModal()">
+                  <a>Apply</a>
+                </div>
+              </div>
+            </div>
+            <div  v-if="this.activeAuction.auctionState == 1 || this.activeAuction.auctionState == 2"  class="wrapper">
+              <div class="table">
+                <div class="row header">
+                  <div class="cell">Latest bidds</div>
+                  <div class="cell">Bidder</div>
+                  <div class="cell">Crowdloan</div>
+                  <div class="cell">Leases</div>
+                  <div class="cell">Value</div>
+                  <div class="cell">Action</div>
+                </div>
+
+                <div v-for="(part, index) in this.activeParticipants" :key="index" class="row">
+                  <div class="cell latest-bidds" data-title="Latest-bidds">
+                    {{part.last_score}}
+                  </div>
+                  <div class="cell bidder" data-title="Bidder">{{part.bidder.substring(0,6)+'...'+part.bidder.substring(part.bidder.length-4,part.bidder.length)}}</div>
+                  <div class="cell crownloan" data-title="Crowdloan">{{part.isCrowdloan ? 'YES' : 'NO'}}</div>
+                  <div class="cell leases" data-title="Leases">{{part.st_rng}}-{{part.end_rng}}</div>
+                  <div class="cell value" data-title="Value">{{part.totalValue}}</div>
+                  <div class="cell action">
+                    <div class="add-bid">
+                      <div class="bid-button bid pk-bid" @click="showBidModal(index)">
+                        <a>+ Bid</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article
+          class="accordion-item"
+          :class="[current === 1 ? 'accordion-active' : '']"
+          data-actab-group="0"
+          data-actab-id="1"
+          v-on:click="onChangeTab(1)"
+        >
+          <div v-for="(auction, aindex) in this.passedAuctions" :key="aindex" class="accordion-item__container">
+            <div class="auction-info">
+            </div>
+            <div class="wrapper">
+              <div class="table">
+                <div class="row header">
+                  <div class="cell">Project Name</div>
+                  <div class="cell">Crowdloan</div>
+                  <div class="cell">Leases</div>
+                  <div class="cell">Value</div>
+                  <div class="cell">Manager</div>
+                </div>
+
+                <div v-for="(part, index) in auction" :key="index" class="row">
+                  <div class="cell project-name" data-title="Project Name">{{part.project_name}}</div>
+                  <div class="cell crownloan" data-title="Crowdloan">{{part.isCrowdloan ? 'YES' : 'NO'}}</div>
+                  <div class="cell leases" data-title="Leases">{{part.st_rng}}-{{part.end_rng}}</div>
+                  <div class="cell value" data-title="Value">{{part.totalValue}}</div>
+                  <div class="cell manager" data-title="Manager">{{part.owner.substring(0,6)+'...'+part.owner.substring(part.owner.length-4,part.owner.length)}}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article
+          class="accordion-item"
+          :class="[current === 2 ? 'accordion-active' : '']"
+          data-actab-group="0"
+          data-actab-id="2"
+          v-on:click="onChangeTab(2)"
+        >
+          <div class="accordion-item__container">
+            <div class="auction-info">
             </div>
             <div class="wrapper">
               <div class="table">
@@ -79,7 +156,7 @@
                   <div class="cell">Action</div>
                 </div>
 
-                <div v-for="(part, index) in this.partipants" :key="index" class="row">
+                <div v-for="(part, index) in this.activeParticipants" :key="index" class="row">
                   <div class="cell latest-bidds" data-title="Latest-bidds">
                     {{part.last_score}}
                   </div>
@@ -102,7 +179,7 @@
                   <div class="cell bidder" data-title="Bidder">NAME 1</div>
                   <div class="cell crownloan" data-title="Crowdloan">No</div>
                   <div class="cell leases" data-title="Leases">1-2</div>
-                  <div class="cell value" data-title="Value">100.000 UNIT</div>
+                  <div class="cell value" data-title="Value">100.000 CELL</div>
                   <div class="cell action">
                     <div class="add-bid">
                       <div class="bid-button bid pk-bid" onclick="swa()">
@@ -119,7 +196,7 @@
                   <div class="cell bidder" data-title="Bidder">NAME 1</div>
                   <div class="cell crownloan" data-title="Crowdloan">No</div>
                   <div class="cell leases" data-title="Leases">1-2</div>
-                  <div class="cell value" data-title="Value">100.000 UNIT</div>
+                  <div class="cell value" data-title="Value">100.000 CELL</div>
                   <div class="cell action">
                     <div class="add-bid">
                       <div class="bid-button bid pk-bid" onclick="swa()">
@@ -134,54 +211,33 @@
         </article>
         <article
           class="accordion-item"
-          :class="[current === 1 ? 'accordion-active' : '']"
-          data-actab-group="0"
-          data-actab-id="1"
-          v-on:click="onChangeTab(1)"
-        >
-          <h4 class="accordion-item__label">Latest</h4>
-          <div class="accordion-item__container">
-            <p>
-              reprehenderit temporibus, assumenda cupiditate consequatur soluta
-              odit ex repudiandae delectus cumque, provident hic sed quod? Quis,
-              nam. Similique eaque quae vel recusandae expedita qui sint fugiat,
-              nisi assumenda et ex molestiae atque deleniti magni, ipsam libero!
-            </p>
-          </div>
-        </article>
-        <article
-          class="accordion-item"
-          :class="[current === 2 ? 'accordion-active' : '']"
-          data-actab-group="0"
-          data-actab-id="2"
-          v-on:click="onChangeTab(2)"
-        >
-          <h4 class="accordion-item__label">Future</h4>
-          <div class="accordion-item__container">
-            <p>
-              psum dolor sit amet, consectetur adipisicing elit. Voluptates,
-              deserunt minima? Ut facere minus, ipsa dolore
-            </p>
-          </div>
-        </article>
-        <article
-          class="accordion-item"
           :class="[current === 3 ? 'accordion-active' : '']"
           data-actab-group="0"
           data-actab-id="3"
           v-on:click="onChangeTab(3)"
         >
-          <h4 class="accordion-item__label">Winners</h4>
           <div class="accordion-item__container">
-            <p>
-              aborum similique facere quae. Quo cupiditate ad iste qui aliquam
-              quibusdam quod, ut doloremque ipsa quas soluta, sapiente possimus,
-              tempora rerum ab nesciunt vitae molestiae dolor earum illum
-              repudiandae! Voluptas sed, soluta facere nisi perferendis
-              cupiditate! Dicta et praesentium non ab, quod commodi, illo saepe
-              accusantium tempora autem eos nemo. Animi, pariatur placeat
-              laudantium dolorib!
-            </p>
+            <div class="auction-info">
+            </div>
+            <div class="wrapper">
+              <div class="table">
+                <div class="row header">
+                  <div class="cell">Project Name</div>
+                  <div class="cell">Crowdloan</div>
+                  <div class="cell">Leases</div>
+                  <div class="cell">Value</div>
+                  <div class="cell">Manager</div>
+                </div>
+
+                <div v-for="(part, index) in this.winners" :key="index" class="row">
+                  <div class="cell project_name" data-title="Project Name">{{part.project_name}}</div>
+                  <div class="cell crownloan" data-title="Crowdloan">{{part.isCrowdloan ? 'YES' : 'NO'}}</div>
+                  <div class="cell leases" data-title="Leases">{{part.st_rng}}-{{part.end_rng}}</div>
+                  <div class="cell value" data-title="Value">{{part.totalValue}}</div>
+                  <div class="cell manager" data-title="Manager">{{part.owner.substring(0,6)+'...'+part.owner.substring(part.owner.length-4,part.owner.length)}}</div>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
       </section>
@@ -198,6 +254,39 @@
               <span>Value: </span> <input v-model.number="amount" />
             </div>
             <div class="vote-button" @click="voteToProject()">BID</div>
+          </div>
+        </div>
+      </modal>
+      <modal name="apply-modal" :width="300" :height="500">
+        <div class="bid-modal">
+          <h1 align="center">Apply</h1>
+          <div class="inner-div">
+            <div style="margin-bottom: 10px;">
+              <span>ProjectName: </span>
+              <input v-model="projectName"  class="full-width" />
+            </div>
+            <div style="margin-bottom: 10px;">
+              <span>CrowdLoan: </span>
+              <select v-model="isCrowdedLoan" class="full-width">
+                <option value=1>Yes</option>
+                <option value=0>No</option>
+              </select>
+            </div>
+            <div>
+              <span>Range: </span>
+            </div>
+            <div style="margin-bottom: 10px; display:flex">
+              <input type="number" min="1" max="8" v-model.number="applyStRng" style="flex-grow:1" /> ~
+              <input type="number" min="1" max="8" v-model.number="applyEndRng" style="flex-grow:1"/>
+            </div>
+            <div style="margin-bottom: 10px;">
+              <span>Bio: </span>
+              <textarea v-model="bio" class="full-width"></textarea>
+            </div>
+            <div style="margin-bottom: 30px;">
+              <span>URL: </span> <input type="text" v-model="url" class="full-width"/>
+            </div>
+            <div class="vote-button" @click="applyProject()">Apply</div>
           </div>
         </div>
       </modal>
@@ -219,11 +308,20 @@ export default {
     ethereum: window.ethereum,
     networkId: '1',
     account: '',
-    partipants: [],
+    activeAuction: {},
+    activeParticipants: [],
+    passedAuctions: [],
+    winners: [],
     st_rng: 1,
     end_rng: 1,
     amount: 0,
-    cur_participant: ''
+    cur_participant: '',
+    projectName: '',
+    isCrowdedLoan: 0,
+    applyStRng: 1,
+    applyEndRng: 1,
+    bio: '',
+    url: ''
   }),
   computed: {
     web3 () {
@@ -259,21 +357,68 @@ export default {
   },
 
   methods: {
-    async getParticipants () {
-      await this.contractObj.methods.getDeployedPartipants().call().then(async res => {
+    async getActiveAuction () {
+      console.log('getActiveAuction')
+      await this.contractObj.methods.getActiveAuction().call().then(async res => {
+        this.activeAuction = res
+        console.log(this.activeAuction)
+      })
+    },
+
+    async getActiveParticipants () {
+      await this.contractObj.methods.getDeployedPartipants(0).call().then(async res => {
         const promises = res.map(async address => {
           const partContractObj = new this.web3Obj.eth.Contract(Participant.abi, address)
           const res = await partContractObj.methods.getParticipantInfo().call()
           return res
         })
-        this.partipants = await Promise.all(promises)
-        this.partipants = this.partipants.map((pat, i) => ({
+        this.activeParticipants = await Promise.all(promises)
+        this.activeParticipants = this.activeParticipants.map((pat, i) => ({
           ...pat,
           last_score: Web3.utils.fromWei(pat.last_score, 'ether'),
           totalValue: Web3.utils.fromWei(pat.totalValue, 'ether'),
           address: res[i]
         }))
-        console.log(this.partipants)
+        console.log(this.activeParticipants)
+      })
+    },
+
+    async getPassedAuctions () {
+      await this.contractObj.methods.getPassedAuctionCount().call().then(async res => {
+        let temp = []
+        for (let i = 1; i <= res; i++) temp.push(i)
+        const promises1 = temp.map(async (val, idx) => {
+          const auction = await this.contractObj.methods.getPassedAuction(idx).call()
+          return auction
+        })
+        const auctionAddresses = await Promise.all(promises1)
+        const promises2 = auctionAddresses.map(async auction => {
+          const promises = auction.map(async addr => {
+            const partContractObj = new this.web3Obj.eth.Contract(Participant.abi, addr)
+            const res = await partContractObj.methods.getParticipantInfo().call()
+            return res
+          })
+          const res = await Promise.all(promises)
+          return res
+        })
+        this.passedAuctions = await Promise.all(promises2)
+        console.log('passedAuctions:', this.passedAuctions)
+      })
+    },
+
+    async getWinners () {
+      await this.contractObj.methods.getWinnerParticipants().call().then(async res => {
+        const promises = res.map(async address => {
+          const partContractObj = new this.web3Obj.eth.Contract(Participant.abi, address)
+          const res = await partContractObj.methods.getParticipantInfo().call()
+          return res
+        })
+        this.winners = await Promise.all(promises)
+        this.winners = this.winners.map((pat, i) => ({
+          ...pat,
+          totalValue: Web3.utils.fromWei(pat.totalValue, 'ether')
+        }))
+        console.log(this.winners)
       })
     },
 
@@ -287,7 +432,10 @@ export default {
       } else {
         console.log('please change your network to ethereum mainnet')
       }
-      this.getParticipants()
+      this.getActiveAuction()
+      this.getActiveParticipants()
+      this.getPassedAuctions()
+      this.getWinners()
     },
 
     onChangeTab (index) {
@@ -295,11 +443,31 @@ export default {
     },
 
     showBidModal (index) {
-      this.st_rng = this.partipants[index].st_rng
-      this.end_rng = this.partipants[index].end_rng
+      this.st_rng = this.activeParticipants[index].st_rng
+      this.end_rng = this.activeParticipants[index].end_rng
       this.amount = 10
-      this.cur_participant = this.partipants[index].address
+      this.cur_participant = this.activeParticipants[index].address
       this.$modal.show('vote-modal')
+    },
+
+    showApplyModal () {
+      this.projectName = ''
+      this.isCrowdedLoan = 0
+      this.applyStRng = 1
+      this.applyEndRng = 8
+      this.bio = ''
+      this.url = ''
+      this.$modal.show('apply-modal')
+      console.log('showing appy modal')
+    },
+
+    applyProject () {
+      console.log('Applying project', this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.bio, this.url, this.current)
+      const isActive = this.current === 0 ? 0 : 1
+      this.contractObj.methods.applyTo(isActive, this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.url, this.bio).send({ from: this.account, value: 10 }).then(res => {
+        console.log(res)
+        document.location.reload()
+      })
     },
 
     async voteToProject () {
@@ -1217,6 +1385,10 @@ h4.accordion-item__title {
 .row.header {
   font-weight: 500;
   color: #fff;
+}
+
+.full-width {
+  width: 100% !important
 }
 
 @media screen and (max-width: 580px) {

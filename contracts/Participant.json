@@ -71,6 +71,19 @@
       "type": "function"
     },
     {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "blockedType_",
+          "type": "bool"
+        }
+      ],
+      "name": "blocked",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
       "inputs": [],
       "name": "brief",
       "outputs": [
@@ -253,6 +266,26 @@
           "internalType": "uint256",
           "name": "totalValue",
           "type": "uint256"
+        },
+        {
+          "internalType": "string",
+          "name": "project_name",
+          "type": "string"
+        },
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "internalType": "string",
+          "name": "bio",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "uri",
+          "type": "string"
         }
       ],
       "stateMutability": "view",

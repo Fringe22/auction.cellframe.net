@@ -1,18 +1,17 @@
 <template>
   <div id="app">
     <top-bar />
-    <content-view />
+    <router-view />
   </div>
 </template>
 
 <script>
 import TopBar from '@/components/TopBar.vue'
-import ContentView from '@/components/ContentView.vue'
+
 export default {
   name: 'App',
   components: {
-    TopBar,
-    ContentView
+    TopBar
   }
 }
 </script>
