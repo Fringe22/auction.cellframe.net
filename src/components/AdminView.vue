@@ -123,7 +123,7 @@
                   <a>Create</a>
                 </div>
               </div>
-              <div v-if="this.activeAuction.auctionState == 1 || this.activeAuction.auctionState == 2" class="add-bid flex-item bid-button">
+              <div v-if="this.futureAuction.auctionState == 1 || this.futureAuction.auctionState == 2" class="add-bid flex-item bid-button">
                 <div class="bid pk-bid" @click="showAddModal()">
                   <a>Add</a>
                 </div>

@@ -60,7 +60,7 @@
                 </div>
                 <div class="indicator">
                   <div class="high-text">Last</div>
-                  <div class="bottom-text">8</div>
+                  <div class="bottom-text">{{this.activeAuction.maxRange}}</div>
                 </div>
                 <div class="indicator">
                   <div class="high-text">Total Score</div>
@@ -143,7 +143,7 @@
           v-on:click="onChangeTab(2)"
         >
           <div class="accordion-item__container">
-            <div class="auction-info">
+            <div v-if="this.futureAuction.auctionState != 0"  class="auction-info">
               <div class="info">
                 <div class="indicator">
                   <div class="high-text">First</div>
@@ -151,7 +151,7 @@
                 </div>
                 <div class="indicator">
                   <div class="high-text">Last</div>
-                  <div class="bottom-text">8</div>
+                  <div class="bottom-text">{{this.futureAuction.maxRange}}</div>
                 </div>
               </div>
               <div class="add-bid">
@@ -160,7 +160,7 @@
                 </div>
               </div>
             </div>
-            <div  v-if="this.futureAuction.auctionState == 1 || this.futureAuction.auctionState == 2"  class="wrapper">
+            <div v-if="this.futureAuction.auctionState == 1" class="wrapper">
               <div class="table">
                 <div class="row header">
                   <div class="cell">Project Name</div>
