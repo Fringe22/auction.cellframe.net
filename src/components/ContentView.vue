@@ -52,7 +52,7 @@
           </div>
 
           <div class="accordion-item__container">
-            <div v-if="this.activeAuction.auctionState == 1 || this.activeAuction.auctionState == 2"  class="auction-info">
+            <div v-if="this.activeAuction.auctionState == 1 || this.activeAuction.auctionState == 2 || this.activeAuction.auctionState == 3"  class="auction-info">
               <div class="info">
                 <div class="indicator">
                   <div class="high-text">First</div>
@@ -63,37 +63,37 @@
                   <div class="bottom-text">8</div>
                 </div>
                 <div class="indicator">
-                  <div class="high-text">Total</div>
-                  <div class="bottom-text">1,700,000 CELL</div>
+                  <div class="high-text">Total Score</div>
+                  <div class="bottom-text">{{this.activeAuctionTotalFund}}</div>
                 </div>
               </div>
-              <div class="add-bid">
+              <div v-if="this.activeAuction.auctionState != 3" class="add-bid">
                 <div class="bid-button bid pk-bid" @click="showApplyModal()">
                   <a>Apply</a>
                 </div>
               </div>
             </div>
-            <div  v-if="this.activeAuction.auctionState == 1 || this.activeAuction.auctionState == 2"  class="wrapper">
+            <div  v-if="this.activeAuction.auctionState == 1 || this.activeAuction.auctionState == 2 || this.activeAuction.auctionState == 3"  class="wrapper">
               <div class="table">
                 <div class="row header">
-                  <div class="cell">Latest bidds</div>
+                  <div class="cell">Latest Score</div>
                   <div class="cell">Bidder</div>
                   <div class="cell">Crowdloan</div>
                   <div class="cell">Leases</div>
-                  <div class="cell">Value</div>
-                  <div class="cell">Action</div>
+                  <div class="cell">Score</div>
+                  <div v-if="this.activeAuction.auctionState != 3" class="cell">Action</div>
                 </div>
 
-                <div v-for="(part, index) in this.activeParticipants" :key="index" class="row">
+                <div v-for="(part, index) in this.activeParties" :key="index" class="row">
                   <div class="cell latest-bidds" data-title="Latest-bidds">
                     {{part.last_score}}
                   </div>
-                  <div class="cell bidder" data-title="Bidder">{{part.bidder.substring(0,6)+'...'+part.bidder.substring(part.bidder.length-4,part.bidder.length)}}</div>
-                  <div class="cell crownloan" data-title="Crowdloan">{{part.isCrowdloan ? 'YES' : 'NO'}}</div>
-                  <div class="cell leases" data-title="Leases">{{part.st_rng}}-{{part.end_rng}}</div>
+                  <div class="cell bidder" data-title="Bidder">{{part.bidder}}</div>
+                  <div class="cell crownloan" data-title="Crowdloan">{{part.isCrowdloan}}</div>
+                  <div class="cell leases" data-title="Leases">{{part.leases}}</div>
                   <div class="cell value" data-title="Value">{{part.totalValue}}</div>
-                  <div class="cell action">
-                    <div class="add-bid">
+                  <div v-if="part.auctionState != 3" class="cell action">
+                    <div  class="add-bid">
                       <div class="bid-button bid pk-bid" @click="showBidModal(index)">
                         <a>+ Bid</a>
                       </div>
@@ -144,66 +144,34 @@
         >
           <div class="accordion-item__container">
             <div class="auction-info">
+              <div class="info">
+                <div class="indicator">
+                  <div class="high-text">First</div>
+                  <div class="bottom-text">1</div>
+                </div>
+                <div class="indicator">
+                  <div class="high-text">Last</div>
+                  <div class="bottom-text">8</div>
+                </div>
+              </div>
+              <div class="add-bid">
+                <div class="bid-button bid pk-bid" @click="showApplyModal()">
+                  <a>Apply</a>
+                </div>
+              </div>
             </div>
-            <div class="wrapper">
+            <div  v-if="this.futureAuction.auctionState == 1 || this.futureAuction.auctionState == 2"  class="wrapper">
               <div class="table">
                 <div class="row header">
-                  <div class="cell">Latest bidds</div>
-                  <div class="cell">Bidder</div>
+                  <div class="cell">Project Name</div>
                   <div class="cell">Crowdloan</div>
                   <div class="cell">Leases</div>
-                  <div class="cell">Value</div>
-                  <div class="cell">Action</div>
                 </div>
 
-                <div v-for="(part, index) in this.activeParticipants" :key="index" class="row">
-                  <div class="cell latest-bidds" data-title="Latest-bidds">
-                    {{part.last_score}}
-                  </div>
-                  <div class="cell bidder" data-title="Bidder">{{part.bidder.substring(0,6)+'...'+part.bidder.substring(part.bidder.length-4,part.bidder.length)}}</div>
+                <div v-for="(part, index) in this.futureParticipants" :key="index" class="row">
+                  <div class="cell Project Name" data-title="Project Name">{{part.project_name}}</div>
                   <div class="cell crownloan" data-title="Crowdloan">{{part.isCrowdloan ? 'YES' : 'NO'}}</div>
                   <div class="cell leases" data-title="Leases">{{part.st_rng}}-{{part.end_rng}}</div>
-                  <div class="cell value" data-title="Value">{{part.totalValue}}</div>
-                  <div class="cell action">
-                    <div class="add-bid">
-                      <div class="bid-button bid pk-bid" @click="showBidModal(index)">
-                        <a>+ Bid</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="cell latest-bidds" data-title="Latest-bidds">
-                    2,002
-                  </div>
-                  <div class="cell bidder" data-title="Bidder">NAME 1</div>
-                  <div class="cell crownloan" data-title="Crowdloan">No</div>
-                  <div class="cell leases" data-title="Leases">1-2</div>
-                  <div class="cell value" data-title="Value">100.000 CELL</div>
-                  <div class="cell action">
-                    <div class="add-bid">
-                      <div class="bid-button bid pk-bid" onclick="swa()">
-                        <a>+ Bid</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="row">
-                  <div class="cell latest-bidds" data-title="Latest-bidds">
-                    2,002
-                  </div>
-                  <div class="cell bidder" data-title="Bidder">NAME 1</div>
-                  <div class="cell crownloan" data-title="Crowdloan">No</div>
-                  <div class="cell leases" data-title="Leases">1-2</div>
-                  <div class="cell value" data-title="Value">100.000 CELL</div>
-                  <div class="cell action">
-                    <div class="add-bid">
-                      <div class="bid-button bid pk-bid" onclick="swa()">
-                        <a>+ Bid</a>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -309,7 +277,9 @@ export default {
     networkId: '1',
     account: '',
     activeAuction: {},
+    futureAuction: {},
     activeParticipants: [],
+    futureParticipants: [],
     passedAuctions: [],
     winners: [],
     st_rng: 1,
@@ -333,6 +303,20 @@ export default {
       } else {
         return this.$store.state.myChainId
       }
+    },
+    activeParties () {
+      return this.activeParticipants.map(par => ({
+        last_score: par.last_score,
+        project_name: par.project_name,
+        bidder: par.bidder.substring(0, 6) + '...' + par.bidder.substring(par.bidder.length - 4, par.bidder.length),
+        isCrowdloan: par.isCrowdloan ? 'YES' : 'NO',
+        leases: par.st_rng + '-' + par.end_rng,
+        totalValue: par.totalValue,
+        auctionState: this.activeAuction.auctionState
+      }))
+    },
+    activeAuctionTotalFund () {
+      return this.activeParticipants.reduce((totalValue, cur) => totalValue + parseInt(cur.totalValue), 0)
     }
   },
 
@@ -383,6 +367,30 @@ export default {
       })
     },
 
+    async getFutureAuction () {
+      console.log('getFutureAuction')
+      await this.contractObj.methods.getFutureAuction().call().then(async res => {
+        this.futureAuction = res
+        console.log(this.futureAuction)
+      })
+    },
+
+    async getFutureParticipants () {
+      await this.contractObj.methods.getDeployedPartipants(1).call().then(async res => {
+        const promises = res.map(async address => {
+          const partContractObj = new this.web3Obj.eth.Contract(Participant.abi, address)
+          const res = await partContractObj.methods.getParticipantInfo().call()
+          return res
+        })
+        this.futureParticipants = await Promise.all(promises)
+        // this.futureParticipants = this.futureParticipants.map((pat, i) => ({
+        //   ...pat,
+        //   address: res[i]
+        // }))
+        console.log(this.futureParticipants)
+      })
+    },
+
     async getPassedAuctions () {
       await this.contractObj.methods.getPassedAuctionCount().call().then(async res => {
         let temp = []
@@ -425,7 +433,7 @@ export default {
     chainChanged (networkId) {
       this.networkId = networkId
       console.log('chainChanged - networkID: ', networkId)
-      if (Number(networkId) === 3) {
+      if (Number(networkId) === 5777) {
         this.web3Obj = new Web3(Web3.givenProvider || 'ws://localhost:8545')
         this.contractAddr = Primary.deployedAddress
         this.contractObj = new this.web3Obj.eth.Contract(Primary.abi, this.contractAddr)
@@ -434,6 +442,8 @@ export default {
       }
       this.getActiveAuction()
       this.getActiveParticipants()
+      this.getFutureAuction()
+      this.getFutureParticipants()
       this.getPassedAuctions()
       this.getWinners()
     },

@@ -118,59 +118,57 @@
         >
           <div class="accordion-item__container">
             <div class="auction-info full-width align-right flex-container">
-              <div class="add-bid flex-item bid-button">
-                <div class="bid pk-bid" @click="createFutureAuction()">
+              <div v-if="this.futureAuction.auctionState == 0" class="add-bid flex-item bid-button">
+                <div class="bid pk-bid" @click="showCreateAuctionModal()">
                   <a>Create</a>
                 </div>
               </div>
-              <div class="add-bid flex-item bid-button">
+              <div v-if="this.activeAuction.auctionState == 1 || this.activeAuction.auctionState == 2" class="add-bid flex-item bid-button">
                 <div class="bid pk-bid" @click="showAddModal()">
                   <a>Add</a>
                 </div>
               </div>
             </div>
             <div class="wrapper">
-              <div class="table">
+              <div v-if="this.futureAuction.auctionState == 0">
+                No Auction
+              </div>
+              <div v-else class="table">
                 <div class="row header">
-                  <div class="cell">Latest bidds</div>
-                  <div class="cell">Bidder</div>
-                  <div class="cell">Crowdloan</div>
+                  <div class="cell">Project_name</div>
+                  <div class="cell">CROWDLOAN</div>
                   <div class="cell">Leases</div>
-                  <div class="cell">Value</div>
+                  <!-- <div class="cell">Manager</div> -->
                   <div class="cell">Action</div>
                 </div>
 
-                <div v-for="(part, index) in this.partipants" :key="index" class="row">
-                  <div class="cell latest-bidds" data-title="Latest-bidds" @click="showDetailModal(index)">
-                    {{part.last_score}}
+                <div v-for="(app, index) in this.futureApplications" :key="index" class="row">
+                  <div class="cell project_name" data-title="Project Name" @click="showDetailModal(index)">
+                    {{app.project_name}}
                   </div>
-                  <div class="cell bidder" data-title="Bidder" @click="showDetailModal(index)">{{part.bidder.substring(0,6)+'...'+part.bidder.substring(part.bidder.length-4,part.bidder.length)}}</div>
-                  <div class="cell crownloan" data-title="Crowdloan" @click="showDetailModal(index)">{{part.isCrowdloan ? 'YES' : 'NO'}}</div>
-                  <div class="cell leases" data-title="Leases" @click="showDetailModal(index)">{{part.st_rng}}-{{part.end_rng}}</div>
-                  <div class="cell value" data-title="Value" @click="showDetailModal(index)">{{part.totalValue}}</div>
-                  <div class="actionCell">
-                    <div class="add-bid" v-if="part.state === 0">
-                      <div class="success-button bid pk-bid" @click="setParticipantState(index,1)">
-                        <a>Approve</a>
-                      </div>
-                    </div>
-                    <div class="add-bid" v-if="part.state === 0">
-                      <div class="bid-button bid pk-bid" @click="setParticipantState(index,2)">
-                        <a>Decline</a>
-                      </div>
-                    </div>
-                    <div v-if="part.state === 1">
-                      Accepted
-                    </div>
-                    <div v-if="part.state === 2">
-                      Declined
-                    </div>
-                    <div v-if="part.state === 3">
-                      Blocked
-                    </div>
-                    <div class="add-bid" v-if="part.state === 1">
+                  <div class="cell crownloan" data-title="CROWDLOAN" @click="showDetailModal(index)">{{app.project_type ? 'YES' : 'NO'}}</div>
+                  <div class="cell leases" data-title="Leases" @click="showDetailModal(index)">{{app.start_range}}-{{app.end_range}}</div>
+                  <!-- <div class="cell manager" data-title="MANAGER" @click="showDetailModal(index)">{{ this.activeAuction ? this.activeAuction.applicants[index].substring(0,6)+'...'+this.activeAuction.applicants[index].substring(this.activeAuction.applicants[index].length-4,this.activeAuction.applicants[index].length) : '0'}}</div> -->
+                  <!-- this.activeAuction.applicants[index].substring(0,6)+'...'+this.activeAuction.applicants[index].substring(this.activeAuction.applicants[index].length-4,this.activeAuction.applicants[index].length) -->
+                  <div class="cell action" data-title="ACTION">
+                    <div v-if="app.state == 1">
+                      Approved
                       <div class="bid-button bid pk-bid" @click="showBlockModal(index)">
                         <a>Block</a>
+                      </div>
+                    </div>
+                    <div v-else-if="app.state == 2">
+                      Declined
+                    </div>
+                    <div v-else-if="app.state == 3">
+                      Blocked
+                    </div>
+                    <div v-else>
+                      <div class="success-button bid pk-bid" @click="setParticipantState(index,1)">
+                        Approve
+                      </div>
+                      <div class="bid-button bid pk-bid" @click="setParticipantState(index,2)">
+                        Decline
                       </div>
                     </div>
                   </div>
@@ -205,7 +203,7 @@
               <input v-model="projectName"  class="full-width" />
             </div>
             <div style="margin-bottom: 10px;">
-              <span>IsCrowdedLoan: </span>
+              <span>CrowdLoan: </span>
               <select v-model="isCrowdedLoan" class="full-width">
                 <option value=1>Yes</option>
                 <option value=0>No</option>
@@ -347,6 +345,7 @@ export default {
     activeAuction: {},
     activeApplications: [],
     futureAuction: {},
+    futureApplications: [],
     maxRange: 8,
     minimalCellSlotPrice: 250000
   }),
@@ -398,10 +397,24 @@ export default {
       })
     },
 
+    async getFutureAuction () {
+      console.log('getFutureAuction')
+      await this.contractObj.methods.getFutureAuction().call().then(async res => {
+        this.futureAuction = res
+        const promises = res.applicants.map(async address => {
+          const res = await this.contractObj.methods.getApplication(1, address).call()
+          return res
+        })
+        this.futureApplications = await Promise.all(promises)
+        console.log(this.futureApplications)
+        console.log(this.futureAuction)
+      })
+    },
+
     chainChanged (networkId) {
       this.networkId = networkId
       console.log('chainChanged - networkID: ', networkId)
-      if (Number(networkId) === 3) {
+      if (Number(networkId) === 5777) {
         this.web3Obj = new Web3(Web3.givenProvider || 'ws://localhost:8545')
         this.contractAddr = Primary.deployedAddress
         this.contractObj = new this.web3Obj.eth.Contract(Primary.abi, this.contractAddr)
@@ -409,6 +422,7 @@ export default {
         console.log('please change your network to ethereum mainnet')
       }
       this.getActiveAuction()
+      this.getFutureAuction()
     },
 
     onChangeTab (index) {
@@ -424,7 +438,7 @@ export default {
     },
 
     setParticipantState (index, state) {
-      const applicant = this.activeAuction.applicants[index]
+      const applicant = this.current === 0 ? this.activeAuction.applicants[index] : this.futureAuction.applicants[index]
       if (state === 1) {
         this.contractObj.methods.approve(this.current, applicant).send({from: this.account}).then(res => {
           document.location.reload()
@@ -504,7 +518,10 @@ export default {
     },
 
     createFutureAuction () {
-      console.log('creating auction')
+      console.log('creating future auction')
+      this.contractObj.methods.createFutureAuction(this.maxRange, this.minimalCellSlotPrice).send({from: this.account}).then(res => {
+        document.location.reload()
+      })
     },
 
     startAuction () {
