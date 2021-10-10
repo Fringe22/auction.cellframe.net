@@ -433,7 +433,7 @@ export default {
     chainChanged (networkId) {
       this.networkId = networkId
       console.log('chainChanged - networkID: ', networkId)
-      if (Number(networkId) === 5777) {
+      if (Number(networkId) === 3) {
         this.web3Obj = new Web3(Web3.givenProvider || 'ws://localhost:8545')
         this.contractAddr = Primary.deployedAddress
         this.contractObj = new this.web3Obj.eth.Contract(Primary.abi, this.contractAddr)
