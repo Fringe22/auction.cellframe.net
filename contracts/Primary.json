@@ -1,31 +1,7 @@
 {
   "contractName": "Primary",
-  "deployedAddress": "0x613bC531573520D8B7AaE71C5B812cf0Eb0778e7",
+  "deployedAddress": "0x0512dcf1B16aeAC036C3bDBf64C950d06E8fe602",
   "abi": [
-    {
-      "inputs": [
-        {
-          "internalType": "address",
-          "name": "cellSlotsAddress_",
-          "type": "address"
-        }
-      ],
-      "stateMutability": "nonpayable",
-      "type": "constructor"
-    },
-    {
-      "inputs": [],
-      "name": "PLEDGE_AMOUNT",
-      "outputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
     {
       "inputs": [
         {
@@ -59,9 +35,29 @@
           "type": "string"
         },
         {
+          "internalType": "bool",
+          "name": "hasGovernance",
+          "type": "bool"
+        },
+        {
           "internalType": "string",
-          "name": "_bio",
+          "name": "token_name",
           "type": "string"
+        },
+        {
+          "internalType": "uint256",
+          "name": "max_supply",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "max_reward",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "mag",
+          "type": "uint256"
         }
       ],
       "name": "applyTo",
@@ -88,92 +84,6 @@
       "type": "function"
     },
     {
-      "inputs": [],
-      "name": "auctionEndPhaseStartTime",
-      "outputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
-      "inputs": [],
-      "name": "auctionEndTime",
-      "outputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
-      "inputs": [],
-      "name": "auctionFinishTime",
-      "outputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
-      "inputs": [],
-      "name": "auctionStartTime",
-      "outputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "name": "auctions",
-      "outputs": [
-        {
-          "internalType": "uint256",
-          "name": "numOfApplicants",
-          "type": "uint256"
-        },
-        {
-          "internalType": "uint256",
-          "name": "maxRange",
-          "type": "uint256"
-        },
-        {
-          "internalType": "uint256",
-          "name": "minimalCellSlotPrice",
-          "type": "uint256"
-        },
-        {
-          "internalType": "uint256",
-          "name": "auctionState",
-          "type": "uint256"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
       "inputs": [
         {
           "internalType": "uint256",
@@ -194,19 +104,6 @@
       "name": "blockParticipant",
       "outputs": [],
       "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [],
-      "name": "cellSlots",
-      "outputs": [
-        {
-          "internalType": "contract CellSlotsInterface",
-          "name": "",
-          "type": "address"
-        }
-      ],
-      "stateMutability": "view",
       "type": "function"
     },
     {
@@ -278,9 +175,29 @@
           "type": "string"
         },
         {
+          "internalType": "bool",
+          "name": "hasGovernance",
+          "type": "bool"
+        },
+        {
           "internalType": "string",
-          "name": "_bio",
+          "name": "token_name",
           "type": "string"
+        },
+        {
+          "internalType": "uint256",
+          "name": "max_supply",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "max_reward",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "mag",
+          "type": "uint256"
         }
       ],
       "name": "createApprovedParticipant",
@@ -335,6 +252,221 @@
       "name": "finishVoting",
       "outputs": [],
       "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "ownerAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "rank",
+          "type": "uint256"
+        }
+      ],
+      "name": "mintSlotTo",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "requestId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "randomness",
+          "type": "uint256"
+        }
+      ],
+      "name": "rawFulfillRandomness",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "selectWinner",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newAddress",
+          "type": "address"
+        }
+      ],
+      "name": "setCellSlotsAddress",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "isActive",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "price",
+          "type": "uint256"
+        }
+      ],
+      "name": "setMinimalCellSlotPrice",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "startTime_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "endPhaseStartTime_",
+          "type": "uint256"
+        }
+      ],
+      "name": "startAuction",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "cellSlotsAddress_",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "auctionEndPhaseStartTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "auctionEndTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "auctionFinishTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "auctions",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "numOfApplicants",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "maxRange",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "minimalCellSlotPrice",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "auctionState",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "auctionStartTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "cellSlots",
+      "outputs": [
+        {
+          "internalType": "contract CellSlotsInterface",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
       "type": "function"
     },
     {
@@ -398,23 +530,33 @@
               "type": "string"
             },
             {
+              "internalType": "uint256",
+              "name": "range",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "hasGovernance",
+              "type": "bool"
+            },
+            {
               "internalType": "string",
-              "name": "brief",
+              "name": "token_name",
               "type": "string"
             },
             {
               "internalType": "uint256",
-              "name": "start_range",
+              "name": "max_supply",
               "type": "uint256"
             },
             {
               "internalType": "uint256",
-              "name": "end_range",
+              "name": "max_reward",
               "type": "uint256"
             },
             {
               "internalType": "uint256",
-              "name": "applyTime",
+              "name": "mag_num",
               "type": "uint256"
             },
             {
@@ -537,24 +679,6 @@
       "type": "function"
     },
     {
-      "inputs": [
-        {
-          "internalType": "address",
-          "name": "ownerAddress",
-          "type": "address"
-        },
-        {
-          "internalType": "uint256",
-          "name": "rank",
-          "type": "uint256"
-        }
-      ],
-      "name": "mintSlotTo",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
       "inputs": [],
       "name": "owner",
       "outputs": [
@@ -592,90 +716,16 @@
       "type": "function"
     },
     {
-      "inputs": [
-        {
-          "internalType": "bytes32",
-          "name": "requestId",
-          "type": "bytes32"
-        },
-        {
-          "internalType": "uint256",
-          "name": "randomness",
-          "type": "uint256"
-        }
-      ],
-      "name": "rawFulfillRandomness",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
       "inputs": [],
-      "name": "selectWinner",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "address",
-          "name": "newAddress",
-          "type": "address"
-        }
-      ],
-      "name": "setCellSlotsAddress",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [
+      "name": "PLEDGE_AMOUNT",
+      "outputs": [
         {
           "internalType": "uint256",
-          "name": "isActive",
-          "type": "uint256"
-        },
-        {
-          "internalType": "uint256",
-          "name": "price",
+          "name": "",
           "type": "uint256"
         }
       ],
-      "name": "setMinimalCellSlotPrice",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "uint256",
-          "name": "startTime_",
-          "type": "uint256"
-        },
-        {
-          "internalType": "uint256",
-          "name": "endPhaseStartTime_",
-          "type": "uint256"
-        }
-      ],
-      "name": "startAuction",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "address",
-          "name": "newOwner",
-          "type": "address"
-        }
-      ],
-      "name": "transferOwnership",
-      "outputs": [],
-      "stateMutability": "nonpayable",
+      "stateMutability": "view",
       "type": "function"
     },
     {

@@ -225,17 +225,17 @@
           </div>
         </div>
       </modal>
-      <modal name="apply-modal" :width="300" :height="500">
+      <modal name="apply-modal" :width="300" :height="650">
         <div class="bid-modal">
           <h1 align="center">Apply</h1>
           <div class="inner-div">
             <div style="margin-bottom: 10px;">
               <span>ProjectName: </span>
-              <input v-model="projectName"  class="full-width" />
+              <input v-model="projectName"  class="full-width" style="font-size: large;" />
             </div>
             <div style="margin-bottom: 10px;">
               <span>CrowdLoan: </span>
-              <select v-model="isCrowdedLoan" class="full-width">
+              <select v-model="isCrowdedLoan" class="full-width" style="font-size: large;">
                 <option value=1>Yes</option>
                 <option value=0>No</option>
               </select>
@@ -244,15 +244,20 @@
               <span>Range: </span>
             </div>
             <div style="margin-bottom: 10px; display:flex">
-              <input type="number" min="1" max="8" v-model.number="applyStRng" style="flex-grow:1" /> ~
-              <input type="number" min="1" max="8" v-model.number="applyEndRng" style="flex-grow:1"/>
+              <input type="number" min="1" max="8" v-model.number="applyStRng" style="flex-grow:1; font-size: large;" /> ~
+              <input type="number" min="1" max="8" v-model.number="applyEndRng" style="flex-grow:1; font-size: large;"/>
             </div>
             <div style="margin-bottom: 10px;">
-              <span>Bio: </span>
-              <textarea v-model="bio" class="full-width"></textarea>
+              <span>URL: </span> <input type="text" v-model="url" class="full-width" style="font-size: large;"/>
             </div>
-            <div style="margin-bottom: 30px;">
-              <span>URL: </span> <input type="text" v-model="url" class="full-width"/>
+            <div>
+              <input type="checkbox" v-model="hasGovernance" style="font-size: large;"> hasGovernance </input>
+            </div>
+            <div>
+              Token Name: <input v-model="token_name" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
+              MAX_SUPPLY: <input v-model.number="max_supply" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
+              MAX_REWARDS: <input v-model.number="max_reward" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
+              Token Per Score: <input v-model.number="mag" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
             </div>
             <div class="vote-button" @click="applyProject()">Apply</div>
           </div>
@@ -290,8 +295,12 @@ export default {
     isCrowdedLoan: 0,
     applyStRng: 1,
     applyEndRng: 1,
-    bio: '',
-    url: ''
+    url: '',
+    hasGovernance: false,
+    token_name: '',
+    max_supply: 0,
+    max_reward: 0,
+    mag: 1
   }),
   computed: {
     web3 () {
@@ -465,16 +474,15 @@ export default {
       this.isCrowdedLoan = 0
       this.applyStRng = 1
       this.applyEndRng = 8
-      this.bio = ''
       this.url = ''
       this.$modal.show('apply-modal')
       console.log('showing appy modal')
     },
 
     applyProject () {
-      console.log('Applying project', this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.bio, this.url, this.current)
+      console.log('Applying project', this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.url, this.current)
       const isActive = this.current === 0 ? 0 : 1
-      this.contractObj.methods.applyTo(isActive, this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.url, this.bio).send({ from: this.account, value: 10 }).then(res => {
+      this.contractObj.methods.applyTo(isActive, this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.url, this.hasGovernance, this.token_name, this.max_supply, this.max_reward, this.mag).send({ from: this.account, value: 10 }).then(res => {
         console.log(res)
         document.location.reload()
       })
@@ -520,6 +528,7 @@ a {
   border: 6px solid #2d176a;
   height: 100%;
   width: 100%;
+  font-size: large;
 }
 
 .inner-div {
