@@ -8,13 +8,12 @@ job_test:
   tags:
     - testing
 
-#job_deploy:
-#  rules:
-#    - if: $CI_COMMIT_REF_NAME == "master" 
-#  script:
-#    - cd /home/gitlab-runner/ansible
-#    - ansible all -m ping
-#    - ansible-playbook playbook2.yml
-#  tags:
-#    - production
+job_deploy:
+  rules:
+    - if: $CI_COMMIT_REF_NAME == "master" 
+  script:
+    - cd /home/gitlab-runner/ansible
+    - ansible-playbook auction.yml
+  tags:
+    - testing
 
