@@ -39,9 +39,6 @@
           Winners
         </button>
       </section>
-      Could you add me on Skype, Please?
-      I have problems with Telegram and can't use it now.
-      My skype is: live:.cid.87f078071441fd80
       <section class="accordion-content">
         <article
           class="accordion-item"
