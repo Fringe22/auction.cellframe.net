@@ -147,7 +147,7 @@
                     {{app.project_name}}
                   </div>
                   <div class="cell crownloan" data-title="CROWDLOAN" @click="showDetailModal(index)">{{app.project_type ? 'YES' : 'NO'}}</div>
-                  <div class="cell leases" data-title="Leases" @click="showDetailModal(index)">{{app.start_range}}-{{app.end_range}}</div>
+                  <div class="cell leases" data-title="Leases" @click="showDetailModal(index)">{{parseInt(app.range/10)}}-{{app.range%10}}</div>
                   <!-- <div class="cell manager" data-title="MANAGER" @click="showDetailModal(index)">{{ this.activeAuction ? this.activeAuction.applicants[index].substring(0,6)+'...'+this.activeAuction.applicants[index].substring(this.activeAuction.applicants[index].length-4,this.activeAuction.applicants[index].length) : '0'}}</div> -->
                   <!-- this.activeAuction.applicants[index].substring(0,6)+'...'+this.activeAuction.applicants[index].substring(this.activeAuction.applicants[index].length-4,this.activeAuction.applicants[index].length) -->
                   <div class="cell action" data-title="ACTION">

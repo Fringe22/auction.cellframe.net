@@ -371,11 +371,11 @@ export default {
           return res
         })
         this.activeParticipants = await Promise.all(promises)
-        // this.activeParticipants = this.activeParticipants.map((pat, i) => ({
-        //   ...pat,
-        //   address: res[i]
-        // }))
-        console.log(this.activeParticipants)
+        this.activeParticipants = this.activeParticipants.map((pat, i) => ({
+          ...pat,
+          address: res[i]
+        }))
+        console.log('activeParticipants:', this.activeParticipants)
       })
     },
 
@@ -395,10 +395,10 @@ export default {
           return res
         })
         this.futureParticipants = await Promise.all(promises)
-        // this.futureParticipants = this.futureParticipants.map((pat, i) => ({
-        //   ...pat,
-        //   address: res[i]
-        // }))
+        this.futureParticipants = this.futureParticipants.map((pat, i) => ({
+          ...pat,
+          address: res[i]
+        }))
         console.log(this.futureParticipants)
       })
     },
@@ -491,7 +491,7 @@ export default {
     },
 
     async voteToProject () {
-      console.log('Vote to project: ', this.st_rng, this.end_rng, this.amount)
+      console.log('Vote to project: ', this.st_rng, this.end_rng, this.amount, this.cur_participant)
       const partContractObj = new this.web3Obj.eth.Contract(Participant.abi, this.cur_participant)
       await this.tokenContractObj.methods.approve(this.cur_participant, this.amount).send({ from: this.account }).then(res => {
         partContractObj.methods.vote(this.st_rng, this.end_rng, this.amount).send({ from: this.account }).then(res => {
