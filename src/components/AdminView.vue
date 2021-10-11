@@ -194,7 +194,7 @@
           </div>
         </div>
       </modal>
-      <modal name="add-modal" :width="300" :height="550">
+      <modal name="add-modal" :width="300" :height="750">
         <div class="bid-modal">
           <h1 align="center">Add</h1>
           <div class="inner-div">
@@ -217,16 +217,21 @@
               <input type="number" min="1" max="8" v-model.number="applyEndRng" style="flex-grow:1"/>
             </div>
             <div style="margin-bottom: 10px;">
-              <span>Bio: </span>
-              <textarea v-model="bio" class="full-width"></textarea>
-            </div>
-            <div style="margin-bottom: 10px;">
               <span>URL: </span> <input type="text" v-model="url" class="full-width"/>
             </div>
-            <div style="margin-bottom: 30px;">
+            <div style="margin-bottom: 10px;">
               <span>Address: </span>
               <textarea v-model="address" class="full-width"></textarea>
             </div>
+            <!-- <div>
+              <input type="checkbox" v-model="hasGovernance" style="font-size: large;" /> hasGovernance
+            </div>
+            <div>
+              Token Name: <input v-model="token_name" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
+              MAX_SUPPLY: <input v-model.number="max_supply" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
+              MAX_REWARDS: <input v-model.number="max_reward" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
+              Token Per Score: <input v-model.number="mag" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
+            </div> -->
             <div class="vote-button" @click="addProject()">Apply</div>
           </div>
         </div>
@@ -237,7 +242,7 @@
           <h1 align="center">Create Auction</h1>
           <div class="inner-div">
             <div style="margin-bottom: 10px;">
-              <span>Max Roupe: </span>
+              <span>Max Range: </span>
               <input type="number" v-model="maxRange"  class="full-width" />
             </div>
             <div style="margin-bottom: 10px;">

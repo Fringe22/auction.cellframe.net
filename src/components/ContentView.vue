@@ -78,10 +78,11 @@
                 <div class="row header">
                   <div class="cell">Latest Score</div>
                   <div class="cell">Bidder</div>
+                  <div class="cell">Project Name</div>
                   <div class="cell">Crowdloan</div>
                   <div class="cell">Leases</div>
                   <div class="cell">Score</div>
-                  <div v-if="this.activeAuction.auctionState != 3" class="cell">Action</div>
+                  <div v-if="this.activeAuction.auctionState == 2" class="cell">Action</div>
                 </div>
 
                 <div v-for="(part, index) in this.activeParties" :key="index" class="row">
@@ -89,10 +90,11 @@
                     {{part.last_score}}
                   </div>
                   <div class="cell bidder" data-title="Bidder">{{part.bidder}}</div>
+                  <div class="cell project_name" data-cell="Project Name">{{part.project_name}}</div>
                   <div class="cell crownloan" data-title="Crowdloan">{{part.isCrowdloan}}</div>
                   <div class="cell leases" data-title="Leases">{{part.leases}}</div>
                   <div class="cell value" data-title="Value">{{part.totalValue}}</div>
-                  <div v-if="part.auctionState != 3" class="cell action">
+                  <div v-if="part.auctionState == 2" class="cell action">
                     <div  class="add-bid">
                       <div class="bid-button bid pk-bid" @click="showBidModal(index)">
                         <a>+ Bid</a>
@@ -251,7 +253,7 @@
               <span>URL: </span> <input type="text" v-model="url" class="full-width" style="font-size: large;"/>
             </div>
             <div>
-              <input type="checkbox" v-model="hasGovernance" style="font-size: large;"> hasGovernance </input>
+              <input type="checkbox" v-model="hasGovernance" style="font-size: large;" /> hasGovernance
             </div>
             <div>
               Token Name: <input v-model="token_name" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
