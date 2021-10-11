@@ -273,27 +273,38 @@
           <div class="inner-div">
             <div style="margin-bottom: 10px;">
               <span>ProjectName: </span>
-              {{projectName}}
+              {{this.sel_app.project_name}}
             </div>
             <div style="margin-bottom: 10px;">
-              <span>IsCrowdedLoan: </span>
-              {{isCrowdedLoan}}
+              <span>CrowdLoan: </span>
+              {{this.sel_app.project_type}}
             </div>
             <div style="margin-bottom: 10px; display:flex">
               <span>Range: </span>
-              {{st_rng}} {{end_rng}}
-            </div>
-            <div style="margin-bottom: 10px;">
-              <span>Bio: </span>
-              {{bio}}
+               {{parseInt(this.sel_app.range/10)}}~{{this.sel_app.range%10}}
             </div>
             <div style="margin-bottom: 30px;">
               <span>URL: </span>
-              {{url}}
+              {{this.sel_app.link}}
             </div>
             <div class="full-width flex-container">
-              <div class="success-button flex-item" style="" @click="applyProject()">Approve</div>
-              <div class="bid-button flex-item" @click="declineProject()">Decline</div>
+              <div v-if="this.sel_app.state == 1">
+                Approved
+                <div class="bid-button bid pk-bid" @click="showBlockModal(index)">
+                  <a>Block</a>
+                </div>
+              </div>
+              <div v-else-if="this.sel_app.state == 2">
+                Declined
+              </div>
+              <div v-else-if="this.sel_app.state == 3">
+                Blocked
+              </div>
+              <div v-else>
+                <div class="success-button flex-item" style="" @click="setParticipantState(this.sel_app.index, 1)">Approve</div>
+                <div class="bid-button flex-item" @click="setParticipantState(this.sel_app.index, 2)">Decline</div>
+              </div>
+              
             </div>
           </div>
         </div>
@@ -305,7 +316,6 @@
 <script>
 import Web3 from 'web3'
 import Primary from '../../contracts/Primary.json'
-import Participant from '../../contracts/Participant.json'
 import CellToken from '../../contracts/CellToken.json'
 
 export default {
@@ -318,20 +328,19 @@ export default {
     ethereum: window.ethereum,
     networkId: '1',
     account: '',
-    st_rng: 1,
-    end_rng: 1,
     amount: 0,
     cur_participant: '',
-    projectName: '',
-    isCrowdedLoan: 0,
-    applyStRng: 1,
-    applyEndRng: 1,
-    url: '',
+    sel_app: {},
     address: '',
     hasGovernance: false,
     token_name: '',
     max_supply: 0,
     max_reward: 0,
+    projectName: '',
+    isCrowdedLoan: false,
+    applyStRng: 1,
+    applyEndRng: 1,
+    url: '',
     mag: 1,
     curbid: -1,
     activeAuction: {},
@@ -435,15 +444,10 @@ export default {
       }
     },
 
-    showDetailModal () {
-      this.projectName = 'prName'
-      this.isCrowdedLoan = 'true'
-      this.applyStRng = 'start'
-      this.applyEndRng = 'end'
-      this.url = 'url'
-      this.value = 0
-      this.$modal.show('detail-modal')
+    showDetailModal (index) {
       console.log('showing appy modal')
+      this.sel_app = { ...this.activeApplications[index], index }
+      this.$modal.show('detail-modal')
     },
 
     showAddModal () {
@@ -475,21 +479,11 @@ export default {
       this.$modal.hide('add-modal')
     },
 
-    applyProject () {
-      console.log('Applying project', this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.bio, this.url, this.current)
-      this.$modal.hide('detail-modal')
-    },
-
     createActiveAuction () {
       console.log('creating active auction', this.maxRange, this.minimalCellSlotPrice)
       this.contractObj.methods.createActiveAuction(this.maxRange, this.minimalCellSlotPrice).send({from: this.account}).then(res => {
         document.location.reload()
       })
-    },
-
-    declineProject () {
-      console.log('Declinig project', this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.bio, this.url, this.current)
-      this.$modal.hide('detail-modal')
     },
 
     blockProject (flag) {
