@@ -273,6 +273,7 @@
 import Web3 from 'web3'
 import Primary from '../../contracts/Primary.json'
 import Participant from '../../contracts/Participant.json'
+import CellToken from '../../contracts/CellToken.json'
 
 export default {
   name: 'ContentView',
@@ -280,6 +281,7 @@ export default {
     current: 0,
     web3Obj: new Web3(Web3.givenProvider || 'ws://localhost:8545'),
     contractObj: {},
+    tokenContractObj: {},
     ethereum: window.ethereum,
     networkId: '1',
     account: '',
@@ -338,6 +340,7 @@ export default {
         this.account = result[0]
         console.log(this.account)
       })
+      this.tokenContractObj = new this.web3Obj.eth.Contract(CellToken.abi, CellToken.deployedAddress)
       window.ethereum.on('chainChanged', networkId => {
         this.chainChanged(networkId)
       })
@@ -368,12 +371,10 @@ export default {
           return res
         })
         this.activeParticipants = await Promise.all(promises)
-        this.activeParticipants = this.activeParticipants.map((pat, i) => ({
-          ...pat,
-          last_score: Web3.utils.fromWei(pat.last_score, 'ether'),
-          totalValue: Web3.utils.fromWei(pat.totalValue, 'ether'),
-          address: res[i]
-        }))
+        // this.activeParticipants = this.activeParticipants.map((pat, i) => ({
+        //   ...pat,
+        //   address: res[i]
+        // }))
         console.log(this.activeParticipants)
       })
     },
@@ -433,10 +434,6 @@ export default {
           return res
         })
         this.winners = await Promise.all(promises)
-        this.winners = this.winners.map((pat, i) => ({
-          ...pat,
-          totalValue: Web3.utils.fromWei(pat.totalValue, 'ether')
-        }))
         console.log(this.winners)
       })
     },
@@ -481,20 +478,26 @@ export default {
       console.log('showing appy modal')
     },
 
-    applyProject () {
+    async applyProject () {
       console.log('Applying project', this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.url, this.current)
       const isActive = this.current === 0 ? 0 : 1
-      this.contractObj.methods.applyTo(isActive, this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.url, this.hasGovernance, this.token_name, this.max_supply, this.max_reward, this.mag).send({ from: this.account, value: 10 }).then(res => {
-        console.log(res)
-        document.location.reload()
+      await this.tokenContractObj.methods.approve(this.contractAddr, 10).send({ from: this.account }).then(res => {
+        console.log('Approved to spend 10')
+        this.contractObj.methods.applyTo(isActive, this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.url, this.hasGovernance, this.token_name, this.max_supply, this.max_reward, this.mag).send({ from: this.account }).then(res => {
+          console.log(res)
+          document.location.reload()
+        })
       })
     },
 
     async voteToProject () {
+      console.log('Vote to project: ', this.st_rng, this.end_rng, this.amount)
       const partContractObj = new this.web3Obj.eth.Contract(Participant.abi, this.cur_participant)
-      await partContractObj.methods.vote(this.st_rng, this.end_rng).send({from: this.account, value: Web3.utils.toWei(`${this.amount}`, 'ether')}).then(res => {
-        console.log(res)
-        document.location.reload()
+      await this.tokenContractObj.methods.approve(this.cur_participant, this.amount).send({ from: this.account }).then(res => {
+        partContractObj.methods.vote(this.st_rng, this.end_rng, this.amount).send({ from: this.account }).then(res => {
+          console.log(res)
+          document.location.reload()
+        })
       })
       this.$modal.hide('vote-modal')
     }

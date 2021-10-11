@@ -178,62 +178,60 @@
           </div>
         </article>
       </section>
-      <modal name="vote-modal" :width="300" :height="300">
-        <div class="bid-modal">
-          <h1 align="center">Contribute</h1>
-          <div class="inner-div">
-            <div style="margin-bottom: 10px;">
-              <span>Range: </span>
-              <input style="" type="number" min="1" max="8" v-model.number="st_rng" /> ~
-              <input type="number" min="1" max="8" v-model.number="end_rng"/>
-            </div>
-            <div style="margin-bottom: 10px;">
-              <span>Value: </span> <input v-model.number="amount" />
-            </div>
-            <div class="vote-button" @click="voteToProject()">BID</div>
-          </div>
-        </div>
-      </modal>
-      <modal name="add-modal" :width="300" :height="750">
+      <modal name="add-modal" :width="440" :height="450">
         <div class="bid-modal">
           <h1 align="center">Add</h1>
-          <div class="inner-div">
-            <div style="margin-bottom: 10px;">
-              <span>ProjectName: </span>
-              <input v-model="projectName"  class="full-width" />
+          <div class="flex-horizontal">
+            <div class="inner-div">
+              <div style="margin-bottom: 10px;">
+                <span>ProjectName: </span>
+                <input v-model="projectName"/>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <span>CrowdLoan: </span>
+                <select v-model="isCrowdedLoan">
+                  <option value=1>Yes</option>
+                  <option value=0>No</option>
+                </select>
+              </div>
+              <div>
+                <span>Range: </span>
+              </div>
+              <div style="margin-bottom: 10px; display:flex">
+                <input type="number" min="1" max="8" v-model.number="applyStRng" style="flex-grow:1" /> ~
+                <input type="number" min="1" max="8" v-model.number="applyEndRng" style="flex-grow:1"/>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <span>URL: </span> <input type="text" v-model="url"/>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <span>Address: </span>
+                <input v-model="address" />
+              </div>
             </div>
-            <div style="margin-bottom: 10px;">
-              <span>CrowdLoan: </span>
-              <select v-model="isCrowdedLoan" class="full-width">
-                <option value=1>Yes</option>
-                <option value=0>No</option>
-              </select>
-            </div>
-            <div>
-              <span>Range: </span>
-            </div>
-            <div style="margin-bottom: 10px; display:flex">
-              <input type="number" min="1" max="8" v-model.number="applyStRng" style="flex-grow:1" /> ~
-              <input type="number" min="1" max="8" v-model.number="applyEndRng" style="flex-grow:1"/>
-            </div>
-            <div style="margin-bottom: 10px;">
-              <span>URL: </span> <input type="text" v-model="url" class="full-width"/>
-            </div>
-            <div style="margin-bottom: 10px;">
-              <span>Address: </span>
-              <textarea v-model="address" class="full-width"></textarea>
-            </div>
-            <!-- <div>
+            <div class="inner-div">
               <input type="checkbox" v-model="hasGovernance" style="font-size: large;" /> hasGovernance
+              <div style="margin-bottom: 10px;">
+                <span>Token Name: </span>
+                <input v-model="token_name" :disabled="!hasGovernance"/>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <span>MAX_SUPPLY: </span>
+                <input v-model.number="max_supply" type="number" :disabled="!hasGovernance"/>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <span>MAX_REWARDS: </span>
+                <input v-model.number="max_reward" type="number" :disabled="!hasGovernance"/>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <span>Token Per Score: </span>
+                <input v-model.number="mag" type="number" :disabled="!hasGovernance"/>
+              </div>
+
             </div>
-            <div>
-              Token Name: <input v-model="token_name" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
-              MAX_SUPPLY: <input v-model.number="max_supply" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
-              MAX_REWARDS: <input v-model.number="max_reward" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
-              Token Per Score: <input v-model.number="mag" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
-            </div> -->
-            <div class="vote-button" @click="addProject()">Apply</div>
+
           </div>
+          <div class="vote-button" style="margin-left:10px;margin-right:10px" @click="addProject()">Apply</div>
         </div>
       </modal>
 
@@ -308,6 +306,7 @@
 import Web3 from 'web3'
 import Primary from '../../contracts/Primary.json'
 import Participant from '../../contracts/Participant.json'
+import CellToken from '../../contracts/CellToken.json'
 
 export default {
   name: 'AdminView',
@@ -315,26 +314,10 @@ export default {
     current: 0,
     web3Obj: new Web3(Web3.givenProvider || 'ws://localhost:8545'),
     contractObj: {},
+    tokenContractObj: {},
     ethereum: window.ethereum,
     networkId: '1',
     account: '',
-    partipants: [{
-      last_score: 123,
-      bidder: 'Rider',
-      isCrowdloan: true,
-      st_rng: 1,
-      end_rng: 3,
-      totalValue: 123,
-      state: 0
-    }, {
-      last_score: 234,
-      bidder: 'Elliot',
-      isCrowdloan: false,
-      st_rng: 6,
-      end_rng: 10,
-      totalValue: 234,
-      state: 0
-    }],
     st_rng: 1,
     end_rng: 1,
     amount: 0,
@@ -343,9 +326,13 @@ export default {
     isCrowdedLoan: 0,
     applyStRng: 1,
     applyEndRng: 1,
-    bio: '',
     url: '',
     address: '',
+    hasGovernance: false,
+    token_name: '',
+    max_supply: 0,
+    max_reward: 0,
+    mag: 1,
     curbid: -1,
     activeAuction: {},
     activeApplications: [],
@@ -380,6 +367,7 @@ export default {
       window.ethereum.on('accountsChanged', async (accounts) => {
         this.account = accounts[0]
       })
+      this.tokenContractObj = new this.web3Obj.eth.Contract(CellToken.abi, CellToken.deployedAddress)
     }
 
     this.web3Obj.eth.net.getId().then(result => {
@@ -434,14 +422,6 @@ export default {
       this.current = index
     },
 
-    showBidModal (index) {
-      this.st_rng = this.partipants[index].st_rng
-      this.end_rng = this.partipants[index].end_rng
-      this.amount = 10
-      this.cur_participant = this.partipants[index].address
-      this.$modal.show('vote-modal')
-    },
-
     setParticipantState (index, state) {
       const applicant = this.current === 0 ? this.activeAuction.applicants[index] : this.futureAuction.applicants[index]
       if (state === 1) {
@@ -460,7 +440,6 @@ export default {
       this.isCrowdedLoan = 'true'
       this.applyStRng = 'start'
       this.applyEndRng = 'end'
-      this.bio = 'bio'
       this.url = 'url'
       this.value = 0
       this.$modal.show('detail-modal')
@@ -489,7 +468,7 @@ export default {
 
     addProject () {
       console.log('Adding project', this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.url, this.bio, this.address)
-      this.contractObj.methods.createApprovedParticipant(this.current, this.address, this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.url, this.bio).send({from: this.account}).then(res => {
+      this.contractObj.methods.createApprovedParticipant(this.current, this.address, this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.url, this.hasGovernance, this.token_name, this.max_supply, this.max_reward, this.mag).send({from: this.account}).then(res => {
         console.log(res)
         document.location.reload()
       })
@@ -552,15 +531,6 @@ export default {
         console.log(res)
         document.location.reload()
       })
-    },
-
-    async voteToProject () {
-      const partContractObj = new this.web3Obj.eth.Contract(Participant.abi, this.cur_participant)
-      await partContractObj.methods.vote(this.st_rng, this.end_rng).send({from: this.account, value: Web3.utils.toWei(`${this.amount}`, 'ether')}).then(res => {
-        console.log(res)
-        document.location.reload()
-      })
-      this.$modal.hide('vote-modal')
     }
   }
 }
@@ -597,6 +567,7 @@ a {
 }
 
 .inner-div {
+  flex-grow: 1;
   font-size: 20px;
   padding: 20px;
 }
@@ -1572,5 +1543,10 @@ h4.accordion-item__title {
   display: flex;
   flex-direction: row;
   justify-content: right;
+}
+
+.flex-horizontal {
+  display: flex;
+  flex-direction: row;
 }
 </style>
