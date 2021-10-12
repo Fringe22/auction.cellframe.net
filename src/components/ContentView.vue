@@ -228,7 +228,7 @@
         </div>
       </modal>
 
-      <modal name="apply-modal" :width="320" :height="unset">
+      <modal name="apply-modal" :width="320" >
         <div class="bid-modal">
           <h1 class="title-modal" align="center">Apply</h1>
           <div class="inner-div">
