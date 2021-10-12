@@ -216,12 +216,12 @@
           <h1 class="title-modal" align="center">Contribute</h1>
           <div class="inner-div">
             <div style="margin-bottom: 10px;">
-              <span>Range: </span>
-              <input style="" type="number" min="1" max="8" v-model.number="st_rng" /> ~
-              <input type="number" min="1" max="8" v-model.number="end_rng"/>
+              <span class="title-input-area">Range: </span>
+              <input class="input-area" style="" type="number" min="1" max="8" v-model.number="st_rng" /> ~
+              <input class="input-area" type="number" min="1" max="8" v-model.number="end_rng"/>
             </div>
             <div style="margin-bottom: 10px;">
-              <span>Value: </span> <input v-model.number="amount" />
+              <span class="title-input-area">Value: </span> <input class="input-area" v-model.number="amount" />
             </div>
             <button class="vote-button" @click="voteToProject()" :disabled="loading">BID</button>
           </div>
@@ -230,7 +230,7 @@
 
       <modal name="apply-modal" :width="320" :height="unset">
         <div class="bid-modal">
-          <h1 align="center">Apply</h1>
+          <h1 class="title-modal" align="center">Apply</h1>
           <div class="inner-div">
             <div style="margin-bottom: 10px;">
               <span class="title-input-area">ProjectName: </span>
