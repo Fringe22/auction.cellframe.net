@@ -1063,7 +1063,8 @@ window input {
   display: inline-block;
   cursor: pointer;
   color: #fff;
-  font-size: 15px;
+  font-size: 16px;
+  padding: 12px 24px;
   padding: 3px 5px;
   text-decoration: none;
   -webkit-transition: all 0.3s ease;
@@ -1072,6 +1073,9 @@ window input {
   -o-transition: all 0.3s ease;
   transition: all 0.3s ease;
   text-transform: uppercase;
+  font-weight: 500;
+  font-family: 'Blinker';
+  letter-spacing: 1px;
 }
 .bid-button:hover {
   background: #ce1c58;
