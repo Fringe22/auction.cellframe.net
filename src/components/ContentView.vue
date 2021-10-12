@@ -1262,6 +1262,7 @@ h4.accordion-item__title {
     flex: 1;
     border: none;
     cursor: pointer;
+    font-family: 'Blinker', sans-serif;
     transition: background 0.1s ease;
   }
   .accordion-tabs .accordion-tab:hover {
