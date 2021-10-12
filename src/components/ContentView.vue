@@ -228,13 +228,13 @@
         </div>
       </modal>
 
-      <modal name="apply-modal" :width="320" :height="650">
+      <modal name="apply-modal" :width="320" :height="unset">
         <div class="bid-modal">
           <h1 align="center">Apply</h1>
           <div class="inner-div">
             <div style="margin-bottom: 10px;">
               <span class="title-input-area">ProjectName: </span>
-              <input v-model="projectName"  class="full-width input-area" style="font-size: large; background: white; border-radius: 3px; border: 1px solid #A4A3C0; padding: 3px; margin-top: 4px;" />
+              <input v-model="projectName"  class="full-width input-area" style="font-size: large;" />
             </div>
             <div style="margin-bottom: 10px;">
               <span class="title-input-area">CrowdLoan: </span>
@@ -246,7 +246,7 @@
             <div>
               <span class="title-input-area">Range: </span>
             </div>
-            <div style="margin-bottom: 10px; display:flex">
+            <div style="margin-bottom: 10px; display:flex; align-items: center;">
               <input class="input-area" type="number" min="1" max="8" v-model.number="applyStRng" style="flex-grow:1; font-size: large;" /> ~
               <input class="input-area" type="number" min="1" max="8" v-model.number="applyEndRng" style="flex-grow:1; font-size: large;"/>
             </div>
@@ -1078,6 +1078,10 @@ window input {
   display: table-cell;
 }
 
+.cell.value, .cell.latest-bidds {
+  word-break: break-word;
+}
+
 /* Bid button */
 
 .bid-button {
@@ -1098,6 +1102,11 @@ window input {
   font-weight: 500;
   font-family: 'Blinker';
   letter-spacing: 1px;
+    min-width: 90px;
+    height: 36px;
+    display: flex;
+    align-content: center;
+    align-items: center;
 }
 .bid-button:hover {
   background: #FF0358;
@@ -1409,13 +1418,14 @@ h4.accordion-item__title {
 @media screen and (max-width: 780px) {
   .accordion {
     margin: 20px auto;
+    padding: 0 16px;
   }
   .table {
     display: flex !important;
     flex-direction: column;
   }
   .accordion-content {
-    margin: 0 16px;
+
   }
   .auction-info {
     padding: 1em 0;
