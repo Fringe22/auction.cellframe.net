@@ -109,7 +109,7 @@ export default {
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
 .app-header {
-  padding: 8px 16px 8px 16px;
+  padding: 0 8px;
   margin: 0;
   width: 100%;
   top: 0;
@@ -140,7 +140,7 @@ export default {
 }
 
 .buttons:last-child {
-    margin-bottom: -.5rem;
+    margin-bottom: 0;
 }
 .buttons {
     -webkit-box-align: center;
@@ -162,12 +162,14 @@ export default {
 .button {
     font-family: 'Blinker', sans-serif;
     position: relative;
-    padding: 0 22px;
-    min-height: 46px;
-    font-size: 1.1em;
+    display: flex;
+    padding: 0 24px;
+    min-height: 38px;
+    font-size: 1em;
     border: 0;
     color: #fff;
     background: #ea004f;
+    border-radius: 3px;
     cursor: pointer;
     -webkit-box-pack: center;
     -ms-flex-pack: center;
