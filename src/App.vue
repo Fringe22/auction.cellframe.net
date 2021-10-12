@@ -17,6 +17,8 @@ export default {
 </script>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Blinker:wght@400;600&display=swap');
+
 body {
   background: radial-gradient(circle, #65113f -115%, #070024 100%);
 }

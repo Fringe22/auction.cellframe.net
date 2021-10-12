@@ -109,7 +109,7 @@ export default {
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
 .app-header {
-  padding: 16px 32px 16px 36px;
+  padding: 8px 16px 8px 16px;
   margin: 0;
   width: 100%;
   top: 0;
@@ -160,10 +160,10 @@ export default {
 }
 
 .button {
-    font-family: blinker,sans-serif;
+    font-family: 'Blinker', sans-serif;
     position: relative;
-    padding: 0 24px;
-    min-height: 50px;
+    padding: 0 22px;
+    min-height: 46px;
     font-size: 1.1em;
     border: 0;
     color: #fff;
@@ -174,6 +174,11 @@ export default {
     justify-content: center;
     text-align: center;
     white-space: nowrap;
+   -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .button:hover {

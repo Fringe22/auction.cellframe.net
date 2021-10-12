@@ -563,8 +563,8 @@ a {
   cursor: pointer;
   color: #fff;
   border: none;
-  font-size: 25px;
-  padding: 3px 5px;
+  font-size: 18px;
+  padding: 6px 12px;
   text-decoration: none;
   -webkit-transition: all 0.3s ease;
   -moz-transition: all 0.3s ease;
