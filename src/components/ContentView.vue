@@ -68,7 +68,7 @@
                 </div>
               </div>
               <div v-if="this.activeAuction.auctionState != 3" class="add-bid">
-                <div class="bid-button bid pk-bid" @click="showApplyModal()">
+                <div class="bid-button bid" @click="showApplyModal()">
                   <a>Apply</a>
                 </div>
               </div>
@@ -96,7 +96,7 @@
                   <div class="cell value" data-title="Value">{{part.totalValue}}</div>
                   <div v-if="part.auctionState == 2" class="cell action">
                     <div  class="add-bid">
-                      <div class="bid-button bid pk-bid" @click="showBidModal(index)">
+                      <div class="bid-button bid" @click="showBidModal(index)">
                         <a>+ Bid</a>
                       </div>
                     </div>
@@ -157,7 +157,7 @@
                 </div>
               </div>
               <div class="add-bid">
-                <div class="bid-button bid pk-bid" @click="showApplyModal()">
+                <div class="bid-button bid" @click="showApplyModal()">
                   <a>Apply</a>
                 </div>
               </div>
@@ -256,7 +256,7 @@
             <div>
               <input type="checkbox" v-model="hasGovernance" style="font-size: large;" /> hasGovernance
             </div>
-            <div >
+            <div class="gov-data-token">
               Token Name: <input v-model="token_name" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
               MAX_SUPPLY: <input v-model.number="max_supply" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
               MAX_REWARDS: <input v-model.number="max_reward" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
@@ -1017,7 +1017,7 @@ window input {
 
   display: table;
 }
-@media screen and (max-width: 580px) {
+@media screen and (max-width: 780px) {
   .table {
     display: block;
   }
@@ -1037,7 +1037,7 @@ window input {
   background: #2d176a;
 }
 
-@media screen and (max-width: 580px) {
+@media screen and (max-width: 780px) {
   .row {
     padding: 14px 0 7px;
     display: block;
@@ -1099,7 +1099,7 @@ window input {
   display: none;
 }
 
-@media screen and (max-width: 580px) {
+@media screen and (max-width: 780px) {
   .none {
     display: none;
   }
@@ -1114,9 +1114,7 @@ window input {
     margin-right: auto;
     margin-top: 20px;
   }
-  .pk-bid {
-    display: none;
-  }
+
   a.button {
     width: auto;
     margin-right: -0.1%;
@@ -1267,7 +1265,7 @@ h4.accordion-item__title {
 
   .accordion-tabs {
     display: flex;
-    background: rgba(68, 127, 255, 0.1);
+    background: transparent;
     column-gap: 6px;
   }
   .accordion-tabs .accordion-tab {
@@ -1400,7 +1398,7 @@ h4.accordion-item__title {
   width: 100%;
   display: table;
 }
-@media screen and (max-width: 580px) {
+@media screen and (max-width: 780px) {
   .accordion {
     margin: 20px auto;
   }
@@ -1475,5 +1473,23 @@ h4.accordion-item__title {
 /* Modal*/
 .title-input-area {
   font-size: 18px;
+}
+
+.vm--container {
+  overflow-y: scroll;
+}
+
+.vm--modal {
+    background-color: transparent;
+}
+
+.gov-data-token {
+  margin-top: 10px;
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+
+  margin-top: 10px;
+  row-gap: 6px;
 }
 </style>
