@@ -304,7 +304,6 @@
                 <div class="success-button flex-item" style="" @click="setParticipantState(this.sel_app.index, 1)">Approve</div>
                 <div class="bid-button flex-item" @click="setParticipantState(this.sel_app.index, 2)">Decline</div>
               </div>
-              
             </div>
           </div>
         </div>

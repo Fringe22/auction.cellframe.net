@@ -223,7 +223,7 @@
             <div style="margin-bottom: 10px;">
               <span>Value: </span> <input v-model.number="amount" />
             </div>
-            <div class="vote-button" @click="voteToProject()">BID</div>
+            <button class="vote-button" @click="voteToProject()" :disabled="loading">BID</button>
           </div>
         </div>
       </modal>
@@ -261,7 +261,7 @@
               MAX_REWARDS: <input v-model.number="max_reward" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
               Token Per Score: <input v-model.number="mag" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
             </div>
-            <div class="vote-button" @click="applyProject()">Apply</div>
+            <button class="vote-button" @click="applyProject()" :disabled="loading">Apply</button>
           </div>
         </div>
       </modal>
@@ -304,7 +304,8 @@ export default {
     token_name: '',
     max_supply: 0,
     max_reward: 0,
-    mag: 1
+    mag: 1,
+    loading: false
   }),
   computed: {
     web3 () {
@@ -481,24 +482,35 @@ export default {
     async applyProject () {
       console.log('Applying project', this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.url, this.current)
       const isActive = this.current === 0 ? 0 : 1
-      await this.tokenContractObj.methods.approve(this.contractAddr, 10).send({ from: this.account }).then(res => {
-        console.log('Approved to spend 10')
-        this.contractObj.methods.applyTo(isActive, this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.url, this.hasGovernance, this.token_name, this.max_supply, this.max_reward, this.mag).send({ from: this.account }).then(res => {
-          console.log(res)
-          document.location.reload()
+      this.loading = true
+      try {
+        await this.tokenContractObj.methods.approve(this.contractAddr, 10).send({ from: this.account }).then(res => {
+          console.log('Approved to spend 10')
+          this.contractObj.methods.applyTo(isActive, this.projectName, this.isCrowdedLoan, this.applyStRng, this.applyEndRng, this.url, this.hasGovernance, this.token_name, this.max_supply, this.max_reward, this.mag).send({ from: this.account }).then(res => {
+            console.log(res)
+            document.location.reload()
+          })
         })
-      })
+      } catch (error) {
+        this.loading = false
+      }
     },
 
     async voteToProject () {
       console.log('Vote to project: ', this.st_rng, this.end_rng, this.amount, this.cur_participant)
       const partContractObj = new this.web3Obj.eth.Contract(Participant.abi, this.cur_participant)
-      await this.tokenContractObj.methods.approve(this.cur_participant, this.amount).send({ from: this.account }).then(res => {
-        partContractObj.methods.vote(this.st_rng, this.end_rng, this.amount).send({ from: this.account }).then(res => {
-          console.log(res)
-          document.location.reload()
+      this.loading = true
+      try {
+        await this.tokenContractObj.methods.approve(this.cur_participant, this.amount).send({ from: this.account }).then((res, rej) => {
+          partContractObj.methods.vote(this.st_rng, this.end_rng, this.amount).send({ from: this.account }).then(res => {
+            console.log(res)
+            document.location.reload()
+          })
         })
-      })
+      } catch (error) {
+        // console.log(error)
+        this.loading = false
+      }
       this.$modal.hide('vote-modal')
     }
   }
@@ -546,9 +558,11 @@ a {
   border-radius: 3px;
   text-align: center;
   /* display: inline-block; */
+  width: 100%;
   margin-top: 10px;
   cursor: pointer;
   color: #fff;
+  border: none;
   font-size: 25px;
   padding: 3px 5px;
   text-decoration: none;
