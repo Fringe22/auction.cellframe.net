@@ -227,35 +227,36 @@
           </div>
         </div>
       </modal>
-      <modal name="apply-modal" :width="300" :height="650">
+
+      <modal name="apply-modal" :width="320" :height="650">
         <div class="bid-modal">
           <h1 align="center">Apply</h1>
           <div class="inner-div">
             <div style="margin-bottom: 10px;">
-              <span>ProjectName: </span>
-              <input v-model="projectName"  class="full-width" style="font-size: large;" />
+              <span class="title-input-area">ProjectName: </span>
+              <input v-model="projectName"  class="full-width input-area" style="font-size: large; background: white; border-radius: 3px; border: 1px solid #A4A3C0; padding: 3px; margin-top: 4px;" />
             </div>
             <div style="margin-bottom: 10px;">
-              <span>CrowdLoan: </span>
+              <span class="title-input-area">CrowdLoan: </span>
               <select v-model="isCrowdedLoan" class="full-width" style="font-size: large;">
                 <option value=1>Yes</option>
                 <option value=0>No</option>
               </select>
             </div>
             <div>
-              <span>Range: </span>
+              <span class="title-input-area">Range: </span>
             </div>
             <div style="margin-bottom: 10px; display:flex">
               <input type="number" min="1" max="8" v-model.number="applyStRng" style="flex-grow:1; font-size: large;" /> ~
               <input type="number" min="1" max="8" v-model.number="applyEndRng" style="flex-grow:1; font-size: large;"/>
             </div>
             <div style="margin-bottom: 10px;">
-              <span>URL: </span> <input type="text" v-model="url" class="full-width" style="font-size: large;"/>
+              <span class="title-input-area">URL: </span> <input type="text" v-model="url" class="full-width" style="font-size: large;"/>
             </div>
             <div>
               <input type="checkbox" v-model="hasGovernance" style="font-size: large;" /> hasGovernance
             </div>
-            <div>
+            <div >
               Token Name: <input v-model="token_name" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
               MAX_SUPPLY: <input v-model.number="max_supply" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
               MAX_REWARDS: <input v-model.number="max_reward" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
@@ -1470,5 +1471,9 @@ h4.accordion-item__title {
 .cell {
   padding: 10px 12px;
   display: table-cell;
+}
+/* Modal*/
+.title-input-area {
+  font-size: 18px;
 }
 </style>
