@@ -213,7 +213,7 @@
       </section>
       <modal name="vote-modal" :width="300" :height="300">
         <div class="bid-modal">
-          <h1 align="center">Contribute</h1>
+          <h1 class="title-modal" align="center">Contribute</h1>
           <div class="inner-div">
             <div style="margin-bottom: 10px;">
               <span>Range: </span>
@@ -238,7 +238,7 @@
             </div>
             <div style="margin-bottom: 10px;">
               <span class="title-input-area">CrowdLoan: </span>
-              <select v-model="isCrowdedLoan" class="full-width" style="font-size: large;">
+              <select v-model="isCrowdedLoan" class="full-width input-area" style="font-size: large;">
                 <option value=1>Yes</option>
                 <option value=0>No</option>
               </select>
@@ -247,20 +247,20 @@
               <span class="title-input-area">Range: </span>
             </div>
             <div style="margin-bottom: 10px; display:flex">
-              <input type="number" min="1" max="8" v-model.number="applyStRng" style="flex-grow:1; font-size: large;" /> ~
-              <input type="number" min="1" max="8" v-model.number="applyEndRng" style="flex-grow:1; font-size: large;"/>
+              <input class="input-area" type="number" min="1" max="8" v-model.number="applyStRng" style="flex-grow:1; font-size: large;" /> ~
+              <input class="input-area" type="number" min="1" max="8" v-model.number="applyEndRng" style="flex-grow:1; font-size: large;"/>
             </div>
             <div style="margin-bottom: 10px;">
-              <span class="title-input-area">URL: </span> <input type="text" v-model="url" class="full-width" style="font-size: large;"/>
+              <span class="title-input-area">URL: </span> <input type="text" v-model="url" class="full-width input-area" style="font-size: large;"/>
             </div>
-            <div>
+            <div class="checkbox-gov">
               <input type="checkbox" v-model="hasGovernance" style="font-size: large;" /> hasGovernance
             </div>
             <div class="gov-data-token">
-              Token Name: <input v-model="token_name" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
-              MAX_SUPPLY: <input v-model.number="max_supply" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
-              MAX_REWARDS: <input v-model.number="max_reward" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
-              Token Per Score: <input v-model.number="mag" type="number" class="full-width" style="font-size: large;" :disabled="!hasGovernance"/>
+              Token Name: <input v-model="token_name" class="full-width input-area-gov" style="font-size: large;" :disabled="!hasGovernance"/>
+              MAX_SUPPLY: <input v-model.number="max_supply" type="number" class="full-width input-area-gov" style="font-size: large;" :disabled="!hasGovernance"/>
+              MAX_REWARDS: <input v-model.number="max_reward" type="number" class="full-width input-area-gov" style="font-size: large;" :disabled="!hasGovernance"/>
+              Token Per Score: <input v-model.number="mag" type="number" class="full-width input-area-gov" style="font-size: large;" :disabled="!hasGovernance"/>
             </div>
             <button class="vote-button" @click="applyProject()" :disabled="loading">Apply</button>
           </div>
@@ -565,16 +565,24 @@ a {
   color: #fff;
   border: none;
   font-size: 18px;
-  padding: 6px 12px;
+    padding: 8px 16px;
+    text-decoration: none;
+    -webkit-transition: all .3s ease;
+    transition: all .3s ease;
+    text-transform: uppercase;
+    font-family: 'Blinker';
+    letter-spacing: 1px;
   text-decoration: none;
   -webkit-transition: all 0.3s ease;
   -moz-transition: all 0.3s ease;
   -ms-transition: all 0.3s ease;
   -o-transition: all 0.3s ease;
   transition: all 0.3s ease;
-  text-transform: uppercase;
 }
 
+.vote-button:hover {
+background: #FF0358;
+}
 /* HEADER */
 
 .buttons:last-child {
@@ -615,7 +623,7 @@ a {
 }
 
 .button:hover {
-  background: #ce1c58;
+  background: #FF0358;
 }
 
 @media screen and (max-width: 568px) {
@@ -1092,7 +1100,7 @@ window input {
   letter-spacing: 1px;
 }
 .bid-button:hover {
-  background: #ce1c58;
+  background: #FF0358;
   color: #fff;
 }
 .mobile-bid {
@@ -1382,7 +1390,7 @@ h4.accordion-item__title {
   transition: all 0.3s ease;
 }
 .bid-button:hover {
-  background: #ce1c58;
+  background: #FF0358;
   color: #fff;
 }
 */
@@ -1471,6 +1479,21 @@ h4.accordion-item__title {
   display: table-cell;
 }
 /* Modal*/
+
+.input-area {
+    background: #fff;
+    border-radius: 3px;
+    border: 2px solid rgb(164, 163, 192);
+    padding: 3px;
+    margin-top: 4px;
+}
+.input-area-gov {
+    border-radius: 3px;
+    border: 2px solid rgb(164, 163, 192);
+    padding: 3px;
+    margin-top: 4px;
+}
+
 .title-input-area {
   font-size: 18px;
 }
@@ -1483,13 +1506,23 @@ h4.accordion-item__title {
     background-color: transparent;
 }
 
+.checkbox-gov {
+  font-size: 18px;
+  margin-top: 30px;
+}
+
 .gov-data-token {
   margin-top: 10px;
   font-size: 16px;
   display: flex;
   flex-direction: column;
-
   margin-top: 10px;
   row-gap: 6px;
+}
+
+
+
+.title-modal {
+  font-size: 24px;
 }
 </style>
