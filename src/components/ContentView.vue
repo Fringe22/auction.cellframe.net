@@ -1362,7 +1362,7 @@ h4.accordion-item__title {
 }
 
 /* Bid button */
-
+/*
 .bid-button {
   background-color: #ea004f;
   border-radius: 3px;
@@ -1382,7 +1382,7 @@ h4.accordion-item__title {
   background: #ce1c58;
   color: #fff;
 }
-
+*/
 /* Table */
 
 .wrapper {
