@@ -1267,6 +1267,7 @@ h4.accordion-item__title {
   .accordion-tabs {
     display: flex;
     background: rgba(68, 127, 255, 0.1);
+    column-gap: 6px;
   }
   .accordion-tabs .accordion-tab {
     background: #080025;
@@ -1276,10 +1277,14 @@ h4.accordion-item__title {
     border: none;
     cursor: pointer;
     font-family: 'Blinker', sans-serif;
-    transition: background 0.1s ease;
+      -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
   }
   .accordion-tabs .accordion-tab:hover {
-    background: rgba(249, 249, 249, 0.1);
+    background: #492E95;
   }
   .accordion-tabs .accordion-tab:last-child {
     border-right: 0;
