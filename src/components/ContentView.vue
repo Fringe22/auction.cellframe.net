@@ -1064,7 +1064,7 @@ window input {
   cursor: pointer;
   color: #fff;
   font-size: 15px;
-  padding: 8px 16px;
+  padding: 3px 5px;
   text-decoration: none;
   -webkit-transition: all 0.3s ease;
   -moz-transition: all 0.3s ease;
