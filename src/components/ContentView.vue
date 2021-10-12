@@ -228,7 +228,7 @@
         </div>
       </modal>
 
-      <modal name="apply-modal" :width="320" >
+      <modal class="apply-modal-area" name="apply-modal" :width="320" :height="750">
         <div class="bid-modal">
           <h1 class="title-modal" align="center">Apply</h1>
           <div class="inner-div">
@@ -620,6 +620,8 @@ background: #FF0358;
   justify-content: center;
   text-align: center;
   white-space: nowrap;
+  display: flex;
+  align-items: center;
 }
 
 .button:hover {
