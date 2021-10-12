@@ -1079,7 +1079,6 @@ window input {
   color: #fff;
   font-size: 16px;
   padding: 12px 24px;
-  padding: 3px 5px;
   text-decoration: none;
   -webkit-transition: all 0.3s ease;
   -moz-transition: all 0.3s ease;
