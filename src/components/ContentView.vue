@@ -1493,21 +1493,23 @@ h4.accordion-item__title {
 /* Modal*/
 
 .input-area {
-    background: #fff;
+    background: #F2F0F8;
     border-radius: 3px;
     border: 2px solid rgb(164, 163, 192);
-    padding: 3px;
+    padding: 5px;
     margin-top: 4px;
+    font-family: 'Blinker';
 }
 .input-area-gov {
     border-radius: 3px;
     border: 2px solid rgb(164, 163, 192);
-    padding: 3px;
+    padding: 5px;
     margin-top: 4px;
+    font-family: 'Blinker';
 }
 
 .title-input-area {
-  font-size: 18px;
+  font-size: 17px;
 }
 
 .vm--container {
