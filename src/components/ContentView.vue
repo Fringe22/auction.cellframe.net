@@ -216,12 +216,12 @@
           <h1 class="title-modal" align="center">Contribute</h1>
           <div class="inner-div">
             <div style="margin-bottom: 10px;">
-              <span class="title-input-area">Range: </span>
+              <span class="title-input-area bid-text">Range: </span>
               <input class="input-area" style="" type="number" min="1" max="8" v-model.number="st_rng" /> ~
               <input class="input-area" type="number" min="1" max="8" v-model.number="end_rng"/>
             </div>
             <div style="margin-bottom: 10px;">
-              <span class="title-input-area">Value: </span> <input class="input-area" v-model.number="amount" />
+              <span class="title-input-area bid-text">Value: </span> <input class="input-area" v-model.number="amount" />
             </div>
             <button class="vote-button" @click="voteToProject()" :disabled="loading">BID</button>
           </div>
@@ -1510,6 +1510,10 @@ h4.accordion-item__title {
 
 .title-input-area {
   font-size: 17px;
+}
+.title-input-area .bid-text {
+  font-size: 16px;
+  width: 50px;
 }
 
 .vm--container {
