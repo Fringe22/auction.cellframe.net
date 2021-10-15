@@ -1,8 +1,8 @@
 <template>
   <div>
     <app-header />
-    <section class="main-content">
-      <div class="container">
+    <section class="app-content">
+      <div class="flex-container">
         <Nuxt />
       </div>
     </section>
@@ -18,3 +18,16 @@ export default {
   }
 }
 </script>
+
+<!-- Add "scoped" attribute to limit CSS to this component only -->
+<style lang="sass" scoped>
+@import "/assets/utilities/_component-variables.sass"
+
+.flex-container
+  @include flexbox(column, center, center)
+  margin: auto
+  padding: 5em 0em
+  +mobile
+    padding: 0em $margin
+    
+</style>

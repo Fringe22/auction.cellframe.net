@@ -17,5 +17,14 @@ export default {
 
   celltoken(state) {
     return state.cellTokenInfo
+  },
+
+  activeAuction(state) {
+    const totalScore = state.activeParticipants.reduce((totalValue, cur) => totalValue + parseInt(cur.totalValue), 0)
+    return { ...state.activeAuction, totalScore }
+  },
+
+  activeParticipants(state) {
+    return state.activeParticipants
   }
 }

@@ -33,5 +33,13 @@ export default {
 
   SET_WEB3_MAIN_BALANCE(state, balance) {
     state.web3.mainCurrencyBalance = balance;
+  },
+
+  SET_ACTIVE_AUCTION(state, auctionInfo) {
+    state.activeAuction = auctionInfo
+  },
+
+  SET_ACTIVE_PARTIES(state, parties) {
+    state.activeParticipants = parties
   }
 }

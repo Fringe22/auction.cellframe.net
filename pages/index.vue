@@ -1,53 +1,151 @@
 <template>
-  <section class="section">
-    <div class="columns is-mobile">
-      <card
-        title="Free"
-        icon="github"
-      >
-        Open source on <a href="https://github.com/buefy/buefy">
-          GitHub
-        </a>
-      </card>
-
-      <card
-        title="Responsive"
-        icon="cellphone-link"
-      >
-        <b class="has-text-grey">
-          Every
-        </b> component is responsive
-      </card>
-
-      <card
-        title="Modern"
-        icon="alert-decagram"
-      >
-        Built with <a href="https://vuejs.org/">
-          Vue.js
-        </a> and <a href="http://bulma.io/">
-          Bulma
-        </a>
-      </card>
-
-      <card
-        title="Lightweight"
-        icon="arrange-bring-to-front"
-      >
-        No other internal dependency
-      </card>
-    </div>
-  </section>
+  <div class="cell-auction">
+    <b-tabs :multiline="true" :expanded="true">
+      <b-tab-item label="ACTIVE">
+        <div class="auction-info">
+          <div class="auction-status">
+            <div>
+              <div>Range</div>
+              <div>{{activeAuction.maxRange}}</div>
+            </div>
+            <div>
+              <div>TotalScore</div>
+              <div>{{scoreFormatted(activeAuction.totalScore)}}</div>
+            </div>
+          </div>
+          <div>
+            <b-button type="is-primary" class="button btn-sm bg-maroon" @click="applyActive">APPLY</b-button>
+          </div>
+        </div>
+        <b-table :bordered="true" :data="activeParticipants">
+          <b-table-column field="lastscore" label="Last Score" v-slot="props">
+            {{scoreFormatted(props.row.last_score)}}
+          </b-table-column>
+          <b-table-column field="bidder" label="Bidder" v-slot="props">
+            {{start_and_end(props.row.bidder)}}
+          </b-table-column>
+          <b-table-column field="name" label="Project Name" v-slot="props">
+            {{props.row.project_name}}
+          </b-table-column>
+          <b-table-column field="type" label="Crowdloan" v-slot="props">
+            {{props.row.isCrowdloan ? 'YES' : 'NO'}}
+          </b-table-column>
+          <b-table-column field="leases" label="Leases" v-slot="props">
+            {{props.row.st_rng}}-{{props.row.end_rng}}
+          </b-table-column>
+          <b-table-column field="totalValue" label="Score" v-slot="props">
+            {{scoreFormatted(props.row.totalValue)}}
+          </b-table-column>
+          <b-table-column label="Action" v-slot="props">
+            <b-button size="is-small" @click="bidToProject(props)">+BID</b-button>
+          </b-table-column>
+        </b-table>
+      </b-tab-item>
+      <b-tab-item label="LATEST">
+        This is latest tab
+      </b-tab-item>
+      <b-tab-item label="FUTURE">
+        This is future tab
+      </b-tab-item>
+      <b-tab-item label="WINNERS">
+        This is winners tab
+      </b-tab-item>
+    </b-tabs>
+  </div>
 </template>
 
 <script>
-import Card from '~/components/Card'
-
+import BigNumber from 'bignumber.js'
+import { createNamespacedHelpers } from 'vuex'
+const { mapActions, mapGetters } = createNamespacedHelpers('cell')
+import ApplyModal from '../components/modals/ApplyModal.vue'
 export default {
-  name: 'HomePage',
+  data () {
+    return {
+      isLoading: false
+    }
+  },
+  computed: {
+    ...mapGetters([
+      "initLoading",
+      "activeAuction",
+      "activeParticipants",
+      "celltoken"
+    ])
+  },
+  mounted () {
+    this.$nextTick(() => {
+      if (typeof localStorage.getItem("cellLoggedIn") !== 'object' && localStorage.getItem("cellLoggedIn") == 'true') {
+        this.init(true)
+      }
+    })
+  },
+  methods: {
+    ...mapActions(['init']),
+    start_and_end(str) {
+      return str.substr(0, 6) + '...' + str.substr(str.length-4, str.length)
+    },
+    scoreFormatted(score) {
+      return new BigNumber(score)
+        .div(new BigNumber(10).pow(this.celltoken.decimals))
+        .toFormat()
+    },
+    async applyActive() {
+      try {
+        this.isLoading = true
+        this.$buefy.modal.open({
+          parent: this,
+          component: ApplyModal,
+          customClass: '',
+          trapFocus: true,
+          fullScreen: true,
+          props: {
+            'maxRange': this.activeAuction.maxRange
+          }
+        })
+      } catch (error) {
+        this.$buefy.toast.open({
+          duration: 3000,
+          message: "Error occured!",
+          type: "is-danger"
+        });
+        console.log(error);
+      } finally {
+        this.isLoading = false
+      }
+    }
+  },
+  async bidToProject(participant) {
+    try {
+      this.isLoading = true
 
-  components: {
-    Card
+    } catch (error) {
+
+    } finally {
+      this.isLoading = false
+    }
   }
 }
 </script>
+
+<!-- Add "scoped" attribute to limit CSS to this component only -->
+<style lang="sass" scoped>
+@import "/assets/utilities/_component-variables.sass"
+
+.cell-auction
+  padding: $margin 0em
+  @include size(100%, auto, 910px)
+  @include flexbox(column, flex-start, center)
+
+  background: #080025
+  border: 6px solid #2D176A
+
+  .auction-info
+    @include flexbox(row, flex-start, space-between)
+    +mobile
+      @include flexbox(column, flex-start, flex-start)
+    .auction-status
+      @include flexbox(row, flex-start, space-between)
+      max-width: 200px
+      width: 100%
+</style>

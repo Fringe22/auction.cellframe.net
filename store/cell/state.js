@@ -15,12 +15,48 @@ export default () => ({
     address: "",
     name: "",
     symbol: "",
-    decimals: "",
+    decimals: '18',
     userBalance: "",
   },
 
+  activeAuction: {
+    auctionState: 0,
+    maxRange: 0,
+  },
+
+  activeParticipants: [],
+
   eth: {
     networks: [
+      {
+        name: "Ethereum Ropsten",
+        short_name: "eth",
+        chain: "ETH",
+        network: "ropsten",
+        chain_id: 3,
+        network_id: 3,
+        explorer_url: "https://ropsten.etherscan.io",
+        rpc_url: "https://ropsten.infura.io/v3/%API_KEY%",
+        blocks_per_day: 6450,
+        native_currency: {
+          symbol: "ETH",
+          name: "Ethereum",
+          decimals: 18,
+          contractAddress: "",
+          balance: "",
+        },
+        contracts: {
+          primary: "0x57c675e5cebec0e6c2A456545eAf7e0e2C4CF05b",
+          cellslot: "0xa22f7A12bBd1BB43e3c7BdBc08A8ECA33DEB54eE",
+          celltoken: "0xEE15815dbc19cea2811F87318a535078f4430E0e",
+        },
+        buy: {
+          link:
+            "https://app.uniswap.org/#/swap?outputCurrency=0x025c9f1146d4d94f8f369b9d98104300a3c8ca23",
+          img: "img/uniswap.png",
+          text: "Uniswap",
+        },
+      },
       {
         name: "Ethereum Mainnet",
         short_name: "eth",
