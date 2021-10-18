@@ -41,5 +41,29 @@ export default {
 
   SET_ACTIVE_PARTIES(state, parties) {
     state.activeParticipants = parties
-  }
+  },
+
+  SET_ACTIVE_APPLICANTS(state, applicants) {
+    state.activeApplicants = applicants
+  },
+
+  SET_WINNERS(state, winners) {
+    state.winners = winners
+  },
+
+  SET_PASSED_AUCTIONS(state, passedAuctions) {
+    state.passedAuctions = passedAuctions
+  },
+
+  SET_FUTURE_AUCTION(state, auctionInfo) {
+    state.futureAuction = auctionInfo
+  },
+  
+  SET_FUTURE_APPLICANTS(state, applicants) {
+    state.futureApplicants = applicants
+  },
+  
+  SET_FUTURE_PARTIES(state, parties) {
+    state.futureParticipants = parties
+  },
 }

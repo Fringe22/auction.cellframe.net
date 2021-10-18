@@ -14,7 +14,7 @@
         </b-select>
       </b-field>
       <b-field label="Lease">
-        <b-slider :min="1" :max="8" :step="1" v-model="info.leases"></b-slider>
+        <b-slider :min="1" :max="maxRange" :step="1" v-model="info.leases"></b-slider>
       </b-field>
       <b-field label="Reference URL">
         <b-input v-model="info.url" type="url" />
@@ -55,8 +55,8 @@ export default {
   name: "ApplyModal",
   props: {
     maxRange: {
-      type: String,
-      default: '8'
+      type: Number,
+      default: 8
     },
     isActive: {
       type: String,
@@ -90,14 +90,6 @@ export default {
     }
   },
   mounted() {
-    if (this.hasUnclaimedSentFromTarget) {
-      this.swap_id = this.swap.unclaimedSentFromTarget.id
-      this.unique_identifier = this.swap.unclaimedSentFromTarget.origTimestamp
-      let amount = this.swap.unclaimedSentFromTarget.amount
-      this.swap_amount = new BigNumber(amount)
-        .div(new BigNumber(10).pow(this.swap.targetToken.targetTokenDecimals))
-        .toFormat();
-    }
   },
   methods: {
     ...mapActions(["applyProject"]),
@@ -135,12 +127,12 @@ export default {
       try {
         this.isLoading = true;
         await this.applyProject({
-          info: { ...this.info, projectType: this.projectType === '0'?true:false},
+          info: { ...this.info, projectType: this.info.projectType == '0'?true:false},
           isActive: this.isActive
         })
         this.$buefy.toast.open({
           duration: 5000,
-          message: "Successfully claimed your tokens!",
+          message: "Successfully applied! Wait to be approved.",
           type: "is-success"
         });
       } catch (err) {

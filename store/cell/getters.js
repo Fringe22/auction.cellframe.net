@@ -26,5 +26,29 @@ export default {
 
   activeParticipants(state) {
     return state.activeParticipants
-  }
+  },
+
+  activeApplicants(state) {
+    return state.activeApplicants
+  },
+
+  passedAuctions(state) {
+    return state.passedAuctions
+  },
+
+  winners(state) {
+    return state.winners
+  },
+
+  futureAuction(state) {
+    return state.futureAuction
+  },
+
+  futureApplicants(state) {
+    return state.futureApplicants
+  },
+
+  futureParticipants(state) {
+    return state.futureParticipants
+  },
 }

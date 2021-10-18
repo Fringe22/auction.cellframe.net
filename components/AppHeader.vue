@@ -3,13 +3,10 @@
     <nuxt-link class="logo" to="/">
       <img src="/cellframe-logo.svg" alt="">
     </nuxt-link>
-    <template v-if="isConnected && !initLoading && celltoken">
+    <template v-if="isConnected && !initLoading && activeNetwork && celltoken">
       <div class="app-header__details">
         <div class="coin-balance">
-          <template v-if="activeNetwork.network_id == 1">
-            <div class="coin-balance__amount">{{ userBalanceFormatted(celltoken) }} $CELL</div>
-          </template>
-          <template v-if="activeNetwork.network_id == 3">
+          <template v-if="activeNetwork.network_id == 5777">
             <div class="coin-balance__amount">{{ userBalanceFormatted(celltoken) }} $CELL</div>
           </template>
         </div>
@@ -80,7 +77,7 @@ export default {
       return `${(num / si[i].v).toFixed(2).replace(/\.0+$|(\.[0-9]*[1-9])0+$/, "$1") + si[i].s}`;
     },
     start_and_end(str) {
-      return str.substr(0, 6) + '...' + str.substr(str.length-4, str.length);
+      return str.substr(0, 5) + '...' + str.substr(str.length-3, str.length);
     }
   }
 };

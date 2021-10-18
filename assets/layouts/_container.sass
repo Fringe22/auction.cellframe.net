@@ -73,12 +73,15 @@
     &__details
       @include flexbox(row, center, flex-start)
       margin-left: auto
+      @media screen and (max-width: 375px)
+        width: 100%
+        @include flexbox(column, space-between, center)
 
       @media screen and (max-width: 768px)
         margin-left: 0
         margin-right: auto
         position: relative
-        top: $margin * 2
+        top: $margin
         margin-bottom: $margin
 
       .tags
@@ -121,6 +124,8 @@
   background-color: #47425D
   margin-right: $margin
   border-radius: $radius
+  @media screen and (max-width: 375px)
+    margin-bottom: 5px
   +hidden
 
   &__amount
