@@ -6,7 +6,7 @@
     <template v-if="isConnected && !initLoading && activeNetwork && celltoken">
       <div class="app-header__details">
         <div class="coin-balance">
-          <template v-if="activeNetwork.network_id == 5777">
+          <template>
             <div class="coin-balance__amount">{{ userBalanceFormatted(celltoken) }} $CELL</div>
           </template>
         </div>

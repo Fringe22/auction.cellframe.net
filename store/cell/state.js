@@ -87,7 +87,7 @@ export default () => ({
           balance: "",
         },
         contracts: {
-          primary: "0xB089ebD0670365C26a6eC7B37D81Ad8159d9ce23",
+          primary: "0xFaCBb7Aff228D6DBe14f02568F3d974CF57EAb44",
           cellslot: "0xFaBfD6212e54431D453AB24fA5BE934E4105a3e3",
           celltoken: "0xEE15815dbc19cea2811F87318a535078f4430E0e",
         },
