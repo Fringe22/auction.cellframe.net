@@ -43,7 +43,11 @@
             </b-table-column>
             <b-table-column label="Action" v-slot="props" v-if="activeAuction.auctionState >= '2'">
               <div class="buttons">
-                <b-button size="is-small" @click="bidToProject(props.row)">+BID</b-button>
+                <b-button v-if="props.row.owner != web3.address" size="is-small" @click="bidToProject(props.row)">+BID</b-button>
+                <b-button v-else-if="props.row.state == undefined" size="is-small" type="is-success" @click="bidToProject(props.row)">+BID</b-button>
+                <b-tag v-if="props.row.state == 0" type="is-primary">Pending</b-tag>
+                <b-tag v-if="props.row.state == 2" type="is-warning">Declined</b-tag>
+                <b-tag v-if="props.row.state == 3" type="is-danger">Blocked</b-tag>
               </div>
             </b-table-column>
           </b-table>
@@ -96,6 +100,15 @@
             <b-table-column field="leases" label="Leases" v-slot="props">
               {{props.row.st_rng}}-{{props.row.end_rng}}
             </b-table-column>
+            <b-table-column field="owner" label="Owner" v-slot="props">
+              {{start_and_end(props.row.owner)}}
+            </b-table-column>
+            <b-table-column label="state" v-slot="props">
+              <b-tag v-if="props.row.state == 0" type="is-primary">Pending</b-tag>
+              <b-tag v-if="props.row.state == 2" type="is-warning">Declined</b-tag>
+              <b-tag v-if="props.row.state == 3" type="is-danger">Blocked</b-tag>
+              <b-tag v-else type="is-success">Approved</b-tag>
+            </b-table-column>
           </b-table>
         </template>
         <template v-else>
@@ -140,6 +153,7 @@ export default {
   },
   computed: {
     ...mapGetters([
+      "web3",
       "initLoading",
       "activeAuction",
       "activeParticipants",
@@ -160,7 +174,7 @@ export default {
         default:
           return 'NO AUCTION'
       }
-    }
+    },
   },
   mounted () {
     this.$nextTick(() => {

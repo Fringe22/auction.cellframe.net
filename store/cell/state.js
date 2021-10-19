@@ -37,6 +37,17 @@ export default () => ({
   activeApplicants: [],
   passedAuctions: [],
   winners: [],
+  
+  myActiveProject: {
+    project_name: '',
+    project_type: '',
+    state: -1
+  },
+  myFutureProject: {
+    project_name: '',
+    project_type: '',
+    state: -1
+  },
 
   eth: {
     networks: [

@@ -32,6 +32,9 @@
             <b-table-column field="leases" label="Leases" v-slot="props">
               {{parseInt(props.row.range/100)}}-{{props.row.range%100}}
             </b-table-column>
+            <b-table-column field="owner" label="Owner" v-slot="props">
+              {{start_and_end(props.row.applicant)}}
+            </b-table-column>
             <b-table-column label="Status" v-slot="props">
               <b-tag v-if="props.row.state == 0" type="is-primary">Pending</b-tag>
               <b-tag v-if="props.row.state == 1" type="is-success">Approved</b-tag>
@@ -75,6 +78,9 @@
             </b-table-column>
             <b-table-column field="leases" label="Leases" v-slot="props">
               {{parseInt(props.row.range/100)}}-{{props.row.range%100}}
+            </b-table-column>
+            <b-table-column field="owner" label="Owner" v-slot="props">
+              {{start_and_end(props.row.applicant)}}
             </b-table-column>
             <b-table-column label="Status" v-slot="props">
               <b-tag v-if="props.row.state == 0" type="is-primary">Pending</b-tag>
@@ -243,7 +249,7 @@ export default {
     async decline(isActive, applicant) {
       try {
         this.isLoading = true
-        await this.declineProject(isActive, applicant)
+        await this.declineProject({isActive, applicant: applicant.applicant})
         this.$buefy.toast.open({
           duration: 2000,
           message: "Declined successfully",
