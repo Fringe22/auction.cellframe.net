@@ -11,7 +11,7 @@
               </div>
               <div>
                 <div>TotalScore</div>
-                <div>{{activeAuction.totalScore}}</div>
+                <div>{{scoreFormatted(activeAuction.totalScore)}}</div>
               </div>
               <div>
                 <div>Status</div>
@@ -65,7 +65,7 @@
               {{props.row.st_rng}}-{{props.row.end_rng}}
             </b-table-column>
             <b-table-column field="totalValue" label="Score" v-slot="props">
-              {{props.row.totalValue}}
+              {{scoreFormatted(props.row.totalValue)}}
             </b-table-column>
             <b-table-column label="Owner" v-slot="props">
               {{start_and_end(props.row.owner)}}
@@ -114,7 +114,7 @@
             {{props.row.st_rng}}-{{props.row.end_rng}}
           </b-table-column>
           <b-table-column field="totalValue" label="Score" v-slot="props">
-            {{props.row.totalValue}}
+            {{scoreFormatted(props.row.totalValue)}}
           </b-table-column>
           <b-table-column label="Owner" v-slot="props">
             {{start_and_end(props.row.owner)}}
