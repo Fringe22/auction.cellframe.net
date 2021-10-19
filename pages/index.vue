@@ -19,7 +19,7 @@
               </div>
             </div>
             <div>
-              <b-button type="is-primary" class="button btn-sm bg-maroon" @click="applyActive">APPLY</b-button>
+              <b-button v-if="!hasAppliedActive" type="is-primary" class="button btn-sm bg-maroon" @click="applyActive">APPLY</b-button>
             </div>
           </div>
           <b-table :bordered="true" :data="activeParticipants">
@@ -87,7 +87,7 @@
               </div>
             </div>
             <div>
-              <b-button type="is-primary" class="button btn-sm bg-maroon" @click="applyFuture">APPLY</b-button>
+              <b-button v-if="!hasAppliedFuture" type="is-primary" class="button btn-sm bg-maroon" @click="applyFuture">APPLY</b-button>
             </div>
           </div>
           <b-table :bordered="true" :data="futureParticipants">
@@ -175,6 +175,12 @@ export default {
           return 'NO AUCTION'
       }
     },
+    hasAppliedActive() {
+      return this.activeParticipants.some(party => party.owner == this.web3.address)
+    },
+    hasAppliedFuture() {
+      return this.futureParticipants.some(party => party.owner == this.web3.address)
+    }
   },
   mounted () {
     this.$nextTick(() => {
