@@ -43,8 +43,8 @@
             </b-table-column>
             <b-table-column label="Action" v-slot="props" v-if="activeAuction.auctionState >= '2'">
               <div class="buttons">
-                <b-button v-if="props.row.owner != web3.address" size="is-small" @click="bidToProject(props.row)">+BID</b-button>
-                <b-button v-else-if="props.row.state == undefined" size="is-small" type="is-success" @click="bidToProject(props.row)">+BID</b-button>
+                <b-button v-if="(props.row.owner != web3.address) && props.row.isCrowdloan == true" size="is-small" @click="bidToProject(props.row)">+BID</b-button>
+                <b-button v-if="props.row.owner == web3.address && props.row.state == undefined" size="is-small" type="is-success" @click="bidToProject(props.row)">+BID</b-button>
                 <b-tag v-if="props.row.state == 0" type="is-primary">Pending</b-tag>
                 <b-tag v-if="props.row.state == 2" type="is-warning">Declined</b-tag>
                 <b-tag v-if="props.row.state == 3" type="is-danger">Blocked</b-tag>
@@ -139,7 +139,8 @@
 </template>
 
 <script>
-//TODO: A UI where users can their project status (pending/approved/declined/blocked)
+//TODO: Project Detail View.
+//TODO: Hide bid button for other users on private projects
 import BigNumber from 'bignumber.js'
 import { createNamespacedHelpers } from 'vuex'
 const { mapActions, mapGetters } = createNamespacedHelpers('cell')
