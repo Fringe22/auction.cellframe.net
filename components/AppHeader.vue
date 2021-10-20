@@ -62,12 +62,20 @@ export default {
       'celltoken'
     ])
   },
-  mounted() {},
+  mounted() {
+    setInterval(() => {
+      this.updateData()
+    }, 10000)
+  },
   methods: {
     ...mapActions([
       'init',
-      'disconnect'
+      'disconnect',
+      'getCellInfo'
     ]),
+    updateData() {
+      this.getCellInfo()
+    },
     userBalanceFormatted(tokenInfo) {
       return new BigNumber(tokenInfo.userBalance)
         .div(new BigNumber(10).pow(tokenInfo.decimals))

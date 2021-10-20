@@ -1,7 +1,7 @@
 <template>
   <div class="cell-auction">
-    <b-tabs :multiline="true" :expanded="true">
-      <b-tab-item label="ACTIVE">
+    <b-tabs :multiline="true" :expanded="true" v-model="tabIndex">
+      <b-tab-item label="ACTIVE" value="active">
         <template>
           <div class="auction-info">
             <div class="auction-status">
@@ -51,7 +51,7 @@
           </b-table>
         </template>
       </b-tab-item>
-      <b-tab-item label="FUTURE">
+      <b-tab-item label="FUTURE" value="future">
         <template>
           <div class="auction-info">
             <div class="auction-status">
@@ -128,7 +128,8 @@ export default {
       isLoading: false,
       isBlockModalActive: false,
       isActive: 0,
-      currentApp: {}
+      currentApp: {},
+      tabIndex: 'active'
     }
   },
   computed: {
@@ -160,11 +161,15 @@ export default {
       }
     })
 
-    //TODO: Create timer to load data automatically
+    setInterval(() => {
+      this.updateData()
+    }, 10000)
   },
   methods: {
     ...mapActions(['init', 'approveProject', 'declineProject', 'blockProject', 'startAuction', 'finishAuction',
-                    'selectWinnerAuction']),
+                    'selectWinnerAuction', 
+      'getActiveAuctionInfo',
+      'getFutureAuctionInfo']),
     start_and_end(str) {
       return str.substr(0, 6) + '...' + str.substr(str.length-4, str.length)
     },
@@ -172,6 +177,15 @@ export default {
       return new BigNumber(score)
         .div(new BigNumber(10).pow(this.celltoken.decimals))
         .toFormat()
+    },
+    updateData() {
+      if (this.tabIndex == 'active') {
+        console.log('updating admin active')
+        this.getActiveAuctionInfo()
+      } else if (this.tabIndex == 'future') {
+        console.log('updating admin future')
+        this.getFutureAuctionInfo()
+      }
     },
     async addParticipant(isActive) {
       try {

@@ -1,7 +1,7 @@
 <template>
   <div class="cell-auction">
-    <b-tabs :multiline="true" :expanded="true">
-      <b-tab-item label="ACTIVE">
+    <b-tabs :multiline="true" :expanded="true" v-model="tabIndex">
+      <b-tab-item label="ACTIVE" value="active">
         <template v-if="activeAuction.maxRange != 0">
           <div class="auction-info">
             <div class="auction-status">
@@ -56,7 +56,7 @@
           No Auction
         </template>
       </b-tab-item>
-      <b-tab-item label="LATEST">
+      <b-tab-item label="LATEST" value="latest">
         <template v-for="(auction, aindex) in passedAuctions">
           <b-table :bordered="true" :data="auction" :key="aindex">
             <b-table-column field="name" label="Project Name" v-slot="props">
@@ -77,7 +77,7 @@
           </b-table>
         </template>
       </b-tab-item>
-      <b-tab-item label="FUTURE">
+      <b-tab-item label="FUTURE" value="future">
         <template v-if="futureAuction.maxRange != 0">
           <div class="auction-info">
             <div class="auction-status">
@@ -115,7 +115,7 @@
           No Auction
         </template>
       </b-tab-item>
-      <b-tab-item label="WINNERS">
+      <b-tab-item label="WINNERS" value="winners">
         <b-table :bordered="true" :data="winners">
           <b-table-column field="name" label="Project Name" v-slot="props">
             {{props.row.project_name}}
@@ -140,7 +140,6 @@
 
 <script>
 //TODO: Project Detail View.
-//TODO: Hide bid button for other users on private projects
 import BigNumber from 'bignumber.js'
 import { createNamespacedHelpers } from 'vuex'
 const { mapActions, mapGetters } = createNamespacedHelpers('cell')
@@ -149,7 +148,8 @@ import BidModal from '../components/modals/BidModal.vue'
 export default {
   data () {
     return {
-      isLoading: false
+      isLoading: false,
+      tabIndex: 'active'
     }
   },
   computed: {
@@ -190,9 +190,21 @@ export default {
       }
     })
     // TODO: Create timer to load data automatically
+    setInterval(() => {
+      this.updateData()
+    }, 10000)
   },
   methods: {
-    ...mapActions(['init']),
+    ...mapActions([
+      'init',
+      'getCellInfo',
+      'getActiveAuctionInfo',
+      'getFutureAuctionInfo',
+      'getActiveParticipants',
+      'getFutureParticipants',
+      'getPassedAuctions',
+      'getWinners'
+      ]),
     start_and_end(str) {
       return str.substr(0, 6) + '...' + str.substr(str.length-4, str.length)
     },
@@ -200,6 +212,23 @@ export default {
       return new BigNumber(score)
         .div(new BigNumber(10).pow(this.celltoken.decimals))
         .toFormat()
+    },
+    updateData() {
+      if (this.tabIndex == 'active') {
+        console.log('updating active')
+        this.getActiveAuctionInfo()
+        this.getActiveParticipants()
+      } else if (this.tabIndex == 'latest') {
+        console.log('updating latest')
+        this.getPassedAuctions()
+      } else if (this.tabIndex == 'future') {
+        console.log('updating future')
+        this.getFutureAuctionInfo()
+        this.getFutureParticipants()
+      } else {
+        console.log('updating winners')
+        this.getWinners()
+      }
     },
     async applyActive() {
       try {
@@ -261,7 +290,7 @@ export default {
           'isActive': '1'
         }
       })
-    },
+    }
   }
   
 }
