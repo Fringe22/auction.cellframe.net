@@ -292,7 +292,7 @@ export default {
       })
     }
   }
-  
+
 }
 </script>
 
@@ -301,12 +301,36 @@ export default {
 @import "/assets/utilities/_component-variables.sass"
 
 .cell-auction
-  padding: $margin 0em
-  @include size(100%, auto, 910px)
+  padding: 0
+  @include size(100%, auto, 900px)
   @include flexbox(column, flex-start, center)
 
-  background: #080025
-  border: 6px solid #2D176A
+  border-radius: 3px
+  box-shadow: 0 1em 2em -.9em rgba(0,0,0,.7)
+
+  .tabs
+    ul
+      gap: 8px
+      border: none
+      li
+        background-color: #080025
+        border: 0
+        &:hover
+          background-color: #492e95
+        a
+          margin: 0
+          padding: 16px
+          color: #fff
+      .is-active
+        a
+          background-color: #2d176a
+
+  .tab-content
+    border: 6px solid #2D176A
+    +mobile
+      border: 4px solid #2D176A
+    .tab-item
+      min-height: 260px
 
   .auction-info
     @include flexbox(row, flex-start, space-between)
