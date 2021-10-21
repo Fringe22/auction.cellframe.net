@@ -95,7 +95,7 @@ export default {
       await contract.methods
         .approve(
           delegateAddress,
-          unlimited ? new BigNumber(2).pow(256).minus(1).toFixed() : spendAmount
+          unlimited ? new BigNumber(2).pow(256).minus(1).toFixed() : userBalance
         )
         .send({ from: userAddy });
     }
