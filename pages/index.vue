@@ -22,13 +22,7 @@
               <b-button v-if="!hasAppliedActive" type="is-primary" class="button btn-sm bg-maroon" @click="applyActive">APPLY</b-button>
             </div>
           </div>
-          <b-table :bordered="true" :data="activeParticipants"
-            ref="table"
-            detailed
-            detail-key="project_name"
-            detail-transition="fade"
-            :show-detail-icon="false"
-            >
+          <b-table :bordered="true" :data="activeParticipants">
             <b-table-column field="lastscore" label="Last Score" v-slot="props">
               {{scoreFormatted(props.row.last_score)}}
             </b-table-column>
@@ -36,9 +30,7 @@
               {{start_and_end(props.row.bidder)}}
             </b-table-column>
             <b-table-column field="name" label="Project Name" v-slot="props">
-              <a @click="props.toggleDetails(props.row)">
-                {{ props.row.project_name }}
-              </a>
+              {{props.row.project_name}}
             </b-table-column>
             <b-table-column field="type" label="Crowdloan" v-slot="props">
               {{props.row.isCrowdloan ? 'YES' : 'NO'}}
@@ -58,27 +50,6 @@
                 <b-tag v-if="props.row.state == 3" type="is-danger">Blocked</b-tag>
               </div>
             </b-table-column>
-
-            <template #detail="props">
-              <article class="media">
-                <figure class="media-left">
-                  <p class="image is-64x64">
-                    <!-- <img src="/static/img/placeholder-128x128.png"> -->
-                  </p>
-                </figure>
-                <div class="media-content">
-                  <div class="content">
-                    <strong>{{ props.row.project_name }}</strong> @ <small>{{ props.row.owner }}</small>
-                    <template v-if="props.row.token_name">
-                      <div>Token Name: <strong>{{ props.row.token_name }}</strong> </div>
-                      <div>MAX Supply: <strong>{{ props.row.totalSupply }}</strong> 
-                          <span style="padding-left: 10px">Score Per Token: <strong>{{ props.row.mag }}</strong></span> </div>
-                    </template>
-                    <div>URL: <a :href="props.row.uri" target="_blank">{{ props.row.uri }}</a></div>
-                  </div>
-                </div>
-              </article>
-            </template>
           </b-table>
         </template>
         <template v-else>
@@ -336,30 +307,7 @@ export default {
 
   border-radius: 3px
   box-shadow: 0 1em 2em -.9em rgba(0,0,0,.7)
-
-  .tabs
-    ul
-      gap: 8px
-      border: none
-      li
-        background-color: #080025
-        border: 0
-        &:hover
-          background-color: #492e95
-        a
-          margin: 0
-          padding: 16px
-          color: #fff
-      .is-active
-        a
-          background-color: #2d176a
-
-  .tab-content
-    border: 6px solid #2D176A
-    +mobile
-      border: 4px solid #2D176A
-    .tab-item
-      min-height: 260px
+  overflow: hidden
 
   .auction-info
     @include flexbox(row, flex-start, space-between)
