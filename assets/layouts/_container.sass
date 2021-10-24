@@ -58,36 +58,30 @@
 
       .buttons
         +is-absolute
-        top: $margin
-        right: 0em
-        padding: 0em $margin
-        @include size(165px, 26px)
+        top: 30px
+        right: 16px
         max-height: 165px
         min-height: 20px
         font-size: 14px
 
-        button
-          @include size(100%)
-
     &__details
       @include flexbox(row, center, flex-start)
       margin-left: auto
+      margin-right: auto
       @media screen and (max-width: 375px)
         width: 100%
         @include flexbox(column, space-between, center)
 
       @media screen and (max-width: 768px)
-        margin-left: 0
-        margin-right: auto
         position: relative
         top: $margin
         margin-bottom: $margin
 
       .tags
-        margin: 0em $margin 0em 0em
-
+        &:last-child
+          margin-bottom: 0!important
         .tag
-          margin-bottom: 0em
+          margin-bottom: 0!important
 
   &-content
     @media screen and (max-width: 768px)

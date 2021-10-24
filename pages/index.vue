@@ -301,10 +301,10 @@ export default {
 @import "/assets/utilities/_component-variables.sass"
 
 .cell-auction
-  padding: 0
   @include size(100%, auto, 900px)
   @include flexbox(column, flex-start, center)
-
+  margin: 0 auto 32px
+  padding: 0
   border-radius: 3px
   box-shadow: 0 1em 2em -.9em rgba(0,0,0,.7)
   overflow: hidden
