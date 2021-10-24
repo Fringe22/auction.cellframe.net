@@ -406,14 +406,31 @@ export default {
   border-radius: 3px
   box-shadow: 0 1em 2em -.9em rgba(0,0,0,.7)
   overflow: hidden
+  +mobile
 
   .auction-info
-    @include flexbox(row, flex-start, space-between)
+    @include flexbox(row, center, space-between)
+    padding: 0.5em 0.75em
+    background-color: rgba(255, 255, 255, 0.05)
+    border-radius: 4px
     +mobile
-      @include flexbox(column, flex-start, flex-start)
-    .auction-status
-      @include flexbox(row, flex-start, space-between)
-      max-width: 300px
-      padding: 0px 10px
+      @include flexbox(column, center, space-between)
       width: 100%
+      max-width: 500px
+      margin-left: auto
+      margin-right: auto
+      button
+        width: 100%
+    .auction-status
+      @include flexbox(row, flex-start)
+      width: 100%
+      max-width: 500px
+      gap: 32px
+      +mobile
+        @include flexbox(row, flex-start, space-between)
+        margin-bottom: 8px
+        gap: 16px
+    .auction-apply
+      +mobile
+        width: 100%
 </style>

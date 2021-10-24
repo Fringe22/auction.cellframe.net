@@ -24,14 +24,8 @@ export default {
 @import "/assets/utilities/_component-variables.sass"
 
 .app-content
-  padding: 32px
-  +mobile
-    padding: 0
   .flex-container
     @include flexbox(column, center, center)
     margin: auto
-    padding: 5em 0em
-    +mobile
-      padding: 0em $margin
 
 </style>
