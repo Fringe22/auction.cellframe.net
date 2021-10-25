@@ -14,7 +14,6 @@ export default {
       const { provider, web3 } = await Web3Modal.connect();
       commit("SET_WEB3_PROVIDER", provider);
       commit("SET_WEB3_INSTANCE", web3);
-      commit("SET_WEB3_IS_CONNECTED", true);
       const resetConnection = async () => {
         dispatch("disconnect");
         await dispatch("init", true);
@@ -27,13 +26,14 @@ export default {
         disconnect: () => dispatch("disconnect"),
       });
       commit("SET_WEB3_CHAIN_ID", await web3.eth.getChainId());
+      commit("SET_WEB3_IS_CONNECTED", true);
       const [accountAddy] = await web3.eth.getAccounts();
       commit("SET_WEB3_USER_ADDRESS", accountAddy);
-      await dispatch('getCellInfo');
-      await dispatch('getActiveAuctionInfo')
-      await dispatch('getFutureAuctionInfo')
-      await dispatch('getActiveParticipants')
-      await dispatch('getFutureParticipants')
+      dispatch('getCellInfo');
+      dispatch('getActiveAuctionInfo')
+      dispatch('getFutureAuctionInfo')
+      dispatch('getActiveParticipants')
+      dispatch('getFutureParticipants')
       dispatch('getPassedAuctions')
       dispatch('getWinners')
     } catch(err) {

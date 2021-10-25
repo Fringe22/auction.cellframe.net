@@ -67,6 +67,26 @@ export default {
       this.updateData()
     }, 10000)
   },
+  watch: {
+    isConnected(val, oldVal) {
+      if (val && !this.activeNetwork) {
+      this.$buefy.snackbar.open({
+        message: 'You are on wrong network. Please switch your network.',
+        type: 'is-warning',
+        position: 'is-top',
+        actionText: 'Switch',
+        indefinite: true,
+        onAction: async () => {
+          await this.web3.provider.request({
+            method: 'wallet_switchEthereumChain',
+            params: [{ chainId: "0x1" }]
+          })
+        }
+      })
+    }
+    }
+    
+  },
   methods: {
     ...mapActions([
       'init',
