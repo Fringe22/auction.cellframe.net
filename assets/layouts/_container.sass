@@ -68,7 +68,8 @@
       @include flexbox(row, center, flex-start)
       margin-left: auto
       margin-right: auto
-      @media screen and (max-width: 375px)
+      gap: 16px
+      @media screen and (max-width: 413px)
         width: 100%
         @include flexbox(column, space-between, center)
 
@@ -115,10 +116,7 @@
   @include flexbox(row, center, flex-start)
   @include size(auto, 32px)
   background-color: #47425D
-  margin-right: $margin
   border-radius: $radius
-  @media screen and (max-width: 375px)
-    margin-bottom: 5px
   +hidden
 
   &__amount

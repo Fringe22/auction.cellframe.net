@@ -5,7 +5,6 @@
       <div class="flex-container">
         <Nuxt />
         <div class="rules">
-          <a href="https://cellframe.net/auction.html" rel="noopener" target="_blank"><p>Forgot the rules?</p></a>
           <h2>RULES</h2>
           <ol>
             <li>
@@ -60,6 +59,7 @@ export default {
       h2
         text-align: center
         margin: 0 0 16px
+        color: #a4a3c0
       ol
         width: 100%
         max-width: 680px
@@ -73,16 +73,9 @@ export default {
             content: counters(index, ".", decimal-leading-zero)
             position: absolute
             font-size: 24px
-            text-align: right
+            line-height: initial
             font-weight: bold
-            padding-right: 12px
-            font-feature-settings: "tnum"
-            font-variant-numeric: tabular-nums
-            align-self: flex-start
-            background-image: linear-gradient(to bottom, aquamarine, orangered)
-            background-attachment: fixed
-            -webkit-background-clip: text
-            -webkit-text-fill-color: transparent
+            color: #a4a3c0
           p
             margin: 0 0 8px
             padding: 0 0 0 40px
