@@ -85,7 +85,7 @@ export default {
       })
     }
     }
-    
+
   },
   methods: {
     ...mapActions([
@@ -114,12 +114,14 @@ export default {
 <style lang="sass" scoped>
 @import "/assets/utilities/_component-variables.sass"
 
-.logo
-  @include size(auto, 100%)
-  @include flexbox(row, center, flex-start)
-
-  +mobile
-    height: 70px
+.app-header
+  .logo
+    @include size(auto, 100%)
+    @include flexbox(row, center, flex-start)
     img
       height: 30px
+    +mobile
+      height: 38px
+      img
+        height: 24px
 </style>

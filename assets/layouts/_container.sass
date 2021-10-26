@@ -55,14 +55,16 @@
       @include flexbox(column, flex-start, space-between)
 
     @media screen and (max-width: 768px)
-
       .buttons
         +is-absolute
-        top: 30px
+        top: 16px
         right: 16px
         max-height: 165px
         min-height: 20px
+        margin: 0
         font-size: 14px
+        button
+          margin: 0
 
     &__details
       @include flexbox(row, center, flex-start)
