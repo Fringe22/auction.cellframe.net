@@ -168,7 +168,6 @@
 </template>
 
 <script>
-//TODO: Project Detail View.
 import BigNumber from 'bignumber.js'
 import { createNamespacedHelpers } from 'vuex'
 const { mapActions, mapGetters } = createNamespacedHelpers('cell')
@@ -218,7 +217,6 @@ export default {
         this.init(true)
       }
     })
-    // TODO: Create timer to load data automatically
     setInterval(() => {
       this.updateData()
     }, 10000)
