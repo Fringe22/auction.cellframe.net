@@ -128,6 +128,7 @@ export default {
 </script>
 
 <style lang="sass" scoped>
+@use "sass:math"
 @import "/assets/utilities/_component-variables.sass"
 
 $color: #ffffff
@@ -190,7 +191,7 @@ $color: #ffffff
 
 .gas-fee
   +is-relative
-  margin: $margin * 2 auto $margin / 6
+  margin: $margin * 2 auto math.div($margin, 6)
   font-size: 18px
   font-weight: 700
   color: #CE1C58
@@ -201,7 +202,7 @@ $color: #ffffff
   height: auto
   min-width: 15px
   display: block
-  margin-right: $margin / 2
+  margin-right: math.div($margin, 2)
   margin-top: 3px
   opacity: 0.6
   &:hover
@@ -213,5 +214,5 @@ $color: #ffffff
   font-size: 1em !important
   color: #FFF !important
   line-height: 1
-  margin-top: $margin / 2
+  margin-top: math.div($margin, 2)
 </style>

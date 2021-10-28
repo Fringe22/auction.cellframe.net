@@ -1,3 +1,4 @@
+@use "sass:math"
 // Site Main Colors
 $header-bg: #ffffff !default
 $border-color: #E6EAEE !default
@@ -95,7 +96,7 @@ $size-normal: $font-size-small
 $input-radius: $radius
 $control-border-width: 2px
 $control-height: 2.86em
-$control-line-height: $control-height / 2
+$control-line-height: math.div($control-height, 2)
 $input-text-color: $grey-darker
 $input-shadow: none
 $input-focus-box-shadow-color: none

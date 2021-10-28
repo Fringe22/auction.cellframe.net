@@ -198,49 +198,4 @@ $color: #ffffff
 
 .card
   border: 6px solid #2D176A
-
-.claim-cell
-  margin-top: $margin
-  &__field
-    color: #FFF
-    &:not(first-child)
-      margin-top: $margin * 2
-    &-input
-      border: 3px solid #2D176A
-      padding: $margin $margin * 1.5
-      margin: 0em 0em
-      box-shadow: none
-      font-size: 1rem
-      height: auto
-      width: 100%
-      font-weight: 600
-      color: #FFF
-      background: #050117
-
-.gas-fee
-  +is-relative
-  margin: $margin * 2 auto $margin / 6
-  font-size: 18px
-  font-weight: 700
-  color: #CE1C58
-  +is-block
-
-.copy-button
-  width: 15px
-  height: auto
-  min-width: 15px
-  display: block
-  margin-right: $margin / 2
-  margin-top: 3px
-  opacity: 0.6
-  &:hover
-    opacity: 1
-
-.swap-details
-  display: flex !important
-  @include flexbox(row-reverse, center, flex-end)
-  font-size: 1em !important
-  color: #FFF !important
-  line-height: 1
-  margin-top: $margin / 2
 </style>
