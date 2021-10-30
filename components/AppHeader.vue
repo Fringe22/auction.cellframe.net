@@ -94,7 +94,10 @@ export default {
       'getCellInfo'
     ]),
     updateData() {
-      this.getCellInfo()
+      if (this.isConnected) {
+        console.log('updatecellfino')
+        this.getCellInfo()
+      }
     },
     userBalanceFormatted(tokenInfo) {
       return new BigNumber(tokenInfo.userBalance)

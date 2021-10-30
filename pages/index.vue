@@ -19,7 +19,7 @@
               </div>
             </div>
             <div class="auction-apply">
-              <b-button v-if="!hasAppliedActive" type="is-primary" class="button btn-sm bg-maroon" @click="applyActive">APPLY</b-button>
+              <b-button v-if="isConnected && !hasAppliedActive" type="is-primary" class="button btn-sm bg-maroon" @click="applyActive">APPLY</b-button>
             </div>
           </div>
           <b-table :bordered="true" :data="activeParticipants"
@@ -49,7 +49,7 @@
             <b-table-column field="totalValue" label="Score" v-slot="props">
               {{scoreFormatted(props.row.totalValue)}}
             </b-table-column>
-            <b-table-column label="Action" v-slot="props" v-if="activeAuction.auctionState >= '2'">
+            <b-table-column label="Action" v-slot="props" v-if="isConnected && activeAuction.auctionState >= '2'">
               <div class="buttons">
                 <b-button v-if="(props.row.owner != web3.address) && props.row.isCrowdloan == true" size="is-small" @click="bidToProject(props.row)">+BID</b-button>
                 <b-button v-if="props.row.owner == web3.address && props.row.state == undefined" size="is-small" type="is-success" @click="bidToProject(props.row)">+BID</b-button>
@@ -116,7 +116,7 @@
               </div>
             </div>
             <div>
-              <b-button v-if="!hasAppliedFuture" type="is-primary" class="button btn-sm bg-maroon" @click="applyFuture">APPLY</b-button>
+              <b-button v-if="isConnected && !hasAppliedFuture" type="is-primary" class="button btn-sm bg-maroon" @click="applyFuture">APPLY</b-button>
             </div>
           </div>
           <b-table :bordered="true" :data="futureParticipants">
@@ -185,6 +185,7 @@ export default {
     ...mapGetters([
       "web3",
       "initLoading",
+      "isConnected",
       "activeAuction",
       "activeParticipants",
       "futureAuction",
@@ -216,6 +217,8 @@ export default {
     this.$nextTick(() => {
       if (typeof localStorage.getItem("cellLoggedIn") !== 'object' && localStorage.getItem("cellLoggedIn") == 'true') {
         this.init(true)
+      } else {
+        this.initWithoutWallet()
       }
     })
     // TODO: Create timer to load data automatically
@@ -226,6 +229,7 @@ export default {
   methods: {
     ...mapActions([
       'init',
+      'initWithoutWallet',
       'getCellInfo',
       'getActiveAuctionInfo',
       'getFutureAuctionInfo',
@@ -286,19 +290,19 @@ export default {
     async bidToProject(participant) {
       try {
         this.isLoading = true
-        this.$buefy.modal.open({
-          parent: this,
-          component: BidModal,
-          customClass: '',
-          trapFocus: true,
-          hasModalCard: true,
-          props: {
-            projectName: participant.project_name,
-            maxRange: Number(participant.end_rng),
-            minRange: Number(participant.st_rng),
-            address: participant.address
-          }
-        })
+        // this.$buefy.modal.open({
+        //   parent: this,
+        //   component: BidModal,
+        //   customClass: '',
+        //   trapFocus: true,
+        //   hasModalCard: true,
+        //   props: {
+        //     projectName: participant.project_name,
+        //     maxRange: Number(participant.end_rng),
+        //     minRange: Number(participant.st_rng),
+        //     address: participant.address
+        //   }
+        // })
       } catch (error) {
         console.log(error)
       } finally {

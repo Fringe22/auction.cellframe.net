@@ -1,4 +1,5 @@
 import BigNumber from "bignumber.js";
+import Web3 from 'web3';
 import sleep from '../../factories/Sleep'
 import ExponentialBackoff from "../../factories/ExponentialBackoff";
 import ERC20 from "../../factories/web3/ERC20";
@@ -7,6 +8,16 @@ import Participant from "~/factories/web3/Participant";
 import Web3Modal from "../../factories/web3/Web3Modal";
 
 export default {
+  async initWithoutWallet({commit, dispatch, getters, state}) {
+    const provider = new Web3.providers.HttpProvider(
+      'https://mainnet.infura.io/v3/012cc46832a547b1a4f4de071596f544'
+    )
+    commit("SET_WEB3_PROVIDER", provider);
+    const web3 = new Web3(provider)
+    commit("SET_WEB3_INSTANCE", web3);
+    commit("SET_WEB3_CHAIN_ID", 1);
+    dispatch('loadAuctioData');
+  },
   async init({commit, dispatch, getters, state}, reset = false) {
     try {
       if (state.web3 && state.web3.isConnected && !reset) return;
@@ -30,12 +41,7 @@ export default {
       const [accountAddy] = await web3.eth.getAccounts();
       commit("SET_WEB3_USER_ADDRESS", accountAddy);
       dispatch('getCellInfo');
-      dispatch('getActiveAuctionInfo')
-      dispatch('getFutureAuctionInfo')
-      dispatch('getActiveParticipants')
-      dispatch('getFutureParticipants')
-      dispatch('getPassedAuctions')
-      dispatch('getWinners')
+      dispatch('loadAuctioData');
     } catch(err) {
       console.log(err)
     } finally {
@@ -54,6 +60,15 @@ export default {
     // Clear cached provider to be able to switch between providers when disconnecting wallet
     Web3Modal.clearCachedProvider();
     localStorage.removeItem("cellLoggedIn")
+  },
+
+  async loadAuctioData({ dispatch }) {
+    dispatch('getActiveAuctionInfo')
+    dispatch('getFutureAuctionInfo')
+    dispatch('getActiveParticipants')
+    dispatch('getFutureParticipants')
+    dispatch('getPassedAuctions')
+    dispatch('getWinners')
   },
 
   async getErc20TokenInfo({ state }, tokenAddy) {
@@ -247,7 +262,6 @@ export default {
       tokenAddress: activeNetwork.contracts.celltoken,
       delegateAddress: address
     })
-    console.log(leases[0], leases[1], amount)
     await ParticipantContract.methods.vote(leases[0], leases[1], amount)
                                   .send({ from: userAddr })
     dispatch('getActiveParticipants')
@@ -294,7 +308,6 @@ export default {
       await sleep(500);
       return await dispatch("applyProject");
     }
-    console.log('aprams: ', isActive, applicant, returnFund)
     const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
     await PrimaryContract.methods.blockParticipant(isActive, applicant, returnFund).send({ from: userAddr })
     
@@ -392,7 +405,7 @@ export default {
 
     if (!activeNetwork) {
       await sleep(500);
-      return await dispatch("endAuction");
+      return await dispatch("selectWinnerAuction");
     }
     const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
     await PrimaryContract.methods.selectWinner().send({ from: userAddr })
@@ -407,7 +420,7 @@ export default {
 
     if (!activeNetwork) {
       await sleep(500);
-      return await dispatch("endAuction");
+      return await dispatch("getWinners");
     }
     const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
 
@@ -425,7 +438,7 @@ export default {
 
     if (!activeNetwork) {
       await sleep(500);
-      return await dispatch("endAuction");
+      return await dispatch("getPassedAuctions");
     }
     const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
     const auctionCnt = await PrimaryContract.methods.getPassedAuctionCount().call()
@@ -451,7 +464,7 @@ export default {
 
     if (!activeNetwork) {
       await sleep(500);
-      return await dispatch("endAuction");
+      return await dispatch("addApprovedParticipant");
     }
     const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
 
