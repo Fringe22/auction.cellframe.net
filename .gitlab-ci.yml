@@ -4,7 +4,7 @@ job_test:
   script:
     - cd /home/gitlab-runner/ansible
 #    - ansible all -m ping
-    - ansible-playbook t_auction_new.yml
+    - ansible-playbook t_auction.yml
   tags:
     - testing
 
