@@ -8,7 +8,7 @@
         <b-field label="Lease" custom-class="label">
           <b-numberinput v-model="maxRange" :min="1" :max="8" required />
         </b-field>
-        <b-field label="MinimalCostPrice">
+        <b-field label="Minimul Score">
           <b-numberinput :min="0" :max="250000"  v-model="minCost" required />
         </b-field>
       </template>
