@@ -3,8 +3,8 @@ job_test:
     - if: $CI_COMMIT_REF_NAME == "test-upgrade"
   script:
     - cd /home/gitlab-runner/ansible
-#    - ansible all -m ping
-    - ansible-playbook t_auction_new.yml
+    - ansible all -m ping
+#    - ansible-playbook t_auction_new.yml
   tags:
     - testing
 
@@ -13,6 +13,7 @@ job_deploy:
     - if: $CI_COMMIT_REF_NAME == "master" 
   script:
     - cd /home/gitlab-runner/ansible
-    - ansible-playbook auction.yml
+    - ansible all -m ping
+#    - ansible-playbook auction.yml
   tags:
     - testing
