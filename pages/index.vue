@@ -7,55 +7,90 @@
             <div class="auction-status">
               <div>
                 <div>Range</div>
-                <div>{{activeAuction.maxRange}}</div>
+                <div>{{ activeAuction.maxRange }}</div>
               </div>
               <div>
                 <div>TotalScore</div>
-                <div>{{scoreFormatted(activeAuction.totalScore)}}</div>
+                <div>{{ activeAuction.totalScore }}</div>
               </div>
               <div>
                 <div>Status</div>
-                <div>{{auctionStatus}}</div>
+                <div>{{ auctionStatus }}</div>
               </div>
             </div>
             <div class="auction-apply">
-              <b-button v-if="isConnected && !hasAppliedActive" type="is-primary" class="button btn-sm bg-maroon" @click="applyActive">APPLY</b-button>
+              <b-button
+                v-if="isConnected && ( auctionState == 1 || auctionState == 2)"
+                type="is-primary"
+                class="button btn-sm bg-maroon"
+                @click="applyActive"
+                >APPLY</b-button
+              >
             </div>
           </div>
-          <b-table :bordered="true" :data="activeParticipants"
+          <b-table
+            :bordered="true"
+            :data="activeAuction.applicants"
             ref="table"
             detailed
-            detail-key="project_name"
+            detail-key="projectName"
             detail-transition="fade"
             :show-detail-icon="false"
-            >
+          >
             <b-table-column field="lastscore" label="Last Score" v-slot="props">
-              {{scoreFormatted(props.row.last_score)}}
+              {{ props.row.lastScore }}
             </b-table-column>
             <b-table-column field="bidder" label="Bidder" v-slot="props">
-              {{start_and_end(props.row.bidder)}}
+              {{ start_and_end(props.row.lastBidder) }}
             </b-table-column>
             <b-table-column field="name" label="Project Name" v-slot="props">
               <a @click="props.toggleDetails(props.row)">
-                {{props.row.project_name}}
+                {{ props.row.projectName }}
               </a>
             </b-table-column>
             <b-table-column field="type" label="Crowdloan" v-slot="props">
-              {{props.row.isCrowdloan ? 'YES' : 'NO'}}
+              {{ props.row.crowdloan ? "YES" : "NO" }}
             </b-table-column>
             <b-table-column field="leases" label="Leases" v-slot="props">
-              {{props.row.st_rng}}-{{props.row.end_rng}}
+              {{ props.row.st_range }}-{{ props.row.end_range }}
             </b-table-column>
             <b-table-column field="totalValue" label="Score" v-slot="props">
-              {{scoreFormatted(props.row.totalValue)}}
+              {{ props.row.totalScore }}
             </b-table-column>
-            <b-table-column label="Action" v-slot="props" v-if="isConnected && activeAuction.auctionState >= '2'">
+            <b-table-column
+              label="Action"
+              v-slot="props"
+              v-if="isConnected && activeAuction.auctionState >= 2"
+            >
               <div class="buttons">
-                <b-button v-if="(props.row.owner != web3.address) && props.row.isCrowdloan == true" size="is-small" @click="bidToProject(props.row)">+BID</b-button>
-                <b-button v-if="props.row.owner == web3.address && props.row.state == undefined" size="is-small" type="is-success" @click="bidToProject(props.row)">+BID</b-button>
-                <b-tag v-if="props.row.state == 0" type="is-primary">Pending</b-tag>
-                <b-tag v-if="props.row.state == 2" type="is-warning">Declined</b-tag>
-                <b-tag v-if="props.row.state == 3" type="is-danger">Blocked</b-tag>
+                <b-button
+                  v-if="
+                    props.row.owner != web3.address &&
+                    props.row.crowdloan == 1
+                  "
+                  size="is-small"
+                  @click="bidToProject(props.row)"
+                  >+BID</b-button
+                >
+                <b-button
+                  v-if="
+                    props.row.owner == web3.address &&
+                    props.row.projectState == 1
+                  "
+                  size="is-small"
+                  type="is-success"
+                  @click="bidToProject(props.row)"
+                  >+BID</b-button
+                >
+                <b-tag v-if="props.row.projectState == 0" type="is-primary"
+                  >Pending</b-tag
+                >
+                <b-tag v-if="props.row.projectState == 2" type="is-warning"
+                  >Declined</b-tag
+                >
+                <b-tag v-if="props.row.projectState == 3" type="is-danger"
+                  >Blocked</b-tag
+                >
               </div>
             </b-table-column>
 
@@ -68,263 +103,279 @@
                 </figure>
                 <div class="media-content">
                   <div class="content">
-                    <strong>{{ props.row.project_name }}</strong> @ <small>{{ props.row.owner }}</small>
-                    <template v-if="props.row.token_name">
-                      <div>Token Name: <strong>{{ props.row.token_name }}</strong> </div>
-                      <div>MAX Supply: <strong>{{ props.row.totalSupply }}</strong> 
-                          <span style="padding-left: 10px">Score Per Token: <strong>{{ props.row.mag }}</strong></span> </div>
+                    <strong>{{ props.row.projectName }}</strong> @
+                    <small>{{ props.row.owner }}</small>
+                    <template v-if="props.row.tokenName">
+                      <div>
+                        Token Name: <strong>{{ props.row.tokenName }}</strong>
+                      </div>
                     </template>
-                    <div>URL: <a :href="props.row.uri" target="_blank">{{ props.row.uri }}</a></div>
+                    <div>
+                      Token Address:
+                      {{props.row.tokenAddr}}
+                    </div>
                   </div>
                 </div>
               </article>
             </template>
           </b-table>
         </template>
-        <template v-else>
-          No Auction
-        </template>
+        <template v-else> No Auction </template>
       </b-tab-item>
       <b-tab-item label="LATEST" value="latest">
         <template v-for="(auction, aindex) in passedAuctions">
           <b-table :bordered="true" :data="auction" :key="aindex">
             <b-table-column field="name" label="Project Name" v-slot="props">
-              {{props.row.project_name}}
+              {{ props.row.projectName }}
             </b-table-column>
             <b-table-column field="type" label="Crowdloan" v-slot="props">
-              {{props.row.isCrowdloan ? 'YES' : 'NO'}}
+              {{ props.row.crowdloan ? "YES" : "NO" }}
             </b-table-column>
             <b-table-column field="leases" label="Leases" v-slot="props">
-              {{props.row.st_rng}}-{{props.row.end_rng}}
+              {{ props.row.st_range }}-{{ props.row.end_range }}
             </b-table-column>
             <b-table-column field="totalValue" label="Score" v-slot="props">
-              {{scoreFormatted(props.row.totalValue)}}
+              {{ props.row.totalScore }}
             </b-table-column>
             <b-table-column label="Owner" v-slot="props">
-              {{start_and_end(props.row.owner)}}
+              {{ start_and_end(props.row.owner) }}
             </b-table-column>
           </b-table>
         </template>
       </b-tab-item>
       <b-tab-item label="FUTURE" value="future">
-        <template v-if="futureAuction.maxRange != 0">
+        <template v-if="futureAuction.auctionState != 0">
           <div class="auction-info">
             <div class="auction-status">
               <div>
                 <div>Range</div>
-                <div>{{futureAuction.maxRange}}</div>
+                <div>{{ futureAuction.maxRange }}</div>
               </div>
             </div>
             <div>
-              <b-button v-if="isConnected && !hasAppliedFuture" type="is-primary" class="button btn-sm bg-maroon" @click="applyFuture">APPLY</b-button>
+              <b-button
+                v-if="isConnected && !hasAppliedFuture"
+                type="is-primary"
+                class="button btn-sm bg-maroon"
+                @click="applyFuture"
+                >APPLY</b-button
+              >
             </div>
           </div>
-          <b-table :bordered="true" :data="futureParticipants">
+          <b-table :bordered="true" :data="futureAuction.project">
             <b-table-column field="name" label="Project Name" v-slot="props">
-              {{props.row.project_name}}
+              {{ props.row.projectName }}
             </b-table-column>
             <b-table-column field="type" label="Crowdloan" v-slot="props">
-              {{props.row.isCrowdloan ? 'YES' : 'NO'}}
+              {{ props.row.crowdloan ? "YES" : "NO" }}
             </b-table-column>
             <b-table-column field="leases" label="Leases" v-slot="props">
-              {{props.row.st_rng}}-{{props.row.end_rng}}
+              {{ props.row.st_range }}-{{ props.row.end_range }}
             </b-table-column>
             <b-table-column field="owner" label="Owner" v-slot="props">
-              {{start_and_end(props.row.owner)}}
+              {{ start_and_end(props.row.owner) }}
             </b-table-column>
             <b-table-column label="state" v-slot="props">
-              <b-tag v-if="props.row.state == 0" type="is-primary">Pending</b-tag>
-              <b-tag v-if="props.row.state == 2" type="is-warning">Declined</b-tag>
-              <b-tag v-if="props.row.state == 3" type="is-danger">Blocked</b-tag>
+              <b-tag v-if="props.row.projectState == 0" type="is-primary"
+                >Pending</b-tag
+              >
+              <b-tag v-if="props.row.projectState == 2" type="is-warning"
+                >Declined</b-tag
+              >
+              <b-tag v-if="props.row.projectState == 3" type="is-danger"
+                >Blocked</b-tag
+              >
               <b-tag v-else type="is-success">Approved</b-tag>
             </b-table-column>
           </b-table>
         </template>
-        <template v-else>
-          No Auction
-        </template>
+        <template v-else> No Auction </template>
       </b-tab-item>
       <b-tab-item label="WINNERS" value="winners">
         <b-table :bordered="true" :data="winners">
           <b-table-column field="name" label="Project Name" v-slot="props">
-            {{props.row.project_name}}
+            {{ props.row.projectName }}
           </b-table-column>
           <b-table-column field="type" label="Crowdloan" v-slot="props">
-            {{props.row.isCrowdloan ? 'YES' : 'NO'}}
+            {{ props.row.crowdloan ? "YES" : "NO" }}
           </b-table-column>
           <b-table-column field="leases" label="Leases" v-slot="props">
-            {{props.row.st_rng}}-{{props.row.end_rng}}
+            {{ props.row.st_range }}-{{ props.row.end_range }}
           </b-table-column>
           <b-table-column field="totalValue" label="Score" v-slot="props">
-            {{scoreFormatted(props.row.totalValue)}}
+            {{ props.row.totalScore }}
           </b-table-column>
           <b-table-column label="Owner" v-slot="props">
-            {{start_and_end(props.row.owner)}}
+            {{ start_and_end(props.row.owner) }}
           </b-table-column>
-          </b-table>
+        </b-table>
       </b-tab-item>
     </b-tabs>
   </div>
 </template>
 
 <script>
-import BigNumber from 'bignumber.js'
-import { createNamespacedHelpers } from 'vuex'
-const { mapActions, mapGetters } = createNamespacedHelpers('cell')
-import ApplyModal from '../components/modals/ApplyModal.vue'
-import BidModal from '../components/modals/BidModal.vue'
+import BigNumber from "bignumber.js";
+import { createNamespacedHelpers } from "vuex";
+const { mapActions, mapGetters } = createNamespacedHelpers("cell");
+import ApplyModal from "../components/modals/ApplyModal.vue";
+import BidModal from "../components/modals/BidModal.vue";
 export default {
-  data () {
+  data() {
     return {
       isLoading: false,
-      tabIndex: 'active'
-    }
+      tabIndex: "active",
+    };
   },
   computed: {
     ...mapGetters([
       "web3",
-      "initLoading",
       "isConnected",
       "activeAuction",
-      "activeParticipants",
       "futureAuction",
-      "futureParticipants",
       "celltoken",
       "passedAuctions",
-      "winners"
+      "winners",
     ]),
     auctionStatus() {
-      switch(this.activeAuction.auctionState) {
-        case '1':
-          return 'PENDING...'
-        case '2':
-          return 'ON AUCTION'
-        case '3':
-          return 'FINISHED VOTING'
+      switch (this.activeAuction.auctionState) {
+        case 1:
+          return "PENDING...";
+        case 2:
+          return "ON AUCTION";
+        case 3:
+          return "FINISHED VOTING";
         default:
-          return 'NO AUCTION'
+          return "NO AUCTION";
       }
     },
     hasAppliedActive() {
-      return this.activeParticipants.some(party => party.owner == this.web3.address)
+      return this.activeAuction.applicants.some(
+        (party) => party.owner == this.web3.address
+      );
     },
     hasAppliedFuture() {
-      return this.futureParticipants.some(party => party.owner == this.web3.address)
-    }
+      return this.futureAuction.project.some(
+        (party) => party.owner == this.web3.address
+      );
+    },
   },
-  mounted () {
+  mounted() {
     this.$nextTick(() => {
-      if (typeof localStorage.getItem("cellLoggedIn") !== 'object' && localStorage.getItem("cellLoggedIn") == 'true') {
-        this.init(true)
-      } else {
-        this.initWithoutWallet()
+      if (
+        typeof localStorage.getItem("cellLoggedIn") !== "object" &&
+        localStorage.getItem("cellLoggedIn") == "true"
+      ) {
+        this.init(true);
       }
-    })
+    });
+    this.initLoading();
     setInterval(() => {
-      this.updateData()
-    }, 10000)
+      this.updateData();
+    }, 10000);
   },
   methods: {
     ...mapActions([
-      'init',
-      'initWithoutWallet',
-      'getCellInfo',
-      'getActiveAuctionInfo',
-      'getFutureAuctionInfo',
-      'getActiveParticipants',
-      'getFutureParticipants',
-      'getPassedAuctions',
-      'getWinners'
-      ]),
+      "init",
+      "getCellInfo",
+      "getActiveAuctionUser",
+      "getFutureAuctionUser",
+      "getPassedAuctions",
+      "getWinners",
+    ]),
+    initLoading() {
+      this.getActiveAuctionUser();
+      this.getFutureAuctionUser();
+      this.getPassedAuctions();
+      this.getWinners();
+    },
     start_and_end(str) {
-      return str.substr(0, 6) + '...' + str.substr(str.length-4, str.length)
+      return str.substr(0, 6) + "..." + str.substr(str.length - 4, str.length);
     },
     scoreFormatted(score) {
       return new BigNumber(score)
         .div(new BigNumber(10).pow(this.celltoken.decimals))
-        .toFormat()
+        .toFormat();
     },
     updateData() {
-      if (this.tabIndex == 'active') {
-        console.log('updating active')
-        this.getActiveAuctionInfo()
-        this.getActiveParticipants()
-      } else if (this.tabIndex == 'latest') {
-        console.log('updating latest')
-        this.getPassedAuctions()
-      } else if (this.tabIndex == 'future') {
-        console.log('updating future')
-        this.getFutureAuctionInfo()
-        this.getFutureParticipants()
+      if (this.tabIndex == "active") {
+        console.log("updating active");
+        this.getActiveAuctionUser();
+      } else if (this.tabIndex == "latest") {
+        console.log("updating latest");
+        this.getPassedAuctions();
+      } else if (this.tabIndex == "future") {
+        console.log("updating future");
+        this.getFutureAuctionUser();
       } else {
-        console.log('updating winners')
-        this.getWinners()
+        console.log("updating winners");
+        this.getWinners();
       }
     },
     async applyActive() {
       try {
-        this.isLoading = true
+        this.isLoading = true;
         this.$buefy.modal.open({
           parent: this,
           component: ApplyModal,
-          customClass: '',
+          customClass: "",
           trapFocus: true,
           fullScreen: true,
           props: {
-            'maxRange': Number(this.activeAuction.maxRange)
-          }
-        })
+            maxRange: Number(this.activeAuction.maxRange),
+            id: Number(this.activeAuction.id)
+          },
+        });
       } catch (error) {
         this.$buefy.toast.open({
           duration: 3000,
           message: "Error occured!",
-          type: "is-danger"
+          type: "is-danger",
         });
         console.log(error);
       } finally {
-        this.isLoading = false
+        this.isLoading = false;
       }
     },
     async bidToProject(participant) {
       try {
-        this.isLoading = true
-        // this.$buefy.modal.open({
-        //   parent: this,
-        //   component: BidModal,
-        //   customClass: '',
-        //   trapFocus: true,
-        //   hasModalCard: true,
-        //   props: {
-        //     projectName: participant.project_name,
-        //     maxRange: Number(participant.end_rng),
-        //     minRange: Number(participant.st_rng),
-        //     address: participant.address
-        //   }
-        // })
+        this.isLoading = true;
+        this.$buefy.modal.open({
+          parent: this,
+          component: BidModal,
+          customClass: '',
+          trapFocus: true,
+          hasModalCard: true,
+          props: {
+            projectID: participant.id,
+            projectName: participant.projectName,
+            maxRange: Number(participant.end_range),
+            minRange: Number(participant.st_range),
+          }
+        })
       } catch (error) {
-        console.log(error)
+        console.log(error);
       } finally {
-        this.isLoading = false
+        this.isLoading = false;
       }
     },
 
     async applyFuture() {
-      this.isLoading = true
+      this.isLoading = true;
       this.$buefy.modal.open({
         parent: this,
         component: ApplyModal,
-        customClass: '',
+        customClass: "",
         trapFocus: true,
         fullScreen: true,
         props: {
-          'maxRange': Number(this.futureAuction.maxRange),
-          'isActive': '1'
-        }
-      })
-    }
-  }
-
-}
+          maxRange: Number(this.futureAuction.maxRange),
+          isActive: "1",
+        },
+      });
+    },
+  },
+};
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->

@@ -35,35 +35,28 @@ export default {
     state.web3.mainCurrencyBalance = balance;
   },
 
-  SET_ACTIVE_AUCTION(state, auctionInfo) {
-    state.activeAuction = auctionInfo
-  },
-
-  SET_ACTIVE_PARTIES(state, parties) {
-    state.activeParticipants = parties
-  },
-
-  SET_ACTIVE_APPLICANTS(state, applicants) {
-    state.activeApplicants = applicants
-  },
-
   SET_WINNERS(state, winners) {
-    state.winners = winners
+    state.winners = winners;
   },
 
   SET_PASSED_AUCTIONS(state, passedAuctions) {
-    state.passedAuctions = passedAuctions
+    state.passedAuctions = passedAuctions;
   },
 
-  SET_FUTURE_AUCTION(state, auctionInfo) {
-    state.futureAuction = auctionInfo
+  SET_ACTIVE_AUCTION_USER(state, activeAuction) {
+    state.activeAuctionUser = activeAuction.applicants?activeAuction: {applicants:[], auctionState: 0};
   },
-  
-  SET_FUTURE_APPLICANTS(state, applicants) {
-    state.futureApplicants = applicants
+
+  SET_FUTURE_AUCTION_USER(state, futureAuction) {
+    console.log('futureAuction: ', futureAuction)
+    state.futureAuctionUser = futureAuction.applicants?futureAuction: {project:[], auctionState: 0};
   },
-  
-  SET_FUTURE_PARTIES(state, parties) {
-    state.futureParticipants = parties
+
+  SET_ACTIVE_AUCTION_ADMIN(state, activeAuction) {
+    state.activeAuctionAdmin = activeAuction.applicants?activeAuction: {applicants:[], auctionState: 0};
   },
+
+  SET_FUTURE_AUCTION_ADMIN(state, futureAuction) {
+    state.futureAuctionAdmin = futureAuction.applicants?futureAuction: {project:[], auctionState: 0};
+  }
 }

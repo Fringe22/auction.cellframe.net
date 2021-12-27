@@ -21,21 +21,12 @@
       </b-field>
       <b-field>
         <b-switch :value="true" type="is-success" v-model="info.hasToken">
-          Governance Token
+          Project Token
         </b-switch>
       </b-field>
       <template v-if="info.hasToken">
-        <b-field label="Token Name">
-          <b-input v-model="info.tokenName" />
-        </b-field>
-        <b-field label="MAX SUPPLY">
-          <b-numberinput v-model="info.maxSupply" min="0" />
-        </b-field>
-        <b-field label="MAX REWARDS">
-          <b-numberinput v-model="info.maxRewards" min="0" />
-        </b-field>
-        <b-field label="ScorePerToken">
-          <b-numberinput v-model="info.scorePerToken" min="1" />
+        <b-field label="TokenAddress">
+          <b-input v-model="info.tokenAddress" />
         </b-field>
       </template>
     </div>
@@ -61,6 +52,10 @@ export default {
     isActive: {
       type: String,
       default: '0'
+    },
+    id: {
+      type: Number,
+      default: 0
     }
   },
   data() {
@@ -72,10 +67,7 @@ export default {
         projectName: '',
         projectType: '',
         url: '',
-        tokenName: '',
-        maxSupply: 0,
-        maxRewards: 0,
-        scorePerToken: 1
+        tokenAddress: ''
       }
     };
   },
@@ -106,8 +98,8 @@ export default {
       })
     },
     async apply() {
-      console.log(this.info.projectName, this.info.projectType, this.info.hasToken, this.info.tokenName)
-      if (this.info.projectName === '' || this.info.projectType === '' || (this.info.hasToken && this.info.tokenName === '')) {
+      console.log(this.id, this.info.projectName, this.info.projectType, this.info.hasToken, this.info.tokenAddress)
+      if (this.info.projectName === '' || this.info.projectType === '' || (this.info.hasToken && this.info.tokenAddress === '')) {
         this.$buefy.toast.open({
           duration: 2000,
           message: 'Fill the missing inputs.',
@@ -127,7 +119,7 @@ export default {
       try {
         this.isLoading = true;
         await this.applyProject({
-          info: { ...this.info, projectType: this.info.projectType == '0'?true:false},
+          info: { ...this.info, projectType: this.info.projectType == '0'?true:false, auctionID: this.id},
           isActive: this.isActive
         })
         this.$buefy.toast.open({

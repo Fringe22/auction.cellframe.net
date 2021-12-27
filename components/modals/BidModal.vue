@@ -4,6 +4,12 @@
       <h4>Bid to {{projectName}}</h4>
     </div>
     <div class="modal-card-body">
+      <b-field label="Bid Token">
+        <b-select v-model="tokenAddress" required >
+          <option value="0x0F6f1C32642cAC8d865FAF4e2ea87996f95515Cc">CELL</option>
+          <option value="1">Private</option>
+        </b-select>
+      </b-field>
       <b-field label="Amount" custom-class="label">
         <b-numberinput v-model="amount" :step="100" :min="100" required />
       </b-field>
@@ -26,6 +32,10 @@ const { mapActions, mapGetters } = createNamespacedHelpers("cell");
 export default {
   name: "ApplyModal",
   props: {
+    projectID: {
+      type: Number,
+      default: 0
+    },
     projectName: {
       type: String,
       default: ''
@@ -37,17 +47,14 @@ export default {
     minRange: {
       type: Number,
       default: 1
-    },
-    address: {
-      type: String,
-      default: '0x0'
     }
   },
   data() {
     return {
       isLoading: false,
       leases: [1, 8],
-      amount: 1000
+      amount: 1000,
+      tokenAddress: '0x0F6f1C32642cAC8d865FAF4e2ea87996f95515Cc'
     };
   },
   computed: {
@@ -97,9 +104,10 @@ export default {
       try {
         this.isLoading = true;
         await this.bidToProject({
+          projectID: this.projectID,
           amount: bidAmount.toFixed(),
           leases: this.leases,
-          address: this.address
+          tokenAddress: this.tokenAddress
         })
         this.$buefy.toast.open({
           duration: 3000,

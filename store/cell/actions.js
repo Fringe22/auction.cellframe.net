@@ -6,19 +6,12 @@ import ERC20 from "../../factories/web3/ERC20";
 import Primary from "../../factories/web3/Primary";
 import Participant from "~/factories/web3/Participant";
 import Web3Modal from "../../factories/web3/Web3Modal";
+import axios from 'axios';
+
+const API_URL = 'http://192.168.104.30:5000/api';
 
 export default {
-  async initWithoutWallet({commit, dispatch, getters, state}) {
-    const provider = new Web3.providers.HttpProvider(
-      'https://mainnet.infura.io/v3/012cc46832a547b1a4f4de071596f544'
-    )
-    commit("SET_WEB3_PROVIDER", provider);
-    const web3 = new Web3(provider)
-    commit("SET_WEB3_INSTANCE", web3);
-    commit("SET_WEB3_CHAIN_ID", 1);
-    dispatch('loadAuctioData');
-  },
-  async init({commit, dispatch, getters, state}, reset = false) {
+  async init({ commit, dispatch, getters, state }, reset = false) {
     try {
       if (state.web3 && state.web3.isConnected && !reset) return;
       commit("SET_INIT_LOADING", true);
@@ -41,8 +34,7 @@ export default {
       const [accountAddy] = await web3.eth.getAccounts();
       commit("SET_WEB3_USER_ADDRESS", accountAddy);
       dispatch('getCellInfo');
-      dispatch('loadAuctioData');
-    } catch(err) {
+    } catch (err) {
       console.log(err)
     } finally {
       commit("SET_INIT_LOADING", false)
@@ -88,7 +80,7 @@ export default {
       userBalance,
     };
   },
-  
+
   async genericErc20Approval(
     { state },
     { spendAmount, tokenAddress, delegateAddress, unlimited }
@@ -116,7 +108,7 @@ export default {
     }
   },
 
-  async getCellInfo ({ commit, dispatch, getters, state }) {
+  async getCellInfo({ commit, dispatch, getters, state }) {
     const activeNetwork = getters.activeNetwork;
 
     if (!activeNetwork) {
@@ -129,93 +121,31 @@ export default {
     commit('SET_CELL_INFO', tokenInfo);
   },
 
-  async getFutureAuctionInfo({ commit, dispatch, getters, state }) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("getFutureAuctionInfo");
-    }
-
-    const tokenAddr = activeNetwork.contracts.primary;
-    const PrimaryContract = Primary(web3, tokenAddr);
-    const futureAuctioin = await PrimaryContract.methods.getFutureAuction().call()
-    commit('SET_FUTURE_AUCTION', futureAuctioin)
-    const applications = await Promise.all(
-      futureAuctioin.applicants.map(app => {
-        return PrimaryContract.methods.getApplication(1, app).call()
-      })
-    )
-    const res = applications.map((app, index) => ({ ...app, applicant: futureAuctioin.applicants[index]}))
-    commit('SET_FUTURE_APPLICANTS', res)
+  async getActiveAuctionUser({ commit, dispatch, getters, state }) {
+    let activeAuction = await axios.get(`${API_URL}/getActiveAuctionUser`);
+    console.log('activeAuction: ', activeAuction.data)
+    commit('SET_ACTIVE_AUCTION_USER', activeAuction.data);
   },
 
-  async getActiveAuctionInfo({ commit, dispatch, getters, state }) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("getActiveAuctionInfo");
-    }
-
-    const tokenAddr = activeNetwork.contracts.primary;
-    const PrimaryContract = Primary(web3, tokenAddr);
-    const activeAuction = await PrimaryContract.methods.getActiveAuction().call()
-    commit('SET_ACTIVE_AUCTION', activeAuction)
-    const applications = await Promise.all(
-      activeAuction.applicants.map(app => {
-        return PrimaryContract.methods.getApplication(0, app).call()
-      })
-    )
-    const res = applications.map((app, index) => ({ ...app, applicant: activeAuction.applicants[index]}))
-    commit('SET_ACTIVE_APPLICANTS', res)
+  async getFutureAuctionUser({ commit, dispatch, getters, state }) {
+    let futureAuction = await axios.get(`${API_URL}/getFutureAuctionUser`);
+    console.log('futureAuctionUser: ', futureAuction.data);
+    commit('SET_FUTURE_AUCTION_USER', futureAuction.data);
   },
 
-  async getActiveParticipants({ commit, dispatch, getters, state }) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("getActiveParticipants");
-    }
-
-    const tokenAddr = activeNetwork.contracts.primary;
-    const PrimaryContract = Primary(web3, tokenAddr);
-    const addrs = await PrimaryContract.methods.getDeployedPartipants(0).call();
-    const participants = await Promise.all(
-      addrs.map(addr => {
-      const ParticipantContract = Participant(web3, addr)
-      return ParticipantContract.methods.getParticipantInfo().call()
-    }))
-    const res = participants.map((parti, index) => ({ ...parti, address: addrs[index]}))
-    commit('SET_ACTIVE_PARTIES', res)
+  async getActiveAuctionAdmin({ commit, dispatch, getters, state }) {
+    let activeAuction = await axios.get(`${API_URL}/getActiveAuctionAdmin`);
+    console.log('activeAuctionAdmin: ', activeAuction.data);
+    commit('SET_ACTIVE_AUCTION_ADMIN', activeAuction.data);
   },
 
-  async getActiveApplicants({ commit, dispatch, getters, state }) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("getActiveApplicants");
-    }
-
-    const tokenAddr = activeNetwork.contracts.primary;
-    const PrimaryContract = Primary(web3, tokenAddr);
-    const addrs = await PrimaryContract.methods.getDeployedPartipants(0).call();
-    const participants = await Promise.all(
-      addrs.map(addr => {
-      const ParticipantContract = Participant(web3, addr)
-      return ParticipantContract.methods.getParticipantInfo().call()
-    }))
-    const res = participants.map((parti, index) => ({ ...parti, address: addrs[index]}))
-    commit('SET_ACTIVE_PARTIES', res)
+  async getFutureAuctionAdmin({ commit, dispatch, getters, state }) {
+    let futureAuction = await axios.get(`${API_URL}/getFutureAuctionAdmin`);
+    console.log('futureAuctionAdmin: ', futureAuction.data);
+    commit('SET_FUTURE_AUCTION_ADMIN', futureAuction.data);
   },
 
-  async applyProject({ commit, dispatch, getters, state }, {info, isActive}) {
+  async applyProject({ commit, dispatch, getters, state }, { info }) {
     const activeNetwork = getters.activeNetwork;
     const web3 = state.web3.instance;
     const userAddr = state.web3.address
@@ -224,29 +154,24 @@ export default {
       await sleep(500);
       return await dispatch("applyProject");
     }
-    
+
     const amount = new BigNumber('1000')
-    .times(
-      new BigNumber(10).pow(state.cellTokenInfo.decimals)
-    )
-    .toFixed()
-    
+      .times(
+        new BigNumber(10).pow(state.cellTokenInfo.decimals)
+      )
+      .toFixed()
+
     const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
     await dispatch('genericErc20Approval', {
       spendAmount: amount,
       tokenAddress: activeNetwork.contracts.celltoken,
       delegateAddress: activeNetwork.contracts.primary
     })
-    await PrimaryContract.methods.applyTo(isActive, info.projectName, info.projectType, info.leases[0], info.leases[1], info.url, info.hasToken, info.tokenName, info.maxSupply, info.maxRewards, info.scorePerToken)
-                                  .send({ from: userAddr })
-    if (isActive == '0')
-      await dispatch('getActiveParticipants')
-    else 
-      await dispatch('getFutureParticipants')
-    await dispatch('getCellInfo')
+    await PrimaryContract.methods.applyTo(info.auctionID, info.projectName, info.projectType, info.leases[0], info.leases[1], info.url, info.tokenAddress)
+      .send({ from: userAddr })
   },
 
-  async bidToProject({ commit, dispatch, getters, state }, {amount, leases, address}) {
+  async bidToProject({ commit, dispatch, getters, state }, { projectID, amount, leases, tokenAddress }) {
     const activeNetwork = getters.activeNetwork;
     const web3 = state.web3.instance;
     const userAddr = state.web3.address
@@ -256,50 +181,35 @@ export default {
       return await dispatch("bidToProject");
     }
 
-    const ParticipantContract = Participant(web3, address)
+    const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
     await dispatch('genericErc20Approval', {
       spendAmount: amount,
-      tokenAddress: activeNetwork.contracts.celltoken,
-      delegateAddress: address
+      tokenAddress: tokenAddress,
+      delegateAddress: activeNetwork.contracts.primary
     })
-    await ParticipantContract.methods.vote(leases[0], leases[1], amount)
-                                  .send({ from: userAddr })
-    dispatch('getActiveParticipants')
+    await PrimaryContract.methods.bid(projectID, leases[0], leases[1], amount, tokenAddress)
+      .send({ from: userAddr })
+    dispatch('getActiveAuctionUser')
     dispatch('getCellInfo')
   },
 
-  async approveProject({ commit, dispatch, getters, state }, {isActive, applicant}) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-    const userAddr = state.web3.address
-
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("applyProject");
-    }
-
-    const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
-    await PrimaryContract.methods.approve(isActive, applicant).send({ from: userAddr })
-    
-    dispatch("getActiveAuctionInfo");
+  async approveProject({ dispatch }, { active, projectID }) {
+    await axios.post(`${API_URL}/approveProject`, {projectID})
+    if (active == 1)
+      dispatch("getActiveAuctionAdmin");
+    else
+      dispatch("getActiveFutureAdmin");
   },
 
-  async declineProject({ commit, dispatch, getters, state }, {isActive, applicant}) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-    const userAddr = state.web3.address
-
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("applyProject");
-    }
-    const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
-    await PrimaryContract.methods.decline(isActive, applicant).send({ from: userAddr })
-    
-    dispatch("getActiveAuctionInfo");
+  async declineProject({ dispatch }, { active, projectID }) {
+    await axios.post(`${API_URL}/declineProject`, {projectID})
+    if (active == 1)
+      dispatch("getActiveAuctionAdmin");
+    else
+      dispatch("getActiveFutureAdmin");
   },
 
-  async blockProject({ commit, dispatch, getters, state }, {isActive, applicant, returnFund}) {
+  async blockProject({ dispatch }, { isActive, applicant, returnFund }) {
     const activeNetwork = getters.activeNetwork;
     const web3 = state.web3.instance;
     const userAddr = state.web3.address
@@ -310,27 +220,17 @@ export default {
     }
     const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
     await PrimaryContract.methods.blockParticipant(isActive, applicant, returnFund).send({ from: userAddr })
-    
+
     dispatch("getActiveAuctionInfo");
   },
 
-  async createActiveAuction({ commit, dispatch, getters, state }, {maxRange, minimalCellSlotPrice}) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-    const userAddr = state.web3.address
-
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("createActiveAuction");
-    }
-    const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
-    await PrimaryContract.methods.createActiveAuction(maxRange, minimalCellSlotPrice).send({ from: userAddr })
+  async createActiveAuction({ commit, dispatch, getters, state }, { maxRange, minimalCellSlotPrice }) {
     
-    dispatch("getActiveAuctionInfo");
-    dispatch("getFutureAuctionInfo");
+    await axios.post(`${API_URL}/createActiveAuction`, { maxRange, minimalCellSlotPrice });
+    dispatch("getActiveAuctionAdmin");
   },
 
-  async createFutureAuction({ commit, dispatch, getters, state }, {maxRange, minimalCellSlotPrice}) {
+  async createFutureAuction({ commit, dispatch, getters, state }, { maxRange, minimalCellSlotPrice }) {
     const activeNetwork = getters.activeNetwork;
     const web3 = state.web3.instance;
     const userAddr = state.web3.address
@@ -341,60 +241,18 @@ export default {
     }
     const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
     await PrimaryContract.methods.createFutureAuction(maxRange, minimalCellSlotPrice).send({ from: userAddr })
-    
+
     dispatch("getFutureAuctionInfo");
   },
 
-  async getFutureParticipants({ commit, dispatch, getters, state }) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("getFutureParticipants");
-    }
-
-    const tokenAddr = activeNetwork.contracts.primary;
-    const PrimaryContract = Primary(web3, tokenAddr);
-    const addrs = await PrimaryContract.methods.getDeployedPartipants(1).call();
-    const participants = await Promise.all(
-      addrs.map(addr => {
-      const ParticipantContract = Participant(web3, addr)
-      return ParticipantContract.methods.getParticipantInfo().call()
-    }))
-    const res = participants.map((parti, index) => ({ ...parti, address: addrs[index]}))
-    commit('SET_FUTURE_PARTIES', res)
-  },
-
   async startAuction({ commit, dispatch, getters, state }) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-    const userAddr = state.web3.address
+    await axios.post(`${API_URL}/startAuction`)
 
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("startAuction");
-    }
-    const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
-    const now = parseInt(Date.now() / 1000)
-    await PrimaryContract.methods.startAuction(now, now + 2 * 24 * 60 * 60).send({ from: userAddr })
-    
-    dispatch("getActiveAuctionInfo");
+    dispatch("getActiveAuctionAdmin");
   },
 
   async finishAuction({ commit, dispatch, getters, state }) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-    const userAddr = state.web3.address
-
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("finishAuction");
-    }
-    const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
-    const now = parseInt(Date.now() / 1000)
-    await PrimaryContract.methods.finishVoting(now).send({ from: userAddr })
-    
+    await axios.post(`${API_URL}/finishAuction`)
     dispatch("getActiveAuctionInfo");
   },
 
@@ -409,72 +267,41 @@ export default {
     }
     const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
     await PrimaryContract.methods.selectWinner().send({ from: userAddr })
-    
+
     dispatch("getActiveAuctionInfo")
     dispatch('getActiveParticipants')
   },
 
   async getWinners({ commit, dispatch, getters, state }) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("getWinners");
-    }
-    const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
-
-    const winnerAddrs = await PrimaryContract.methods.getWinnerParticipants().call()
-    const winners = await Promise.all(winnerAddrs.map(addr => {
-      const ParticipantContract = Participant(web3, addr)
-      return ParticipantContract.methods.getParticipantInfo().call()
-    }))
-    commit('SET_WINNERS', winners)
+    let winners = await axios.get(`${API_URL}/getWinners`)
+    console.log('winners: ', winners.data)
+    commit('SET_WINNERS', winners.data)
   },
-
+  
   async getPassedAuctions({ commit, dispatch, getters, state }) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("getPassedAuctions");
-    }
-    const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
-    const auctionCnt = await PrimaryContract.methods.getPassedAuctionCount().call()
-    let temp = []
-    for (let i = 1; i <= auctionCnt; i++) temp.push(i)
-    const auctionAddresses = await Promise.all(temp.map((val, idx) => {
-      const auction = PrimaryContract.methods.getPassedAuction(idx).call()
-      return auction
-    }))
-    const passedAuctions = await Promise.all(auctionAddresses.map(auction => (
-      Promise.all(auction.map(addr => {
-        const ParticipantContract = Participant(web3, addr)
-        return ParticipantContract.methods.getParticipantInfo().call()
-      }))
-    )))
-    commit('SET_PASSED_AUCTIONS', passedAuctions)
+    let passedAuctions = await axios.get(`${API_URL}/getPassedAuctions`)
+    console.log('passedAuctions: ', passedAuctions.data)
+    commit('SET_PASSED_AUCTIONS', passedAuctions.data)
   },
 
-  async addApprovedParticipant({ commit, dispatch, getters, state }, {isActive, info} ) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-    const userAddr = state.web3.address
+  async addApprovedParticipant({ commit, dispatch, getters, state }, { auctionID, info }) {
+    await axios.post(`${API_URL}/addApproveProject`, {
+      auctionID, 
+      projectName: info.projectName, 
+      crowdloan: info.projectType, 
+      st_range: info.leases[0],
+      end_rane: info.leases[1],
+      referenceUrl: info.url,
+      tokenAddr: info.tokenAddress
+    });
 
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("addApprovedParticipant");
-    }
-    const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
-
-    await PrimaryContract.methods.createApprovedParticipant(isActive, info.owner, info.projectName, 
-      info.projectType, info.leases[0], info.leases[1], info.url, info.hasToken, info.tokenName, info.maxSupply, 
-      info.maxRewards, info.scorePerToken)
-      .send({from: userAddr})
-    if (isActive == 0)
-      dispatch("getActiveAuctionInfo")
-    else
-      dispatch("getFutureAuctionInfo")
+    // await PrimaryContract.methods.createApprovedParticipant(isActive, info.owner, info.projectName,
+    //   info.projectType, info.leases[0], info.leases[1], info.url, info.hasToken, info.tokenName, info.maxSupply,
+    //   info.maxRewards, info.scorePerToken)
+    //   .send({ from: userAddr })
+    // if (isActive == 0)
+    //   dispatch("getActiveAuctionInfo")
+    // else
+    //   dispatch("getFutureAuctionInfo")
   }
 }
