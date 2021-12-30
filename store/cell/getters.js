@@ -44,4 +44,8 @@ export default {
   futureAuctionAdmin(state) {
     return {...state.futureAuctionAdmin}
   },
+
+  bidTokens(state) {
+    return state.bidTokens
+  }
 }

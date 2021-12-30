@@ -60,7 +60,7 @@
             <b-table-column
               label="Action"
               v-slot="props"
-              v-if="isConnected && activeAuction.auctionState >= 2"
+              v-if="isConnected && activeAuction.auctionState == 2"
             >
               <div class="buttons">
                 <b-button

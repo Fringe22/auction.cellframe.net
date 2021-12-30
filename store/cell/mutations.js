@@ -58,5 +58,9 @@ export default {
 
   SET_FUTURE_AUCTION_ADMIN(state, futureAuction) {
     state.futureAuctionAdmin = futureAuction.applicants?futureAuction: {project:[], auctionState: 0};
+  },
+
+  SET_BID_TOKENS(state, bidTokens) {
+    state.bidTokens = bidTokens
   }
 }

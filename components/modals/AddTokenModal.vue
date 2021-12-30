@@ -5,7 +5,7 @@
     </div>
     <div class="modal-card-body">
       <b-field label="Chain">
-        <b-select v-model="info.chainID" required >
+        <b-select v-model="info.chainId" required >
           <option value="4">Ethereum</option>
           <option value="56">Binance Smart chain</option>
         </b-select>
@@ -14,13 +14,22 @@
         <b-input v-model="info.tokenAddress" required />
       </b-field>
       <b-field label="Name">
-        <b-input v-model="info.tokenName" type="url" disabled />
+        <b-input v-model="info.name" required/>
       </b-field>
-      <b-field label="Symbol">
+      <!-- <b-field label="Symbol">
         <b-input v-model="info.tokenSymbol" type="url" disabled />
-      </b-field>
+      </b-field> -->
       <b-field label="Score">
         <b-input v-model="info.score" required />
+      </b-field>
+      <b-field label="Type">
+        <b-select v-model="info.tokenType" required >
+          <option value="token">TOKEN</option>
+          <option value="lptoken">LP TOKEN</option>
+        </b-select>
+      </b-field>
+      <b-field label="Age Rank" v-if="info.tokenType == 'lptoken'">
+        <b-input v-model="info.ageRank" required />
       </b-field>
     </div>
     <footer class="modal-card-foot">
@@ -33,19 +42,25 @@
 
 <script>
 import { createNamespacedHelpers } from "vuex";
-import BigNumber from "bignumber.js";
+import Web3 from 'web3';
 const { mapActions, mapGetters } = createNamespacedHelpers("cell");
 export default {
   name: "ApplyModal",
+  props: {
+    info
+  }
   data() {
     return {
       isLoading: false,
       info: {
-        chainID: '',
+        chainId: '',
         tokenAddress: '',
-        tokenName: '',
-        tokenSymbol: '',
-        score: ''
+        name: '',
+        tokenSymbol: 'CELL',
+        decimal: 18,
+        score: '',
+        tokenType: '',
+        ageRank: ''
       }
     };
   },
@@ -60,11 +75,13 @@ export default {
     }
   },
   mounted() {
+    
   },
   methods: {
-    ...mapActions(["addApprovedParticipant"]),
+    ...mapActions(["addBidToken"]),
     async add() {
-      if (this.info.tokenAddress === '' || this.info.chainID === '' || this.info.score == '' ) {
+      console.log('info: ', this.info);
+      if (this.info.tokenAddress === '' || this.info.chainId === '' || this.info.score == '' ) {
         this.$buefy.toast.open({
           duration: 2000,
           message: 'Fill the missing inputs.',
@@ -75,9 +92,8 @@ export default {
       
       try {
         this.isLoading = true;
-        await this.addApprovedParticipant({
-          info: { ...this.info },
-          auctionID: this.auctionID
+        await this.addBidToken({
+         ...this.info 
         })
         this.$buefy.toast.open({
           duration: 3000,

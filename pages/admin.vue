@@ -111,30 +111,32 @@
         </div>
         <b-table
           :bordered="true"
-          :data="activeAuctionAdmin.applicants"
+          :data="bidTokens"
           ref="table"
-          detailed
-          detail-key="projectName"
-          detail-transition="fade"
-          :show-detail-icon="false"
         >
           <b-table-column field="lastscore" label="Chain" v-slot="props">
-            BSC
+            {{props.row.chainId=='4'?'ETH':'BSC'}}
           </b-table-column>
-          <b-table-column field="bidder" label="TokenAddress" v-slot="props">
-            0xbbc6...6316
+          <b-table-column field="bidder" label="Address" v-slot="props">
+            {{start_and_end(props.row.tokenAddress)}}
           </b-table-column>
-          <b-table-column field="name" label="Token Name" v-slot="props">
-              CELL
+          <b-table-column field="name" label="Name" v-slot="props">
+              {{props.row.tokenName}}
           </b-table-column>
-          <b-table-column field="type" label="Token Symbol" v-slot="props">
-            CELL
+          <!-- <b-table-column field="type" label="Symbol" v-slot="props">
+            {{props.row.symbol}}
           </b-table-column>
           <b-table-column field="leases" label="Decimals" v-slot="props">
-            18
-          </b-table-column>
+            {{props.row.decimals}}
+          </b-table-column> -->
           <b-table-column field="totalValue" label="Score" v-slot="props">
-            100
+            {{props.row.score}}
+          </b-table-column>
+          <b-table-column field="totalValue" label="Type" v-slot="props">
+            {{props.row.tokenType}}
+          </b-table-column>
+          <b-table-column field="totalValue" label="Age Rank" v-slot="props">
+            {{props.row.ageRank}}
           </b-table-column>
           <b-table-column
             label="Action"
@@ -144,12 +146,12 @@
               <b-button
                 size="is-small"
                 type="is-warning"
-                @click="bidToProject(props.row)"
+                @click="editBidToken(props.row)"
                 >EDIT</b-button
               >
               <b-button
                 size="is-small"
-                @click="bidToProject(props.row)"
+                @click="removeBidToken(props.row)"
                 >REMOVE</b-button
               >
             </div>
@@ -195,6 +197,7 @@ export default {
     ...mapGetters([
       "activeAuctionAdmin",
       "futureAuctionAdmin",
+      "bidTokens"
     ]),
     auctionStatus() {
       switch(this.activeAuctionAdmin.auctionState) {
@@ -218,6 +221,7 @@ export default {
     })
     this.getActiveAuctionAdmin();
     this.getFutureAuctionAdmin();
+    this.getBidTokens();
     setInterval(() => {
       this.updateData()
     }, 10000)
@@ -226,8 +230,9 @@ export default {
     ...mapActions(['init', 'approveProject', 'declineProject', 'blockProject', 'startAuction', 'finishAuction',
                     'selectWinnerAuction',
       'getActiveAuctionAdmin',
-      'getFutureAuctionAdmin']),
+      'getFutureAuctionAdmin', 'getBidTokens']),
     start_and_end(str) {
+      console.log('start_end: ', str)
       return str.substr(0, 6) + '...' + str.substr(str.length-4, str.length)
     },
     scoreFormatted(score) {
@@ -242,6 +247,9 @@ export default {
       } else if (this.tabIndex == 'future') {
         console.log('updating admin future')
         this.getFutureAuctionAdmin()
+      } else if (this.tabIndex == 'token') {
+        console.log('updating token')
+        this.getBidTokens()
       }
     },
     async addParticipant(isActive) {
@@ -468,6 +476,35 @@ export default {
       } finally {
         this.isLoading = false;
       }
+    },
+
+    async editBidToken(row) {
+      try {
+        this.isLoading = true;
+        this.$buefy.modal.open({
+          parent: this,
+          component: AddTokenModal,
+          customClass: "",
+          trapFocus: true,
+          fullScreen: true,
+          props: {
+            info: row
+          }
+        });
+      } catch (error) {
+        this.$buefy.toast.open({
+          duration: 3000,
+          message: "Error occured!",
+          type: "is-danger",
+        });
+        console.log(error);
+      } finally {
+        this.isLoading = false;
+      }
+    },
+
+    async removeBidToken(row) {
+      this.removeBidtoken(row.id)
     }
   }
 }
@@ -479,7 +516,7 @@ export default {
 
 .cell-auction
   padding: 0
-  @include size(100%, auto, 900px)
+  @include size(100%, auto, 950px)
   @include flexbox(column, flex-start, center)
 
   border-radius: 3px
