@@ -232,7 +232,6 @@ export default {
       'getActiveAuctionAdmin',
       'getFutureAuctionAdmin', 'getBidTokens']),
     start_and_end(str) {
-      console.log('start_end: ', str)
       return str.substr(0, 6) + '...' + str.substr(str.length-4, str.length)
     },
     scoreFormatted(score) {
@@ -465,6 +464,9 @@ export default {
           customClass: "",
           trapFocus: true,
           fullScreen: true,
+          props: {
+            baseValue: {}
+          }
         });
       } catch (error) {
         this.$buefy.toast.open({
@@ -488,7 +490,8 @@ export default {
           trapFocus: true,
           fullScreen: true,
           props: {
-            info: row
+            baseValue: row,
+            isEdit: true
           }
         });
       } catch (error) {
@@ -504,7 +507,11 @@ export default {
     },
 
     async removeBidToken(row) {
-      this.removeBidtoken(row.id)
+      this.$buefy.dialog.confirm({
+        message: `<span style="color: black">Remove ${row.tokenName}(${row.tokenAddress})?</span>`,
+        title: 'Remove',
+        onConfirm: () => this.removeBidToken(app.id)
+      })
     }
   }
 }

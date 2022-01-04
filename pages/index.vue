@@ -299,16 +299,12 @@ export default {
     },
     updateData() {
       if (this.tabIndex == "active") {
-        console.log("updating active");
         this.getActiveAuctionUser();
       } else if (this.tabIndex == "latest") {
-        console.log("updating latest");
         this.getPassedAuctions();
       } else if (this.tabIndex == "future") {
-        console.log("updating future");
         this.getFutureAuctionUser();
       } else {
-        console.log("updating winners");
         this.getWinners();
       }
     },

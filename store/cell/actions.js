@@ -306,21 +306,20 @@ export default {
   },
 
   async addBidToken({ commit, dispatch, getters, state}, param) {
-    await axios.post(`${API_URL}/token`, param);
+    await axios.post(`${API_URL}/token`, param)
   },
 
   async getBidTokens({ commit }) {
     let bidTokens = await axios.get(`${API_URL}/token`)
-    console.log('bidtokens: ', bidTokens.data)
     commit('SET_BID_TOKENS', bidTokens.data)
   },
 
-  async editBidToken({ commit }, tokenID, param) {
-    await axios.put(`${API_URL}/token/${tokenID}`, [param]);
-
+  async editBidToken({ commit }, {tokenID, ...param}) {
+    console.log('tokenID: ', tokenID, param)
+    await axios.put(`${API_URL}/token/${tokenID}`, param)
   },
 
   async deleteBidToken({ commit }, tokenID) {
-    await axios.delete(`${API_URL}/token/${tokenID}`);
+    await axios.delete(`${API_URL}/token/${tokenID}`)
   }
 }

@@ -1,7 +1,8 @@
 <template>
   <div class="card">
     <div class="modal-card-head">
-      <h4>Add BID TOKEN</h4>
+      <h4 v-if="isEdit">Edit Token Info</h4>
+      <h4 v-else>Add BID TOKEN</h4>
     </div>
     <div class="modal-card-body">
       <b-field label="Chain">
@@ -14,7 +15,7 @@
         <b-input v-model="info.tokenAddress" required />
       </b-field>
       <b-field label="Name">
-        <b-input v-model="info.name" required/>
+        <b-input v-model="info.tokenName" required/>
       </b-field>
       <!-- <b-field label="Symbol">
         <b-input v-model="info.tokenSymbol" type="url" disabled />
@@ -24,16 +25,19 @@
       </b-field>
       <b-field label="Type">
         <b-select v-model="info.tokenType" required >
-          <option value="token">TOKEN</option>
-          <option value="lptoken">LP TOKEN</option>
+          <option value="1">TOKEN</option>
+          <option value="2">LP TOKEN</option>
         </b-select>
       </b-field>
-      <b-field label="Age Rank" v-if="info.tokenType == 'lptoken'">
+      <b-field label="Age Rank" v-if="info.tokenType == '2'">
         <b-input v-model="info.ageRank" required />
       </b-field>
     </div>
     <footer class="modal-card-foot">
-      <b-button class="button btn-sm bg-maroon" :loading="isLoading" @click="add">
+      <b-button v-if="isEdit" class="button btn-sm bg-maroon" :loading="isLoading" @click="edit">
+        SAVE
+      </b-button>
+      <b-button v-else class="button btn-sm bg-maroon" :loading="isLoading" @click="add">
         ADD
       </b-button>
     </footer>
@@ -47,15 +51,22 @@ const { mapActions, mapGetters } = createNamespacedHelpers("cell");
 export default {
   name: "ApplyModal",
   props: {
-    info
-  }
+    baseValue: {
+      type: Object,
+      default: {}
+    },
+    isEdit: {
+      type: Boolean,
+      default: false
+    }
+  },
   data() {
     return {
       isLoading: false,
       info: {
         chainId: '',
         tokenAddress: '',
-        name: '',
+        tokenName: '',
         tokenSymbol: 'CELL',
         decimal: 18,
         score: '',
@@ -75,10 +86,13 @@ export default {
     }
   },
   mounted() {
-    
+    if (this.isEdit) {
+      console.log('baseValue: ', this.baseValue)
+      this.info = {...this.baseValue}
+    }
   },
   methods: {
-    ...mapActions(["addBidToken"]),
+    ...mapActions(["addBidToken", "editBidToken"]),
     async add() {
       console.log('info: ', this.info);
       if (this.info.tokenAddress === '' || this.info.chainId === '' || this.info.score == '' ) {
@@ -104,7 +118,42 @@ export default {
         console.log(err)
         this.$buefy.toast.open({
           duration: 3000,
-          message: "Failed to add a participant",
+          message: "Failed to add a token",
+          type: "is-danger"
+        });
+      } finally {
+        this.isLoading = false;
+        this.$parent.close()
+      }
+    },
+
+    async edit() {
+      console.log('info: ', this.baseValue);
+      if (this.info.tokenAddress === '' || this.info.chainId === '' || this.info.score == '' ) {
+        this.$buefy.toast.open({
+          duration: 2000,
+          message: 'Fill the missing inputs.',
+          type: 'is-warning'
+        })
+        return;
+      }
+      
+      try {
+        this.isLoading = true;
+        await this.editBidToken({
+         ...this.info,
+         tokenID: this.baseValue.id
+        })
+        this.$buefy.toast.open({
+          duration: 3000,
+          message: "Successfully edited!",
+          type: "is-success"
+        });
+      } catch (err) {
+        console.log(err)
+        this.$buefy.toast.open({
+          duration: 3000,
+          message: "Failed to edit the token",
           type: "is-danger"
         });
       } finally {
@@ -158,49 +207,4 @@ $color: #ffffff
 
 .card
   border: 6px solid #2D176A
-
-.claim-cell
-  margin-top: $margin
-  &__field
-    color: #FFF
-    &:not(first-child)
-      margin-top: $margin * 2
-    &-input
-      border: 3px solid #2D176A
-      padding: $margin $margin * 1.5
-      margin: 0em 0em
-      box-shadow: none
-      font-size: 1rem
-      height: auto
-      width: 100%
-      font-weight: 600
-      color: #FFF
-      background: #050117
-
-.gas-fee
-  +is-relative
-  margin: $margin * 2 auto $margin / 6
-  font-size: 18px
-  font-weight: 700
-  color: #CE1C58
-  +is-block
-
-.copy-button
-  width: 15px
-  height: auto
-  min-width: 15px
-  display: block
-  margin-right: $margin / 2
-  margin-top: 3px
-  opacity: 0.6
-  &:hover
-    opacity: 1
-
-.swap-details
-  display: flex !important
-  @include flexbox(row-reverse, center, flex-end)
-  font-size: 1em !important
-  color: #FFF !important
-  line-height: 1
-  margin-top: $margin / 2
 </style>
