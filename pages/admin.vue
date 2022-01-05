@@ -151,7 +151,7 @@
               >
               <b-button
                 size="is-small"
-                @click="removeBidToken(props.row)"
+                @click="_removeBidToken(props.row)"
                 >REMOVE</b-button
               >
             </div>
@@ -230,7 +230,7 @@ export default {
     ...mapActions(['init', 'approveProject', 'declineProject', 'blockProject', 'startAuction', 'finishAuction',
                     'selectWinnerAuction',
       'getActiveAuctionAdmin',
-      'getFutureAuctionAdmin', 'getBidTokens']),
+      'getFutureAuctionAdmin', 'getBidTokens', 'deleteBidToken']),
     start_and_end(str) {
       return str.substr(0, 6) + '...' + str.substr(str.length-4, str.length)
     },
@@ -506,11 +506,11 @@ export default {
       }
     },
 
-    async removeBidToken(row) {
+    async _removeBidToken(row) {
       this.$buefy.dialog.confirm({
         message: `<span style="color: black">Remove ${row.tokenName}(${row.tokenAddress})?</span>`,
         title: 'Remove',
-        onConfirm: () => this.removeBidToken(app.id)
+        onConfirm: () => this.deleteBidToken(row.id)
       })
     }
   }

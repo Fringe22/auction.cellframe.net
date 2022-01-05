@@ -68,7 +68,7 @@ export default {
         tokenAddress: '',
         tokenName: '',
         tokenSymbol: 'CELL',
-        decimal: 18,
+        decimals: 18,
         score: '',
         tokenType: '',
         ageRank: ''
