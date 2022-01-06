@@ -5,9 +5,8 @@
     </div>
     <div class="modal-card-body">
       <b-field label="Bid Token">
-        <b-select v-model="tokenAddress" required >
-          <option value="0x0F6f1C32642cAC8d865FAF4e2ea87996f95515Cc">CELL</option>
-          <option value="1">Private</option>
+        <b-select v-model="selectedToken" required >
+          <option v-for="bidToken in tokens" :value="bidToken" :key="bidToken.id">{{bidToken.tokenName}}</option>
         </b-select>
       </b-field>
       <b-field label="Amount" custom-class="label">
@@ -54,11 +53,15 @@ export default {
       isLoading: false,
       leases: [1, 8],
       amount: 1000,
-      tokenAddress: '0x0F6f1C32642cAC8d865FAF4e2ea87996f95515Cc'
+      selectedToken: {}
     };
   },
   computed: {
-    ...mapGetters(["isConnected", "celltoken"]),
+    ...mapGetters(["isConnected", "celltoken", "bidTokens", "activeNetwork"]),
+    tokens() {
+      if (!this.activeNetwork) return [];
+      return this.bidTokens.filter(n => n.chainId == this.activeNetwork.chain_id);
+    }
   },
   watch: {
     isConnected(connected) {
@@ -70,19 +73,7 @@ export default {
   mounted() {
   },
   methods: {
-    ...mapActions(["bidToProject"]),
-    onCopy(e) {
-      this.$buefy.toast.open({
-          message: `Copied Text`,
-          type: 'is-success'
-      })
-    },
-    onError(e) {
-      this.$buefy.toast.open({
-          message: `Failed to Copy`,
-          type: 'is-success'
-      })
-    },
+    ...mapActions(["bidToProject", "getErc20TokenInfo"]),
     async bid() {
       if (this.amount < 100) {
         this.$buefy.toast.open({
@@ -92,8 +83,9 @@ export default {
         })
         return;
       }
-      const bidAmount = new BigNumber(this.amount).times(new BigNumber('10').pow(this.celltoken.decimals))
-      if (bidAmount.gt(this.celltoken.userBalance)) {
+      let tokenInfo = await this.getErc20TokenInfo(this.selectedToken.tokenAddress);
+      const bidAmount = new BigNumber(this.amount).times(new BigNumber('10').pow(tokenInfo.decimals))
+      if (bidAmount.gt(tokenInfo.userBalance)) {
         this.$buefy.toast.open({
           duration: 2000,
           message: 'Insufficient Funds.',
@@ -107,7 +99,7 @@ export default {
           projectID: this.projectID,
           amount: bidAmount.toFixed(),
           leases: this.leases,
-          tokenAddress: this.tokenAddress
+          tokenAddress: tokenInfo.address
         })
         this.$buefy.toast.open({
           duration: 3000,

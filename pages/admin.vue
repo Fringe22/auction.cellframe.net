@@ -109,13 +109,14 @@
             >
           </div>
         </div>
+        
         <b-table
           :bordered="true"
           :data="bidTokens"
           ref="table"
         >
           <b-table-column field="lastscore" label="Chain" v-slot="props">
-            {{props.row.chainId=='4'?'ETH':'BSC'}}
+            {{chainName(props.row.chainId)}}
           </b-table-column>
           <b-table-column field="bidder" label="Address" v-slot="props">
             {{start_and_end(props.row.tokenAddress)}}
@@ -197,7 +198,8 @@ export default {
     ...mapGetters([
       "activeAuctionAdmin",
       "futureAuctionAdmin",
-      "bidTokens"
+      "bidTokens",
+      "availableNetworks"
     ]),
     auctionStatus() {
       switch(this.activeAuctionAdmin.auctionState) {
@@ -238,6 +240,9 @@ export default {
       return new BigNumber(score)
         .div(new BigNumber(10).pow(this.celltoken.decimals))
         .toFormat()
+    },
+    chainName(chainId) {
+      return this.availableNetworks.find((n) => n.chain_id === chainId).short_name;
     },
     updateData() {
       if (this.tabIndex == 'active') {

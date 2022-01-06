@@ -54,7 +54,7 @@ export default () => ({
     networks: [
       {
         name: "Ethereum Rinkeby",
-        short_name: "rinkeby",
+        short_name: "Rinkeby",
         chain: "ETH",
         network: "rinkeby",
         chain_id: 4,
@@ -67,7 +67,7 @@ export default () => ({
       },
       {
         name: "BSC Testnet",
-        short_name: "bsc",
+        short_name: "BSC Testnet",
         chain: "BSC",
         network: "bsctestnet",
         chain_id: 97,
@@ -94,7 +94,7 @@ export default () => ({
       {
         name: "BSC Mainnet",
         short_name: "bsc",
-        chain: "ETH",
+        chain: "BSC",
         network: "mainnet",
         chain_id: 56,
         network_id: 56,

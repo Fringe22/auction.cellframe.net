@@ -4,11 +4,10 @@ import sleep from '../../factories/Sleep'
 import ExponentialBackoff from "../../factories/ExponentialBackoff";
 import ERC20 from "../../factories/web3/ERC20";
 import Primary from "../../factories/web3/Primary";
-import Participant from "~/factories/web3/Participant";
 import Web3Modal from "../../factories/web3/Web3Modal";
 import axios from 'axios';
 
-const API_URL = 'http://192.168.104.30:5000/api';
+const API_URL = 'http://192.168.104.15:5000/api';
 
 export default {
   async init({ commit, dispatch, getters, state }, reset = false) {
@@ -34,6 +33,7 @@ export default {
       const [accountAddy] = await web3.eth.getAccounts();
       commit("SET_WEB3_USER_ADDRESS", accountAddy);
       dispatch('getCellInfo');
+      dispatch('getBidTokens');
     } catch (err) {
       console.log(err)
     } finally {
@@ -257,16 +257,7 @@ export default {
   },
 
   async selectWinnerAuction({ commit, dispatch, getters, state }) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-    const userAddr = state.web3.address
-
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("selectWinnerAuction");
-    }
-    const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
-    await PrimaryContract.methods.selectWinner().send({ from: userAddr })
+    await axios.post(`${API_URL}/selectWinner`)
 
     dispatch("getActiveAuctionInfo")
     dispatch('getActiveParticipants')

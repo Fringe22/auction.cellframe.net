@@ -7,8 +7,10 @@
     <div class="modal-card-body">
       <b-field label="Chain">
         <b-select v-model="info.chainId" required >
-          <option value="4">Ethereum</option>
+          <option value="1">Ethereum</option>
           <option value="56">Binance Smart chain</option>
+          <option value="4">Rinkeby</option>
+          <option value="97">BSC Testnet</option>
         </b-select>
       </b-field>
       <b-field label="Token Address" custom-class="label">

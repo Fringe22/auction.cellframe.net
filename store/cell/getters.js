@@ -11,6 +11,10 @@ export default {
     return state.eth.networks.find((n) => n.chain_id === state.web3.chainId);
   },
 
+  availableNetworks(state) {
+    return state.eth.networks
+  },
+
   web3(state) {
     return state.web3
   },

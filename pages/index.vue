@@ -20,7 +20,7 @@
             </div>
             <div class="auction-apply">
               <b-button
-                v-if="isConnected && ( auctionState == 1 || auctionState == 2)"
+                v-if="isConnected && ( activeAuction.auctionState == 1 || activeAuction.auctionState == 2)"
                 type="is-primary"
                 class="button btn-sm bg-maroon"
                 @click="applyActive"
@@ -282,12 +282,14 @@ export default {
       "getFutureAuctionUser",
       "getPassedAuctions",
       "getWinners",
+      "getBidTokens"
     ]),
     initLoading() {
       this.getActiveAuctionUser();
       this.getFutureAuctionUser();
       this.getPassedAuctions();
       this.getWinners();
+      this.getBidTokens();
     },
     start_and_end(str) {
       return str.substr(0, 6) + "..." + str.substr(str.length - 4, str.length);
