@@ -98,6 +98,7 @@ export default {
         await this.bidToProject({
           projectID: this.projectID,
           amount: bidAmount.toFixed(),
+          baseAmount: this.amount,
           leases: this.leases,
           tokenAddress: tokenInfo.address
         })

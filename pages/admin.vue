@@ -18,7 +18,6 @@
               <b-button v-if="activeAuctionAdmin.auctionState == '0'" type="is-success" @click="createActive">CREATE</b-button>
               <b-button v-if="activeAuctionAdmin.auctionState == '1'" type="is-success" @click="start">START</b-button>
               <b-button v-if="activeAuctionAdmin.auctionState == '2'" type="is-success" @click="finish">FINISH</b-button>
-              <b-button v-if="activeAuctionAdmin.auctionState == '3'" type="is-success" @click="selectWinner">SELECT WINNER</b-button>
               <b-button v-if="activeAuctionAdmin.auctionState == '2' || activeAuctionAdmin.auctionState == '1'" type="is-primary" class="button btn-sm bg-maroon" @click="addParticipant(true)">ADD</b-button>
             </div>
           </div>

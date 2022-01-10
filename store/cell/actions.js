@@ -171,7 +171,7 @@ export default {
       .send({ from: userAddr })
   },
 
-  async bidToProject({ commit, dispatch, getters, state }, { projectID, amount, leases, tokenAddress }) {
+  async bidToProject({ commit, dispatch, getters, state }, { projectID, amount, baseAmount, leases, tokenAddress }) {
     const activeNetwork = getters.activeNetwork;
     const web3 = state.web3.instance;
     const userAddr = state.web3.address
@@ -187,7 +187,7 @@ export default {
       tokenAddress: tokenAddress,
       delegateAddress: activeNetwork.contracts.primary
     })
-    await PrimaryContract.methods.bid(projectID, leases[0], leases[1], amount, tokenAddress)
+    await PrimaryContract.methods.bid(projectID, leases[0], leases[1], baseAmount, tokenAddress)
       .send({ from: userAddr })
     dispatch('getActiveAuctionUser')
     dispatch('getCellInfo')

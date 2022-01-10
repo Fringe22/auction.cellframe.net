@@ -60,7 +60,7 @@ export default () => ({
         chain_id: 4,
         network_id: 4,
         contracts: {
-          primary: "0x5f36b5Dad1d9d688E97D49AC4CdED849C14552b0",
+          primary: "0x094cAf3B14a51525BE600931E1Ab92d9B20eFcf7",
           cellslot: "0xFaBfD6212e54431D453AB24fA5BE934E4105a3e3",
           celltoken: "0x0F6f1C32642cAC8d865FAF4e2ea87996f95515Cc"
         }
