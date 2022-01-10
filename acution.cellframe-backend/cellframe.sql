@@ -11,7 +11,7 @@
  Target Server Version : 100413
  File Encoding         : 65001
 
- Date: 05/01/2022 08:50:23
+ Date: 06/01/2022 23:01:12
 */
 
 SET NAMES utf8mb4;
@@ -34,7 +34,7 @@ CREATE TABLE `auction`  (
 -- ----------------------------
 -- Records of auction
 -- ----------------------------
-INSERT INTO `auction` VALUES (1, 8, 250000, 1, 3, '2021-12-24 09:52:58');
+INSERT INTO `auction` VALUES (1, 8, 250000, 1, 2, '2021-12-24 09:52:58');
 
 -- ----------------------------
 -- Table structure for bidder
@@ -52,7 +52,7 @@ CREATE TABLE `bidder`  (
   `tokenAddress` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `created_at` timestamp(0) NOT NULL DEFAULT current_timestamp(0),
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 8 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = MyISAM AUTO_INCREMENT = 9 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of bidder
@@ -61,6 +61,7 @@ INSERT INTO `bidder` VALUES (6, 4, '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316',
 INSERT INTO `bidder` VALUES (4, 4, '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', NULL, 1640421414, 4, 5, '1000000000000000000000', '0x0F6f1C32642cAC8d865FAF4e2ea87996f95515Cc', '2021-12-25 18:47:24');
 INSERT INTO `bidder` VALUES (5, 6, '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', NULL, 1640422794, 4, 6, '1000000000000000000000', '0x0F6f1C32642cAC8d865FAF4e2ea87996f95515Cc', '2021-12-25 18:47:28');
 INSERT INTO `bidder` VALUES (7, 8, '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', NULL, 1640425809, 2, 5, '1300000000000000000000', '0x0F6f1C32642cAC8d865FAF4e2ea87996f95515Cc', '2021-12-25 18:50:57');
+INSERT INTO `bidder` VALUES (8, 4, '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', NULL, 1641429549, 3, 6, '1000000000000000000000', '0x0F6f1C32642cAC8d865FAF4e2ea87996f95515Cc', '2022-01-06 09:38:22');
 
 -- ----------------------------
 -- Table structure for block
@@ -75,8 +76,8 @@ CREATE TABLE `block`  (
 -- ----------------------------
 -- Records of block
 -- ----------------------------
-INSERT INTO `block` VALUES (1, 9935182);
-INSERT INTO `block` VALUES (2, 11754218);
+INSERT INTO `block` VALUES (1, 9941451);
+INSERT INTO `block` VALUES (2, 11761062);
 INSERT INTO `block` VALUES (3, 0);
 
 -- ----------------------------
@@ -105,7 +106,7 @@ CREATE TABLE `project`  (
 -- ----------------------------
 -- Records of project
 -- ----------------------------
-INSERT INTO `project` VALUES (4, 1, '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', 'Project1', 0, 3, 6, '1400', '2400', '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', 1, 4, '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', 'https://kelvpn.com', '2021-12-25 06:53:34');
+INSERT INTO `project` VALUES (4, 1, '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', 'Project1', 0, 3, 6, '1000000000000000000000', '1000000000000000002400', '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', 1, 4, '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', 'https://kelvpn.com', '2021-12-25 06:53:34');
 INSERT INTO `project` VALUES (5, 1, '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', 'Project2', 0, 2, 7, '0', '0', '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', 2, 4, '0x0000000000000000000000000', 'https://project2.com', '2021-12-25 07:21:11');
 INSERT INTO `project` VALUES (6, 1, '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', 'Project3', 0, 3, 6, '1000', '1000', '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', 1, 4, '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', 'https://project3.com', '2021-12-25 16:31:31');
 INSERT INTO `project` VALUES (7, 1, '0xBBC6232725EAf504c53A09cFf63b1186BCAc6316', 'Project4', 0, 3, 5, '0', '0', '0xdDCB518ac5a11F92243AdA209951fcd6e0B18705', 1, 4, '0x0000000000000000000000000', 'https://project4.com', '2021-12-25 16:37:10');
@@ -126,14 +127,13 @@ CREATE TABLE `token`  (
   `tokenAddress` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `created_at` timestamp(0) NOT NULL DEFAULT current_timestamp(0),
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 9 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = MyISAM AUTO_INCREMENT = 11 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of token
 -- ----------------------------
-INSERT INTO `token` VALUES (2, 4, 'CELL', 18, 10, '2', 100, '0x222222', '2021-12-30 05:38:17');
-INSERT INTO `token` VALUES (3, 4, 'CELL', 18, 5, '2', 4, '0x39Ca53E1ad736fbB8A189C470a982AF0f7c866d2', '2021-12-30 05:40:12');
-INSERT INTO `token` VALUES (4, 4, 'CELL', 18, 10, 'token', 0, '0x0F6f1C32642cAC8d865FAF4e2ea87996f95515Cc', '2021-12-30 05:40:46');
-INSERT INTO `token` VALUES (5, 56, 'CELL_BSC', 18, 20, 'token', 0, '0x0F6f1C32642cAC8d865FAF4e2ea87996f95515Cc', '2021-12-30 05:52:10');
+INSERT INTO `token` VALUES (2, 4, 'CELL-Rinkeby', 18, 10, '1', 100, '0x0F6f1C32642cAC8d865FAF4e2ea87996f95515Cc', '2021-12-30 05:38:17');
+INSERT INTO `token` VALUES (4, 56, 'CELL-BSCTEST', 18, 10, '1', 0, '0xEE15815dbc19cea2811F87318a535078f4430E0e', '2021-12-30 05:40:46');
+INSERT INTO `token` VALUES (10, 4, 'Test-token', 18, 10, '1', 0, '0x0F6f1C32642cAC8d865FAF4e2ea87996f95515Cc', '2022-01-06 08:30:21');
 
 SET FOREIGN_KEY_CHECKS = 1;

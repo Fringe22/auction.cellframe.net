@@ -12,7 +12,7 @@ app = Flask(__name__)
 # app.config.from_pyfile('settings.py')
 app.config['MYSQL_USER'] = 'root'
 app.config['MYSQL_PASSWORD'] = ''
-app.config['MYSQL_DB'] = 'cellframe'
+app.config['MYSQL_DB'] = 'cellframe_auction'
 app.config['MYSQL_CURSORCLASS'] = 'DictCursor'
 
 mysql = MySQL(app)
@@ -28,7 +28,6 @@ run2 = True
 
 with open('./abi_chain3.json', 'r') as myfile:
     abi_chain3 = myfile.read()
-run3 = True
 
 chainBlock1 = 1
 chainBlock2 = 2
@@ -39,7 +38,7 @@ if PRIVATE_KEY != None:
     w3_chain1 = Web3(HTTPProvider(url_chain1))
     address = w3_chain1.eth.account.privateKeyToAccount(PRIVATE_KEY).address
     w3_chain1.middleware_onion.inject(geth_poa_middleware, layer=0)
-    conAddress_chain1 = '0x5f36b5Dad1d9d688E97D49AC4CdED849C14552b0'
+    conAddress_chain1 = '0x094cAf3B14a51525BE600931E1Ab92d9B20eFcf7'
     # conAddress = '0x7db1d851A842bE7745dAa2F2aa7181E5557cAC24'
     contract_chain1 = w3_chain1.eth.contract(
         address=conAddress_chain1, abi=abi_chain1)
@@ -54,10 +53,11 @@ if PRIVATE_KEY != None:
     # token = contract_chain2.functions.deployBlockNum().call()
     # print(token)
 
-    url_chain3 = "https://rinkeby.infura.io/v3/9aa3d95b3bc440fa88ea12eaa4456161"
+    # url_chain3 = "https://rinkeby.infura.io/v3/9aa3d95b3bc440fa88ea12eaa4456161"
+    url_chain3 = "https://rpc-mumbai.maticvigil.com/"
     w3_chain3 = Web3(HTTPProvider(url_chain3))
     w3_chain3.middleware_onion.inject(geth_poa_middleware, layer=0)
-    conAddress_chain3 = '0x97F0f241D592E133aF9Bb33d050D88B014E89a06'
+    conAddress_chain3 = '0xdC9AF48a88431dEb034Ca18FD165eAc641022dF8'
     # conAddress = '0x7db1d851A842bE7745dAa2F2aa7181E5557cAC24'
     contract_chain3 = w3_chain3.eth.contract(
         address=conAddress_chain3, abi=abi_chain3)
@@ -153,6 +153,10 @@ if PRIVATE_KEY != None:
                         result = cur.fetchall()
                         auctionID = result[0]['auctionID']
                         chainId = result[0]['chainId']
+                        cur.execute(
+                            "SELECT chainId, score FROM token WHERE tokenAddress='" + str(tokenAddress) + "'")
+                        result = cur.fetchall()
+                        score = result[0]['score']
                     tx = {
                         'from': address,
                         'nonce': w3_chain3.eth.getTransactionCount(address),
@@ -160,7 +164,7 @@ if PRIVATE_KEY != None:
                         'gasPrice': w3_chain3.toWei('2', 'gwei')
                     }
                     transaction = contract_chain3.functions.addBid(
-                        auctionID, projectID, bidder, timestamp, chainId, tokenAddress, amount).buildTransaction(tx)
+                        auctionID, projectID, bidder, timestamp, chainId, tokenAddress, amount, score).buildTransaction(tx)
                     signed_txn = w3_chain3.eth.account.signTransaction(
                         transaction, private_key=PRIVATE_KEY)
                     tx_hash = w3_chain3.eth.sendRawTransaction(
@@ -263,23 +267,23 @@ if PRIVATE_KEY != None:
     ropstenScan()
 
     def chainScan3():
-        global run3
-        if run3:
-            auctionState = contract_chain3.functions.auctionState().call()
-            print(auctionState)
-            if (auctionState == 3):
-                winnerProjectID = contract_chain3.functions.winnerProjectID().call()
-                print("winnerProjectID", winnerProjectID)
+        
+        auctionState = contract_chain3.functions.auctionState().call()
+        print(auctionState)
+        if (auctionState == 3):
+            winnerProjectID = contract_chain3.functions.winnerProjectID().call()
+            print("winnerProjectID", winnerProjectID)
 
-                with app.app_context():
-                    cur = mysql.connection.cursor()
-                    cur.execute("UPDATE auction SET auctionState = '" + str(3) +
-                                "'" + "WHERE activeState ='" + str(1) + "'")
-                    mysql.connection.commit()
-                    cur.execute("UPDATE project SET projectState = '" + str(4) +
-                                "'" + "WHERE id ='" + str(winnerProjectID) + "'")
-                run3 = False
-            Timer(10, chainScan3).start()
+            with app.app_context():
+                cur = mysql.connection.cursor()
+                cur.execute("UPDATE auction SET auctionState = '" + str(4) +
+                            "', activeState = '0' " + "WHERE activeState ='" + str(1) + "'")
+                mysql.connection.commit()
+                cur.execute("UPDATE project SET projectState = '" + str(4) +
+                            "'" + "WHERE id ='" + str(winnerProjectID) + "'")
+                mysql.connection.commit()
+            return
+        Timer(10, chainScan3).start()
 
 
 @app.route('/api/getActiveAuctionUser', methods=['GET'])
@@ -512,8 +516,6 @@ def finishAuction():
         tx_hash = w3_chain3.eth.sendRawTransaction(
             signed_txn.rawTransaction)
         w3_chain3.eth.waitForTransactionReceipt(tx_hash)
-        global run3
-        run3 = True
         chainScan3()
         return('Auction finished')
 
@@ -629,4 +631,4 @@ def single_token(id):
         }
     return jsonify(result)
 if __name__ == '__main__':
-    app.run(host='192.168.104.30', debug=True)
+    app.run(host='192.168.104.15', debug=True)
