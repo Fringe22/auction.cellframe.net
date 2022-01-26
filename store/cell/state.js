@@ -49,6 +49,7 @@ export default () => ({
   passedAuctions: [],
   winners: [],
   bidTokens: [],
+  claimFunds: [],
 
   eth: {
     networks: [

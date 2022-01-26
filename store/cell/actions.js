@@ -160,14 +160,14 @@ export default {
         new BigNumber(10).pow(state.cellTokenInfo.decimals)
       )
       .toFixed()
-
+    console.log('activeNetwork: ', activeNetwork, userAddr)
     const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
     await dispatch('genericErc20Approval', {
       spendAmount: amount,
       tokenAddress: activeNetwork.contracts.celltoken,
       delegateAddress: activeNetwork.contracts.primary
     })
-    await PrimaryContract.methods.applyTo(info.auctionID, info.projectName, info.projectType, info.leases[0], info.leases[1], info.url, info.tokenAddress)
+    await PrimaryContract.methods.applyTo(info.auctionID, info.projectName, info.projectType, info.leases[0], info.leases[1], info.url, info.tokenAddress || '0x0000000000000000000000000000000000000000')
       .send({ from: userAddr })
   },
 
@@ -231,18 +231,9 @@ export default {
   },
 
   async createFutureAuction({ commit, dispatch, getters, state }, { maxRange, minimalCellSlotPrice }) {
-    const activeNetwork = getters.activeNetwork;
-    const web3 = state.web3.instance;
-    const userAddr = state.web3.address
 
-    if (!activeNetwork) {
-      await sleep(500);
-      return await dispatch("createFutureAuction");
-    }
-    const PrimaryContract = Primary(web3, activeNetwork.contracts.primary)
-    await PrimaryContract.methods.createFutureAuction(maxRange, minimalCellSlotPrice).send({ from: userAddr })
-
-    dispatch("getFutureAuctionInfo");
+    await axios.post(`${API_URL}/createFutureAuction`, { maxRange, minimalCellSlotPrice });
+    dispatch("getActiveAuctionAdmin");
   },
 
   async startAuction({ commit, dispatch, getters, state }) {
@@ -312,5 +303,16 @@ export default {
 
   async deleteBidToken({ commit }, tokenID) {
     await axios.delete(`${API_URL}/token/${tokenID}`)
+  },
+
+  async getClaimFunds({ commit, dispatch }) {
+    let claimFunds = await axios.get(`${API_URL}/getClaimFunds`)
+    console.log('claimFunds: ', claimFunds.data)
+    commit('SET_CLAIME_FUNDS', claimFunds.data)
+  },
+
+  async getClaimFundInfo({ commit, dispatch }, { owner, tokenAddress, chainId }) {
+    let fundInfo = await axios.post(`${API_URL}/claim`, {owner, tokenAddress, chainId});
+    console.log('fundInfo: ', fundInfo)
   }
 }

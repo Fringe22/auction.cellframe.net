@@ -49,10 +49,6 @@ export default {
       type: Number,
       default: 8
     },
-    isActive: {
-      type: String,
-      default: '0'
-    },
     id: {
       type: Number,
       default: 0
@@ -119,8 +115,7 @@ export default {
       try {
         this.isLoading = true;
         await this.applyProject({
-          info: { ...this.info, projectType: this.info.projectType == '0'?true:false, auctionID: this.id},
-          isActive: this.isActive
+          info: { ...this.info, projectType: this.info.projectType == '0'?true:false, auctionID: this.id}
         })
         this.$buefy.toast.open({
           duration: 5000,

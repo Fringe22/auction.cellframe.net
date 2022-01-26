@@ -51,5 +51,9 @@ export default {
 
   bidTokens(state) {
     return state.bidTokens
+  },
+
+  claimFunds(state) {
+    return state.claimFunds
   }
 }

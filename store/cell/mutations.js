@@ -48,8 +48,7 @@ export default {
   },
 
   SET_FUTURE_AUCTION_USER(state, futureAuction) {
-    console.log('futureAuction: ', futureAuction)
-    state.futureAuctionUser = futureAuction.applicants?futureAuction: {project:[], auctionState: 0};
+    state.futureAuctionUser = futureAuction.applicants?futureAuction: {applicants:[], auctionState: 0};
   },
 
   SET_ACTIVE_AUCTION_ADMIN(state, activeAuction) {
@@ -57,10 +56,14 @@ export default {
   },
 
   SET_FUTURE_AUCTION_ADMIN(state, futureAuction) {
-    state.futureAuctionAdmin = futureAuction.applicants?futureAuction: {project:[], auctionState: 0};
+    state.futureAuctionAdmin = futureAuction.applicants?futureAuction: {applicants:[], auctionState: 0};
   },
 
   SET_BID_TOKENS(state, bidTokens) {
     state.bidTokens = bidTokens
+  },
+
+  SET_CLAIME_FUNDS(state, claimFunds) {
+    state.claimFunds = claimFunds
   }
 }

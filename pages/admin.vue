@@ -68,7 +68,7 @@
               <b-button v-if="futureAuctionAdmin.auctionState == '1'" type="is-primary" class="button btn-sm bg-maroon" @click="addParticipant(false)">ADD</b-button>
             </div>
           </div>
-          <b-table :bordered="true" :data="futureAuctionAdmin.project">
+          <b-table :bordered="true" :data="futureAuctionAdmin.applicants">
             <b-table-column field="name" label="Project Name" v-slot="props">
               {{props.row.projectName}}
             </b-table-column>
@@ -418,27 +418,6 @@ export default {
         this.$buefy.toast.open({
           duration: 2000,
           message: "Finish Auction Failed",
-          type: "is-danger"
-        })
-      } finally {
-        this.isLoading = false
-      }
-    },
-
-    async selectWinner() {
-      try {
-        this.isLoading = true
-        await this.selectWinnerAuction()
-        this.$buefy.toast.open({
-          duration: 2000,
-          message: "SelectWinner Successed",
-          type: "is-success"
-        })
-      } catch (error) {
-        console.log(error)
-        this.$buefy.toast.open({
-          duration: 2000,
-          message: "Start Auction Failed",
           type: "is-danger"
         })
       } finally {

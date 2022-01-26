@@ -162,7 +162,7 @@
               >
             </div>
           </div>
-          <b-table :bordered="true" :data="futureAuction.project">
+          <b-table :bordered="true" :data="futureAuction.applicants">
             <b-table-column field="name" label="Project Name" v-slot="props">
               {{ props.row.projectName }}
             </b-table-column>
@@ -210,6 +210,49 @@
           </b-table-column>
         </b-table>
       </b-tab-item>
+      <b-tab-item label="CLAIM" value="claim">
+        <template v-if="activeAuction.maxRange != 0">
+          <!-- <div class="auction-info">
+            <div class="auction-status">
+              
+            </div>
+            <div class="auction-apply">
+            </div>
+          </div> -->
+          <b-table
+            :bordered="true"
+            :data="claimFunds"
+          >
+            <b-table-column field="lastscore" label="Chain" v-slot="props">
+              {{chainName(props.row.chainId)}}
+            </b-table-column>
+            <b-table-column field="bidder" label="Token Name" v-slot="props">
+              {{props.row.tokenName}}
+            </b-table-column>
+            <b-table-column field="name" label="Token Address" v-slot="props">
+              {{start_and_end(props.row.tokenAddress)}}
+            </b-table-column>
+            <b-table-column field="type" label="Amount" v-slot="props">
+              {{props.row.tokenAmount}}
+            </b-table-column>
+            <b-table-column
+              label="Action"
+              v-slot="props"
+              v-if="isConnected"
+            >
+              <div class="buttons">
+                <b-button
+                  v-if="props.row.claimed=='0'"
+                  size="is-small"
+                  @click="claimFund(props.row)"
+                  >CLAIM</b-button
+                >
+              </div>
+            </b-table-column>
+          </b-table>
+        </template>
+        <template v-else> No Auction </template>
+      </b-tab-item>
     </b-tabs>
   </div>
 </template>
@@ -236,6 +279,8 @@ export default {
       "celltoken",
       "passedAuctions",
       "winners",
+      "claimFunds",
+      "availableNetworks"
     ]),
     auctionStatus() {
       switch (this.activeAuction.auctionState) {
@@ -255,7 +300,7 @@ export default {
       );
     },
     hasAppliedFuture() {
-      return this.futureAuction.project.some(
+      return this.futureAuction.applicants.some(
         (party) => party.owner == this.web3.address
       );
     },
@@ -282,7 +327,9 @@ export default {
       "getFutureAuctionUser",
       "getPassedAuctions",
       "getWinners",
-      "getBidTokens"
+      "getBidTokens",
+      "getClaimFunds",
+      "getClaimFundInfo"
     ]),
     initLoading() {
       this.getActiveAuctionUser();
@@ -290,6 +337,7 @@ export default {
       this.getPassedAuctions();
       this.getWinners();
       this.getBidTokens();
+      this.getClaimFunds();
     },
     start_and_end(str) {
       return str.substr(0, 6) + "..." + str.substr(str.length - 4, str.length);
@@ -299,6 +347,9 @@ export default {
         .div(new BigNumber(10).pow(this.celltoken.decimals))
         .toFormat();
     },
+    chainName(chainId) {
+      return this.availableNetworks.find((n) => n.chain_id === chainId).short_name;
+    },
     updateData() {
       if (this.tabIndex == "active") {
         this.getActiveAuctionUser();
@@ -306,8 +357,10 @@ export default {
         this.getPassedAuctions();
       } else if (this.tabIndex == "future") {
         this.getFutureAuctionUser();
-      } else {
+      } else if (this.tabIndex == "winners"){
         this.getWinners();
+      } else {
+        this.getClaimFunds();
       }
     },
     async applyActive() {
@@ -368,10 +421,15 @@ export default {
         fullScreen: true,
         props: {
           maxRange: Number(this.futureAuction.maxRange),
-          isActive: "1",
+          id: Number(this.futureAuction.id)
         },
       });
     },
+
+    async claimFund(fund) {
+      console.log(fund)
+      this.getClaimFundInfo(fund);
+    }
   },
 };
 </script>
