@@ -8,7 +8,7 @@ import Web3Modal from "../../factories/web3/Web3Modal";
 import axios from 'axios';
 
 // const API_URL = 'http://192.168.104.15:5000/api';
-const API_URL = 'http://198.211.122.100:5000//api';
+const API_URL = 'http://198.211.122.100:5000/api';
 
 export default {
   async init({ commit, dispatch, getters, state }, reset = false) {
