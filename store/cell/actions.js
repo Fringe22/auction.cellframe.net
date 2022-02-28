@@ -7,7 +7,8 @@ import Primary from "../../factories/web3/Primary";
 import Web3Modal from "../../factories/web3/Web3Modal";
 import axios from 'axios';
 
-const API_URL = 'http://192.168.104.15:5000/api';
+// const API_URL = 'http://192.168.104.15:5000/api';
+const API_URL = 'http://198.211.122.100:5000//api';
 
 export default {
   async init({ commit, dispatch, getters, state }, reset = false) {
@@ -225,7 +226,7 @@ export default {
   },
 
   async createActiveAuction({ commit, dispatch, getters, state }, { maxRange, minimalCellSlotPrice }) {
-    
+
     await axios.post(`${API_URL}/createActiveAuction`, { maxRange, minimalCellSlotPrice });
     dispatch("getActiveAuctionAdmin");
   },
@@ -259,7 +260,7 @@ export default {
     console.log('winners: ', winners.data)
     commit('SET_WINNERS', winners.data)
   },
-  
+
   async getPassedAuctions({ commit, dispatch, getters, state }) {
     let passedAuctions = await axios.get(`${API_URL}/getPassedAuctions`)
     console.log('passedAuctions: ', passedAuctions.data)
@@ -268,9 +269,9 @@ export default {
 
   async addApprovedParticipant({ commit, dispatch, getters, state }, { auctionID, info }) {
     await axios.post(`${API_URL}/addApproveProject`, {
-      auctionID, 
-      projectName: info.projectName, 
-      crowdloan: info.projectType, 
+      auctionID,
+      projectName: info.projectName,
+      crowdloan: info.projectType,
       st_range: info.leases[0],
       end_rane: info.leases[1],
       referenceUrl: info.url,
