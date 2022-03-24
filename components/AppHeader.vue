@@ -1,7 +1,7 @@
 <template>
   <div class="app-header">
     <nuxt-link class="logo" to="/">
-      <img src="/cellframe-logo.svg" alt="">
+      <img src="/logo.svg" alt="logo">
     </nuxt-link>
     <template v-if="isConnected && !initLoading && activeNetwork && celltoken">
       <div class="app-header__details">

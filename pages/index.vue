@@ -214,7 +214,7 @@
         <template v-if="activeAuction.maxRange != 0">
           <!-- <div class="auction-info">
             <div class="auction-status">
-              
+
             </div>
             <div class="auction-apply">
             </div>
@@ -441,12 +441,21 @@ export default {
 .cell-auction
   @include size(100%, auto, 900px)
   @include flexbox(column, flex-start, center)
-  margin: 0 auto 32px
+  margin: 0 auto 96px
   padding: 0
-  border-radius: 3px
-  box-shadow: 0 1em 2em -.9em rgba(0,0,0,.7)
+  border-radius: 16px
+  // box-shadow: 0 1em 2em -.9em rgba(0,0,0,.7)
   overflow: hidden
   +mobile
+    margin: 0 auto 64px
+  h2
+    font-size: 48px
+    text-transform: uppercase
+    margin-bottom: 64px
+  +mobile
+    h2
+      font-size: 32px
+      margin-bottom: 48px
 
   .auction-info
     @include flexbox(row, center, space-between)

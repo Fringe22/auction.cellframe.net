@@ -46,7 +46,7 @@ $primary: var(--primary)
 :root
   // light theme
   --main-bg:                        #FFF
-  --secondary-bg:                   #f4f7f9 
+  --secondary-bg:                   #f4f7f9
   --accent-bg:                      #f4f7f9
   --primary:                        #f6893a
   --secondary:                      #8A8A8A
@@ -63,8 +63,19 @@ $primary: var(--primary)
   //   --background-color:             rgb(45, 55, 72)
   //   --html-background-color:        rgb(26, 32, 44)
 
-$mobile: 768px !default
-$tablet: 769px !default
+$mobile: 767px !default
+$tablet: 768px !default
 $desktop: 1024px !default
 $widescreen: 1216px !default
 $fullhd: 1408px !default
+
+.gf
+  width: fit-content
+  margin-right: auto
+  margin-left: auto
+  color: var(--color-text-primary)
+  background: linear-gradient(79deg, #A361FF 0%, #9580FF 37%, #80EFFD 65%, #DBFF71 86%, #FFFF53 100%)
+  -webkit-background-clip: text
+  -moz-background-clip: text
+  -webkit-text-fill-color: transparent
+  -moz-text-fill-color: transparent
