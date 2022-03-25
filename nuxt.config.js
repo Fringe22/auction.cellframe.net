@@ -10,7 +10,13 @@ export default {
       { charset: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { hid: 'description', name: 'description', content: '' },
-      { name: 'format-detection', content: 'telephone=no' }
+      { name: 'format-detection', content: 'telephone=no' },
+      { name: 'theme-color', content: '#512fd4' },
+      { property: 'og:locale', content: 'en_US' },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: 'Cellframe | Auction' },
+      { property: 'og:url', content: 'https://auction.cellframe.net' },
+      { property: 'twitter:card', content: 'summary_large_image' },
     ],
     link: [
       // favicon

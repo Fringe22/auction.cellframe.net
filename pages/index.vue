@@ -451,11 +451,11 @@ export default {
   h2
     font-size: 48px
     text-transform: uppercase
-    margin-bottom: 64px
+    margin-bottom: 48px
   +mobile
     h2
       font-size: 32px
-      margin-bottom: 48px
+      margin-bottom: 32px
 
   .auction-info
     @include flexbox(row, center, space-between)
