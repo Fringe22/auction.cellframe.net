@@ -12,7 +12,7 @@
       </b-field>
     </div>
     <footer class="modal-card-foot">
-      <b-button class="button btn-sm bg-maroon" :loading="isLoading" @click="bid">
+      <b-button class="button connect" :loading="isLoading" @click="bid">
         BID
       </b-button>
     </footer>
@@ -134,25 +134,41 @@ export default {
 $color: #ffffff
 
 .modal-card-body
-  padding: $margin * 2.3
-  background: #080025
-  border-bottom: 4px solid #2D176A
+
+  padding: 22px 24px 24px 24px
+  background: #262127
+
   color: #ffffff
   border-radius: 0px
-  // @include size(100%, 100%)
+  @include size(100%, 100%)
 
 .label 
   color: #ffffff
 
+.connect
+  background: linear-gradient(180deg, #B3A3FF -10.94%, #A263FF 110.94%) 
+  border-radius: 10px
+  width: 408px
+  height: 48px
+  font-family: 'Blinker'
+  font-style: normal
+  font-weight: 600
+  font-size: 14px
+  line-height: 114%
+  color: #F9F9F9
 .modal-card-head
   padding: $margin $margin * 2.3
-  background: #080025
-  color: #FFF
-  border-bottom: 4px solid #2D176A
-  border-radius: 0px
+  background-color: transparent
+  font-family: 'Blinker'
+  font-style: normal
+  font-weight: 600
+  font-size: 20px
+  line-height: 28px
+  color: #F9F9F9
+  border-bottom: 1px solid #484349
 
 .modal-card-foot
-  background: #080025
+  background-color: transparent
   padding-right: $margin * 2.3
   justify-content: flex-end
   border: none
@@ -169,7 +185,10 @@ $color: #ffffff
     color: #CE1C58
 
 .card
-  border: 6px solid #2D176A
+  padding: 0px
+  background: #262127
+  border: 1px solid #484349
+  border-radius: 16px
 
 .claim-cell
   margin-top: $margin

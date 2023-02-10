@@ -350,6 +350,7 @@ export default {
 @import "/assets/utilities/_component-variables.sass"
 @import url('https://fonts.googleapis.com/css2?family=Blinker&display=swap')
 
+
 .cell-auction
   @include size(100%, auto, 1158px)
   @include flexbox(column, flex-start, center)

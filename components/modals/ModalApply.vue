@@ -210,9 +210,7 @@ $color: #ffffff
 .modal-card-body
   padding: 22px 24px 24px 24px
   background: #262127
-  border-bottom: 4px solid #2D176A
-  color: #ffffff
-  border-radius: 0px
+
   @include size(100%, 100%)
 
 

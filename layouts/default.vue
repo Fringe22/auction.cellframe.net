@@ -32,11 +32,11 @@
             </li>
           </ol>
         </div>
-        <app-footer />
+        
       </div>
       
     </section>
-
+  <app-footer />
   </div>
 </template>
 
@@ -56,6 +56,8 @@ export default {
 <style lang="sass" scoped>
 
 @import "/assets/utilities/_component-variables.sass"
+
+
 
 .body
   background: radial-gradient(37.16% 37.16% at 50% 23.57%, #2C242E 0%, #171318 100%)
