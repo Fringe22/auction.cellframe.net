@@ -1,11 +1,11 @@
 <template>
-  <div>
+  <div class="body">
     <app-header />
     <section class="app-content">
       <div class="flex-container">
         <Nuxt />
         <div class="rules">
-          <h2>RULES</h2>
+          <h2>Rules</h2>
           <ol>
             <li>
               <p>The end of the auction is signaled by the expiration of a candle flame, which was intended to ensure that no one could know exactly when the auction would end and make the last bid.</p>
@@ -15,6 +15,8 @@
             </li>
             <li>
               <p>CellSlots have a range between 1 and 8. Each range point equals to 3 month.</p>
+            </li>
+            <li>
               <p>For example, if Alice bids 100 CELL on range 1-3, it gives 300 scores, Bob bids 200 CELL on range 1-1, and it gives him 200 scores. Joe bids 50 CELL on 1-8 range, and it gives 400 scores, so Joe won.</p>
             </li>
             <li>
@@ -30,24 +32,33 @@
             </li>
           </ol>
         </div>
+        <app-footer />
       </div>
+      
     </section>
+
   </div>
 </template>
 
 <script>
+import AppFooter from '~/components/AppFooter.vue'
 import AppHeader from '~/components/AppHeader.vue'
 export default {
   name: 'CellAuction',
   components: {
-    AppHeader
-  }
+    AppHeader, AppFooter
+  },
+  
 }
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style lang="sass" scoped>
+
 @import "/assets/utilities/_component-variables.sass"
+
+.body
+  background: radial-gradient(37.16% 37.16% at 50% 23.57%, #2C242E 0%, #171318 100%)
 
 .app-content
   .flex-container
@@ -56,28 +67,46 @@ export default {
     .rules
       width: 100%
       max-width: 900px
+      padding-top: 9.5%
+      padding-right: 22px
       h2
+        padding-left: 20px
         text-align: center
-        margin: 0 0 16px
-        color: #a4a3c0
+        margin: 0 0 42px
+        font-family: 'Blinker'
+        font-style: normal
+        font-weight: 700
+        font-size: 40px
+        line-height: 56px
+        color: #FFFFFF
       ol
         width: 100%
         max-width: 680px
         margin: 0 auto
+
         li
           counter-increment: index
           display: flex
           flex-direction: column
-          margin: 0 0 8px
+          margin: 0 0 8px 0px
+          font-family: 'Blinker'
+          font-style: normal
+          font-weight: 400
+          font-size: 16px
+          line-height: 28px
+          color: #E2E2E2
           &:before
             content: counters(index, ".", decimal-leading-zero)
             position: absolute
-            font-size: 24px
-            line-height: initial
-            font-weight: bold
-            color: #a4a3c0
+            font-family: 'Blinker'
+            font-style: normal
+            font-weight: 700
+            font-size: 32px
+            line-height: 40px
+            color: #C1BCC4
+            
           p
-            margin: 0 0 8px
-            padding: 0 0 0 40px
+            margin: 0 0 24px
+            padding: 0 0 0 45px
 
 </style>

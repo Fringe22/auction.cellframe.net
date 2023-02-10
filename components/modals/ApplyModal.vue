@@ -167,7 +167,7 @@ $color: #ffffff
   border-bottom: 4px solid #2D176A
   color: #ffffff
   border-radius: 0px
-  // @include size(100%, 100%)
+  @include size(75%, 75%)
 
 .label 
   color: #ffffff
