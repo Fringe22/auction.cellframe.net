@@ -53,11 +53,24 @@ export default {
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style lang="sass" scoped>
+<style lang="sass">
 
 @import "/assets/utilities/_component-variables.sass"
 
-
+.w100
+  width: 100%
+.flex
+  display: flex
+.flex--col
+  flex-direction: column
+.flex--center
+  align-items: center
+.flex-jc-c
+  justify-content: center
+.flex-jc-sb
+  justify-content: space-between
+.flex-jc-end
+  justify-content: flex-end
 
 .body
   background: radial-gradient(37.16% 37.16% at 50% 23.57%, #2C242E 0%, #171318 100%)

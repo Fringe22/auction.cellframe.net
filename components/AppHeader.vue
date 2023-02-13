@@ -120,14 +120,14 @@ export default {
 @import "/assets/utilities/_component-variables.sass"
 .app-header-bg
   height: 64px
-  position: sticky
+  
   top: 0px
   margin: auto
   
 
 .app-header
   height: 64px
-  position: sticky
+  
   top: 0px
   margin: auto
   padding: 19px 0px 0px 0px

@@ -303,6 +303,7 @@ export default {
         this.isLoading = false
       }
     },
+    
     async bidToProject(participant) {
       try {
         this.isLoading = true

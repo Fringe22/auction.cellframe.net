@@ -42,9 +42,12 @@
           </template>
         </div>
       </main>
-      <footer>
-        <slot name="footer"></slot>
-      </footer>
+
+      <footer class="modal-card-foot">
+      <b-button class="button apply" :loading="isLoading" @click="apply">
+        Apply Now
+      </b-button>
+    </footer>
     </div>
   </div>
 </template>
@@ -194,6 +197,10 @@ header {
   margin-bottom: 0px;
 }
 
+.apply {
+  width: 408px;
+  height: 48px; 
+}
 footer {
   display: flex;
   align-items: center;
@@ -202,7 +209,7 @@ footer {
 }
 </style>
 
-<style lang="sass" scoped>
+<style lang="sass">
 @import "/assets/utilities/_component-variables.sass"
 
 $color: #ffffff
@@ -210,20 +217,18 @@ $color: #ffffff
 .modal-card-body
   padding: 22px 24px 24px 24px
   background: #262127
-
   @include size(100%, 100%)
 
 
 .modal-card-head
   padding: $margin $margin * 2.3
-  
   color: #FFF
   border-bottom: 4px solid #2D176A
   border-radius: 0px
 
 .modal-card-foot
-  background: #080025
-  padding-right: $margin * 2.3
+  background: transparent
+  
   justify-content: flex-end
   border: none
   border-radius: 0px
