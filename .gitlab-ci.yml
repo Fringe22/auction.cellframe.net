@@ -1,19 +1,23 @@
 job_test:
   rules:
-    - if: $CI_COMMIT_REF_NAME == "test-upgrade"
+    - if: $CI_COMMIT_REF_NAME == "test"
   script:
-    - cd /home/gitlab-runner/ansible
-#    - ansible all -m ping
-    - ansible-playbook t_auction.yml
+    - cd /home/gitlab-runner/playbooks/sites_deploy
+    - ansible-playbook static_nodejs_deploy.yml
+  variables:
+    host_deploy: test-server
+    site_name: test.auction.cellframe.net
   tags:
-    - testing
+    - auction-cellframe
 
 job_deploy:
   rules:
-    - if: $CI_COMMIT_REF_NAME == "master" 
+    - if: $CI_COMMIT_REF_NAME == "main"
   script:
-    - cd /home/gitlab-runner/ansible
-#    - ansible all -m ping
-    - ansible-playbook auction.yml
+    - cd /home/gitlab-runner/playbooks/sites_deploy
+    - ansible-playbook static_nodejs_deploy.yml
+  variables:
+    host_deploy: pre-deploy
+    site_name: auction.cellframe.net
   tags:
-    - testing
+    - auction-cellframe
