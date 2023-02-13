@@ -1,7 +1,7 @@
 <template>
   <div class="card">
     <div class="modal-card-head">
-      <h4>Apply Your Project</h4>
+      <h4>Apply</h4>
     </div>
     <div class="modal-card-body">
       <b-field label="Name" custom-class="label">
@@ -40,7 +40,7 @@
       </template>
     </div>
     <footer class="modal-card-foot">
-      <b-button class="button btn-sm bg-maroon" :loading="isLoading" @click="apply">
+      <b-button class="button apply" :loading="isLoading" @click="apply">
         Apply Now
       </b-button>
     </footer>
@@ -157,31 +157,36 @@ export default {
 </script>
 
 <style lang="sass" scoped>
+@use "sass:math"
 @import "/assets/utilities/_component-variables.sass"
 
 $color: #ffffff
 
 .modal-card-body
-  padding: $margin * 2.3
-  background: #080025
-  border-bottom: 4px solid #2D176A
+  padding: 22px 24px 24px 24px
+  background: #262127
+
   color: #ffffff
   border-radius: 0px
-  @include size(75%, 75%)
+  @include size(100%, 100%)
 
 .label 
   color: #ffffff
 
 .modal-card-head
   padding: $margin $margin * 2.3
-  background: #080025
-  color: #FFF
-  border-bottom: 4px solid #2D176A
-  border-radius: 0px
+  background-color: transparent
+  font-family: 'Blinker'
+  font-style: normal
+  font-weight: 600
+  font-size: 20px
+  line-height: 28px
+  color: #F9F9F9
+  border-bottom: 1px solid #484349
 
 .modal-card-foot
-  background: #080025
-  padding-right: $margin * 2.3
+  background: transparent
+  
   justify-content: flex-end
   border: none
   border-radius: 0px
@@ -197,5 +202,12 @@ $color: #ffffff
     color: #CE1C58
 
 .card
-  border: 6px solid #2D176A
+  padding: 0px
+  width: 456px
+  background: #262127
+  border: 1px solid #484349
+  border-radius: 16px
+  @media screen and (max-width: 767.7px)
+   width: 96%
+
 </style>

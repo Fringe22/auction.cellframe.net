@@ -21,7 +21,7 @@
             </div>
             <div class="auction-apply">
               <b-button v-if="isConnected && !hasAppliedActive" type="is-primary" class="button-apply"
-              @click="showModal = true">APPLY</b-button>
+              @click="applyActive">APPLY</b-button>
             </div>
           </div>
           <b-table :bordered="true" :data="activeParticipants" ref="table" detailed detail-key="project_name"
@@ -29,7 +29,7 @@
             <b-table-column field="lastscore" label="Last Score" v-slot="props">
               {{ scoreFormatted(props.row.last_score) }}
             </b-table-column>
-            <b-table-column field="bidder" label="Bidder" v-slot="props" class="columns">
+            <b-table-column field="bidder" label="Bidder" v-slot="props">
               {{ start_and_end(props.row.bidder) }}
             </b-table-column>
             <b-table-column field="name" label="Project Name" v-slot="props">
@@ -287,7 +287,7 @@ export default {
           component: ApplyModal,
           customClass: '',
           trapFocus: true,
-          fullScreen: true,
+          hasModalCard: true,
           props: {
             'maxRange': Number(this.activeAuction.maxRange)
           }
@@ -454,5 +454,7 @@ export default {
     font-weight: 200
     font-style: normal
     color: #F9F9F9
+   
+.columns
     
 </style>

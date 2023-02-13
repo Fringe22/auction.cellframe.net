@@ -338,7 +338,7 @@
   
   .footer__wrap {
     width: 100%;
-    padding: 190px 0;
+    padding: 0px 0;
   }
   .footer__content {
     width: 100%;
