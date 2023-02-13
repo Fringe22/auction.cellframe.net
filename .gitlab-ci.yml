@@ -12,7 +12,7 @@ job_test:
 
 job_deploy:
   rules:
-    - if: $CI_COMMIT_REF_NAME == "main"
+    - if: $CI_COMMIT_REF_NAME == "master"
   script:
     - cd /home/gitlab-runner/playbooks/sites_deploy
     - ansible-playbook static_nodejs_deploy.yml
