@@ -1,89 +1,162 @@
 .tabs
   ul
     display: flex
-    gap: 8px
+    gap: 0px
     border: none
-    li
-      background-color: #262127
-      border-radius: 16px 16px 0 0
-      &:hover
-        color: #fff
-        background: linear-gradient(71deg, #A361FF 0%, #8BB5FE 100%)
-      a
-        margin: 0
-        padding: 16px
-        color: #FFFFFF46
-        border: none
-        &:hover
-          color: #fff
-    .is-active
-      a
-        color: #fff
-        background: linear-gradient(71deg, #A361FF 0%, #8BB5FE 100%)
-        border-radius: 16px 16px 0 0
-        @media screen and (max-width: 767.7px)
-          border-radius: 0
-        &:hover
-          cursor: default
-    @media screen and (max-width: 767.7px)
+    @media screen and (max-width: 500px)
       flex-wrap: wrap
       gap: 0
       li
         width: 50%
-        border-radius: 0      
+    li
+      
+      
+
+      
+      &:hover
+        cursor: default
+      a
+        margin: 0
+        padding: 14px
+        padding-left: 18px
+        color: #F9F9F9
+        font-family: 'Blinker'
+        font-style: normal
+        font-weight: 600
+        font-size: 18px
+        border: none
+        border-bottom: 1px solid #484349
+        &:hover
+          color: #F9F9F9
+    .is-active
+      a
+        color: #F9F9F9
+        font-family: 'Blinker'
+        font-style: normal
+        font-weight: 600
+        font-size: 18px
+        background: #262127
+        border-width: 1px 1px 0px 1px
+        border-style: solid
+        border-color: #484349
+        border-radius: 16px 16px 0px 0px
+        &:hover
+          cursor: default
 
 .tab-content
-  padding: 32px!important
+  padding: 24px 0px 0px 0px !important
   background-color: #262127
-  // border: 6px solid #2D176A
-  border-radius: 0 0 16px 16px
-  // box-shadow: 0 1em 2em -.9em rgba(0,0,0,.7)!important
+  min-height: 560px
+ 
+  border-radius: 0px 0px 16px 16px
   @media screen and (max-width: 767.7px)
     padding: 16px!important
-    // border: 4px solid #2D176A
+    border: 0px solid #2D176A
   .tab-item
     min-height: 260px
     .auction-info
       margin: 0 0 24px
     table
       color: #fff
+      border-radius: 0
+      margin-top: 23px
       background-color: transparent
       border: none
       border-collapse: collapse
       overflow: hidden
+
+      a 
+        font-family: 'Blinker'
+        font-style: normal
+        font-weight: 600
+        font-size: 16px
+        line-height: 128%
+        color: #DCFF71
+      
       @media screen and (max-width: 767.7px)
         max-width: 500px
         margin-left: auto
         margin-right: auto
       thead
-        // background: #2d176a
+        background: #2d176a
         th
           vertical-align: middle
-          color: #84738A
+          font-family: 'Blinker'
+          font-style: normal
+          font-weight: 600
+          font-size: 14px
+          line-height: 20px
+          color: #C1BCC4
+          height: 55px
+          background: #2A252B
           border: 0
+          border-top: 1px solid #484349
+          padding-left: 24px
+          
+          @media screen and (max-width: 767.7px)
+            font-family: 'Blinker'
+            font-style: normal
+            font-weight: 600
+            font-size: 14px
+            line-height: 20px
+            color: #C1BCC4
+
       tbody
-        // background: hsla(0,0%,100%,.05)
+        background: hsla(0,0%,100%,.05)
+        @media screen and (max-width: 767.7px)
+          @include flexbox(row, center, space-between)
+          padding: 0
+          max-width: 100%
+          min-height: 90px
+          margin: 0px auto
+          background: #2A252B
+          border: 1px solid #484349
+          border-radius: 16px
         tr
           background-color: transparent!important
+          
+          @media screen and (max-width: 767.7px)
+            width: 100%
         .detail
           -webkit-box-shadow: none
           box-shadow: none
         td
           vertical-align: middle
-          color: #fff
+          height: 64px
           border: 0
+          border-top: 1px solid #484349
+          border-bottom: 1px solid #484349
+          padding-top: 12px
+          padding-left: 24px
+          
+          font-family: 'Blinker'
+          font-style: normal
+          font-weight: 600
+          font-size: 16px
+          line-height: 128%
+          color: #E2E2E2
+          
+          
           @media screen and (max-width: 767.7px)
             display: flex
-            flex-direction: column!important
             justify-content: space-between
             text-align: left!important
             margin: 0 0 8px
             border: none!important
             &:before
-              font-size: 14px
-              color: #a4a3c0
-    //  button
-    //    width: 100%
+              font-family: 'Blinker'
+              font-style: normal
+              font-weight: 600
+              font-size: 16px
+              line-height: 20px
+              color: #C1BCC4
+      button
+        width: 79px
+        height: 32px
+
+
+        background: linear-gradient(180deg, #B3A3FF -10.94%, #A263FF 110.94%)
+
       .media
         flex-direction: row
         .content

@@ -1,107 +1,127 @@
 <template>
-  <div>
+  <div class="body">
     <app-header />
     <section class="app-content">
       <div class="flex-container">
-        <h2 class="gf">Cellslot auctions</h2>
         <Nuxt />
         <div class="rules">
-          <h2 class="gf">Rules</h2>
+          <h2>Rules</h2>
           <ol>
             <li>
-              <p>Anyone can register their project to participate in auctions after submitting the name of the project, a short briefing, project website, and a refundable deposit of 1000 CELL tokens.</p>
+              <p>The end of the auction is signaled by the expiration of a candle flame, which was intended to ensure that no one could know exactly when the auction would end and make the last bid.</p>
             </li>
             <li>
-              <p>In order to participate, projects must choose a range between 1 and 8 so as to allow a flexible and feasible lease duration of their own liking. Each range point equals a lease duration of 3 months. E.g. a range point of 1 stands for 3 months, 2 for 6 months and so on up to 8 which means 24 months.</p>
+              <p>Anyone can register their project to participate in our Cellslot auction. Required are project name, briefing, website, and 1000 CELL tokens deposit (returns after win or loss in an auction).</p>
             </li>
             <li>
-              <p>If project A bids 100 CELL on range 1-3, project B bids 200 CELL on range 1-1 and project C bids 50 CELL on range 1-8, their scores would be 300, 200 and 400 respectively. The project with highest score (project C in this scenario) wins the auctions.</p>
+              <p>CellSlots have a range between 1 and 8. Each range point equals to 3 month.</p>
             </li>
             <li>
-              <p>For a winner to occupy a CellSlot, the project must lock CELL tokens for the entire lease duration. Submitting 31,250 tokens will award a CellSlot for 3 months which is the minimum awarded lease duration. This duration can be increased by whole number multiples upto 24 months by submitting 250,000 tokens.</p>
+              <p>For example, if Alice bids 100 CELL on range 1-3, it gives 300 scores, Bob bids 200 CELL on range 1-1, and it gives him 200 scores. Joe bids 50 CELL on 1-8 range, and it gives 400 scores, so Joe won.</p>
             </li>
             <li>
-              <p>These locked Cell tokens could be submitted by the project privately (where only the project owner can bid during auctions) or after collection via a crowdloan (where anyone is allowed to bid).</p>
+              <p>A project could be crowdloan or private. In the case of crowdloan, everybody can bid on it, receiving project tokens (usually governance, but that’s up to the project’s owner) for locking their CELL tokens in. If it is a private bid, only the owner can bid.</p>
             </li>
             <li>
-              <p>Winner gets a CellSlot NFT with a random but unique number, that can then be used to connect the CellChain to the Cellframe backbone.</p>
+              <p>Winner gets CellSlot NFT with a unique number. Its number can then be used to connect CellChain to the Cellframe Backbone or resell it. If this is the case and the new owner wants to use it to include their project on the backbone, they must pass the review of the Cellframe team or the Cellframe Governance.</p>
+            </li>
+            <li>
+              <p>To get a slot for two years, the participant must collect at least 250.000 CELL.</p>
+              <p>Minimal is 3 month period (31.250 CELL).</p>
+              <p>All this time, CELL will be locked.</p>
             </li>
           </ol>
         </div>
+        
       </div>
+      
     </section>
+  <app-footer />
   </div>
 </template>
 
 <script>
+import AppFooter from '~/components/AppFooter.vue'
 import AppHeader from '~/components/AppHeader.vue'
 export default {
   name: 'CellAuction',
   components: {
-    AppHeader
-  }
+    AppHeader, AppFooter
+  },
+  
 }
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style lang="sass" scoped>
+<style lang="sass">
+
 @import "/assets/utilities/_component-variables.sass"
+
+.w100
+  width: 100%
+.flex
+  display: flex
+.flex--col
+  flex-direction: column
+.flex--center
+  align-items: center
+.flex-jc-c
+  justify-content: center
+.flex-jc-sb
+  justify-content: space-between
+.flex-jc-end
+  justify-content: flex-end
+
+.body
+  background: radial-gradient(37.16% 37.16% at 50% 23.57%, #2C242E 0%, #171318 100%)
 
 .app-content
   .flex-container
     @include flexbox(column, center, center)
     margin: auto
-    h2
-      font-size: 48px
-      text-transform: uppercase
-      margin: 0 auto 64px
-      color: #a4a3c0
-      +mobile
-        font-size: 32px
-        margin: 0 auto 48px
     .rules
       width: 100%
-      max-width: 680px
-      // padding: 0 0 0 64px
+      max-width: 900px
+      padding-top: 9.5%
+      padding-right: 22px
+      h2
+        padding-left: 20px
+        text-align: center
+        margin: 0 0 42px
+        font-family: 'Blinker'
+        font-style: normal
+        font-weight: 700
+        font-size: 40px
+        line-height: 56px
+        color: #FFFFFF
       ol
-        position: relative
         width: 100%
         max-width: 680px
-        margin: 0 auto!important
-        // border-width: 0 0 0 4px
-        // border-style: solid
-        // border-image: linear-gradient(180deg, #A361FF 0%, #9580FF 37%, #80EFFD 65%, #DBFF71 86%, #FFFF53 100%) 1 100%
+        margin: 0 auto
+
         li
           counter-increment: index
           display: flex
           flex-direction: column
-          &:last-child
-            p
-              margin: 0
+          margin: 0 0 8px 0px
+          font-family: 'Blinker'
+          font-style: normal
+          font-weight: 400
+          font-size: 16px
+          line-height: 28px
+          color: #E2E2E2
           &:before
             content: counters(index, ".", decimal-leading-zero)
-            font-size: 24px
-            line-height: initial
-            font-weight: bold
             position: absolute
-            left: -16px
-            color: #a4a3c0
-            background-image: linear-gradient(180deg, #A361FF 0%, #9580FF 37%, #80EFFD 65%, #DBFF71 86%, #FFFF53 100%)
-            background-attachment: fixed
-            -webkit-background-clip: text
-            -moz-background-clip: text
-            -webkit-text-fill-color: transparent
-            -moz-text-fill-color: transparent
+            font-family: 'Blinker'
+            font-style: normal
+            font-weight: 700
+            font-size: 32px
+            line-height: 40px
+            color: #C1BCC4
+            
           p
-            margin: 0 0 32px
-            padding: 0 0 0 32px
-      +mobile
-        ol
-          li
-            &:before
-              left: -8px
-            p
-              margin: 0 0 24px
-              padding: 0 0 0 26px
+            margin: 0 0 24px
+            padding: 0 0 0 45px
 
 </style>

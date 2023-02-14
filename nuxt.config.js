@@ -10,23 +10,10 @@ export default {
       { charset: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { hid: 'description', name: 'description', content: '' },
-      { name: 'format-detection', content: 'telephone=no' },
-      { name: 'theme-color', content: '#512fd4' },
-      { property: 'og:locale', content: 'en_US' },
-      { property: 'og:type', content: 'website' },
-      { property: 'og:site_name', content: 'Cellframe | Auction' },
-      { property: 'og:url', content: 'https://auction.cellframe.net' },
-      { property: 'twitter:card', content: 'summary_large_image' },
+      { name: 'format-detection', content: 'telephone=no' }
     ],
     link: [
-      // favicon
-      { rel: 'apple-touch-icon', sizes: '180x180', href: '/favicon/apple-touch-icon.png' },
-      { rel: 'icon', type: 'image/x-icon', sizes: '16x16', href: '/favicon/favicon-16x16.png' },
-      { rel: 'icon', type: 'image/x-icon', sizes: '32x32', href: '/favicon/favicon-32x32.png' },
-      { rel: 'icon', type: 'image/x-icon', href: '/favicon/favicon.ico' },
-      { rel: 'mask-icon', color: '#512fd4', href: '/favicon/safari-pinned-tab.svg' },
-      { rel: 'manifest', href: '/favicon/site.webmanifest' },
-      // favicon
+      { rel: 'icon', type: 'image/x-icon', href: '/favicon.png' }
     ]
   },
 

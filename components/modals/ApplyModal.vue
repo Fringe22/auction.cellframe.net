@@ -1,7 +1,7 @@
 <template>
   <div class="card">
     <div class="modal-card-head">
-      <h4>Apply Your Project</h4>
+      <h4>Apply</h4>
     </div>
     <div class="modal-card-body">
       <b-field label="Name" custom-class="label">
@@ -21,17 +21,26 @@
       </b-field>
       <b-field>
         <b-switch :value="true" type="is-success" v-model="info.hasToken">
-          Project Token
+          Governance Token
         </b-switch>
       </b-field>
       <template v-if="info.hasToken">
-        <b-field label="TokenAddress">
-          <b-input v-model="info.tokenAddress" />
+        <b-field label="Token Name">
+          <b-input v-model="info.tokenName" />
+        </b-field>
+        <b-field label="MAX SUPPLY">
+          <b-numberinput v-model="info.maxSupply" min="0" />
+        </b-field>
+        <b-field label="MAX REWARDS">
+          <b-numberinput v-model="info.maxRewards" min="0" />
+        </b-field>
+        <b-field label="ScorePerToken">
+          <b-numberinput v-model="info.scorePerToken" min="1" />
         </b-field>
       </template>
     </div>
     <footer class="modal-card-foot">
-      <b-button class="button btn-sm bg-maroon" :loading="isLoading" @click="apply">
+      <b-button class="button apply" :loading="isLoading" @click="apply">
         Apply Now
       </b-button>
     </footer>
@@ -49,9 +58,9 @@ export default {
       type: Number,
       default: 8
     },
-    id: {
-      type: Number,
-      default: 0
+    isActive: {
+      type: String,
+      default: '0'
     }
   },
   data() {
@@ -63,7 +72,10 @@ export default {
         projectName: '',
         projectType: '',
         url: '',
-        tokenAddress: ''
+        tokenName: '',
+        maxSupply: 0,
+        maxRewards: 0,
+        scorePerToken: 1
       }
     };
   },
@@ -94,8 +106,8 @@ export default {
       })
     },
     async apply() {
-      console.log(this.id, this.info.projectName, this.info.projectType, this.info.hasToken, this.info.tokenAddress)
-      if (this.info.projectName === '' || this.info.projectType === '' || (this.info.hasToken && this.info.tokenAddress === '')) {
+      console.log(this.info.projectName, this.info.projectType, this.info.hasToken, this.info.tokenName)
+      if (this.info.projectName === '' || this.info.projectType === '' || (this.info.hasToken && this.info.tokenName === '')) {
         this.$buefy.toast.open({
           duration: 2000,
           message: 'Fill the missing inputs.',
@@ -115,7 +127,8 @@ export default {
       try {
         this.isLoading = true;
         await this.applyProject({
-          info: { ...this.info, projectType: this.info.projectType == '0'?true:false, auctionID: this.id}
+          info: { ...this.info, projectType: this.info.projectType == '0'?true:false},
+          isActive: this.isActive
         })
         this.$buefy.toast.open({
           duration: 5000,
@@ -144,31 +157,36 @@ export default {
 </script>
 
 <style lang="sass" scoped>
+@use "sass:math"
 @import "/assets/utilities/_component-variables.sass"
 
 $color: #ffffff
 
 .modal-card-body
-  padding: $margin * 2.3
-  background: #080025
-  border-bottom: 4px solid #2D176A
+  padding: 22px 24px 24px 24px
+  background: #262127
+
   color: #ffffff
   border-radius: 0px
-  // @include size(100%, 100%)
+  @include size(100%, 100%)
 
 .label 
   color: #ffffff
 
 .modal-card-head
   padding: $margin $margin * 2.3
-  background: #080025
-  color: #FFF
-  border-bottom: 4px solid #2D176A
-  border-radius: 0px
+  background-color: transparent
+  font-family: 'Blinker'
+  font-style: normal
+  font-weight: 600
+  font-size: 20px
+  line-height: 28px
+  color: #F9F9F9
+  border-bottom: 1px solid #484349
 
 .modal-card-foot
-  background: #080025
-  padding-right: $margin * 2.3
+  background: transparent
+  
   justify-content: flex-end
   border: none
   border-radius: 0px
@@ -184,5 +202,12 @@ $color: #ffffff
     color: #CE1C58
 
 .card
-  border: 6px solid #2D176A
+  padding: 0px
+  width: 456px
+  background: #262127
+  border: 1px solid #484349
+  border-radius: 16px
+  @media screen and (max-width: 767.7px)
+   width: 96%
+
 </style>

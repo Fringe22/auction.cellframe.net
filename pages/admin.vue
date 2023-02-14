@@ -7,7 +7,7 @@
             <div class="auction-status">
               <div>
                 <div>Range</div>
-                <div>{{activeAuctionAdmin.maxRange}}</div>
+                <div>{{activeAuction.maxRange}}</div>
               </div>
               <div>
                 <div>Status</div>
@@ -15,36 +15,37 @@
               </div>
             </div>
             <div>
-              <b-button v-if="activeAuctionAdmin.auctionState == '0'" type="is-success" @click="createActive">CREATE</b-button>
-              <b-button v-if="activeAuctionAdmin.auctionState == '1'" type="is-success" @click="start">START</b-button>
-              <b-button v-if="activeAuctionAdmin.auctionState == '2'" type="is-success" @click="finish">FINISH</b-button>
-              <b-button v-if="activeAuctionAdmin.auctionState == '2' || activeAuctionAdmin.auctionState == '1'" type="is-primary" class="button btn-sm bg-maroon" @click="addParticipant(true)">ADD</b-button>
+              <b-button v-if="activeAuction.auctionState == '0'" type="is-success" @click="createActive">CREATE</b-button>
+              <b-button v-if="activeAuction.auctionState == '1'" type="is-success" @click="start">START</b-button>
+              <b-button v-if="activeAuction.auctionState == '2'" type="is-success" @click="finish">FINISH</b-button>
+              <b-button v-if="activeAuction.auctionState == '3'" type="is-success" @click="selectWinner">SELECT WINNER</b-button>
+              <b-button v-if="activeAuction.auctionState == '2' || activeAuction.auctionState == '1'" type="is-primary" class="button" @click="addParticipant(true)">ADD</b-button>
             </div>
           </div>
-          <b-table :bordered="true" :data="activeAuctionAdmin.applicants">
+          <b-table :bordered="true" :data="activeApplicants">
             <b-table-column field="name" label="Project Name" v-slot="props">
-              {{props.row.projectName}}
+              {{props.row.project_name}}
             </b-table-column>
             <b-table-column field="type" label="Crowdloan" v-slot="props">
-              {{props.row.crowdloan ? 'YES' : 'NO'}}
+              {{props.row.project_type ? 'YES' : 'NO'}}
             </b-table-column>
             <b-table-column field="leases" label="Leases" v-slot="props">
-              {{props.row.st_range}}-{{props.row.end_range}}
+              {{parseInt(props.row.range/100)}}-{{props.row.range%100}}
             </b-table-column>
             <b-table-column field="owner" label="Owner" v-slot="props">
-              {{start_and_end(props.row.owner)}}
+              {{start_and_end(props.row.applicant)}}
             </b-table-column>
             <b-table-column label="Status" v-slot="props">
-              <b-tag v-if="props.row.projectState == 0" type="is-primary">Pending</b-tag>
-              <b-tag v-if="props.row.projectState == 1" type="is-success">Approved</b-tag>
-              <b-tag v-if="props.row.projectState == 2" type="is-warning">Declined</b-tag>
-              <b-tag v-if="props.row.projectState == 3" type="is-danger">Blocked</b-tag>
+              <b-tag v-if="props.row.state == 0" type="is-primary">Pending</b-tag>
+              <b-tag v-if="props.row.state == 1" type="is-success">Approved</b-tag>
+              <b-tag v-if="props.row.state == 2" type="is-warning">Declined</b-tag>
+              <b-tag v-if="props.row.state == 3" type="is-danger">Blocked</b-tag>
             </b-table-column>
             <b-table-column label="Action" v-slot="props">
-              <b-button v-if="props.row.projectState == 1" size="is-small" @click="blockConfirm(0, props.row)">Block</b-button>
-              <template v-if="props.row.projectState == 0">
-                <b-button size="is-small" type="is-primary" @click="approveConfirm(props.row)">APPROVE</b-button>
-                <b-button size="is-small" type="is-warning" @click="declineConfirm(props.row)">DECLINE</b-button>
+              <b-button v-if="props.row.state == 1" size="is-small" @click="blockConfirm(0, props.row)">Block</b-button>
+              <template v-if="props.row.state == 0">
+                <b-button size="is-small" type="is-primary" @click="approveConfirm(0, props.row)">APPROVE</b-button>
+                <b-button size="is-small" type="is-warning" @click="declineConfirm(0, props.row)">DECLINE</b-button>
               </template>
             </b-table-column>
           </b-table>
@@ -56,107 +57,46 @@
             <div class="auction-status">
               <div>
                 <div>Range</div>
-                <div>{{futureAuctionAdmin.maxRange}}</div>
+                <div>{{futureAuction.maxRange}}</div>
               </div>
               <div>
                 <div>MinimalCostPrice</div>
-                <div>{{futureAuctionAdmin.minScore}}</div>
+                <div>{{futureAuction.minimalCellSlotPrice}}</div>
               </div>
             </div>
             <div>
-              <b-button v-if="futureAuctionAdmin.auctionState == '0'" type="is-success" @click="createFuture">CREATE</b-button>
-              <b-button v-if="futureAuctionAdmin.auctionState == '1'" type="is-primary" class="button btn-sm bg-maroon" @click="addParticipant(false)">ADD</b-button>
+              <b-button v-if="futureAuction.auctionState == '0'" type="is-success" @click="createFuture">CREATE</b-button>
+              <b-button v-if="futureAuction.auctionState == '1'" type="is-primary" class="button btn-sm bg-maroon" @click="addParticipant(false)">ADD</b-button>
             </div>
           </div>
-          <b-table :bordered="true" :data="futureAuctionAdmin.applicants">
+          <b-table :bordered="true" :data="futureApplicants">
             <b-table-column field="name" label="Project Name" v-slot="props">
-              {{props.row.projectName}}
+              {{props.row.project_name}}
             </b-table-column>
             <b-table-column field="type" label="Crowdloan" v-slot="props">
-              {{props.row.crowdloan ? 'YES' : 'NO'}}
+              {{props.row.project_type ? 'YES' : 'NO'}}
             </b-table-column>
             <b-table-column field="leases" label="Leases" v-slot="props">
-              {{props.row.st_range}}-{{props.row.end_range}}
+              {{parseInt(props.row.range/100)}}-{{props.row.range%100}}
             </b-table-column>
             <b-table-column field="owner" label="Owner" v-slot="props">
-              {{start_and_end(props.row.owner)}}
+              {{start_and_end(props.row.applicant)}}
             </b-table-column>
             <b-table-column label="Status" v-slot="props">
-              <b-tag v-if="props.row.projectState == 0" type="is-primary">Pending</b-tag>
-              <b-tag v-if="props.row.projectState == 1" type="is-success">Approved</b-tag>
-              <b-tag v-if="props.row.projectState == 2" type="is-warning">Declined</b-tag>
-              <b-tag v-if="props.row.projectState == 3" type="is-danger">Blocked</b-tag>
+              <b-tag v-if="props.row.state == 0" type="is-primary">Pending</b-tag>
+              <b-tag v-if="props.row.state == 1" type="is-success">Approved</b-tag>
+              <b-tag v-if="props.row.state == 2" type="is-warning">Declined</b-tag>
+              <b-tag v-if="props.row.state == 3" type="is-danger">Blocked</b-tag>
             </b-table-column>
             <b-table-column label="Action" v-slot="props">
-              <b-button v-if="props.row.projectState == 1" size="is-small" @click="blockConfirm(1, props.row)">Block</b-button>
-              <template v-if="props.row.projectState == 0">
-                <b-button size="is-small" type="is-primary" @click="approveConfirm(props.row)">APPROVE</b-button>
-                <b-button size="is-small" type="is-warning" @click="declineConfirm(props.row)">DECLINE</b-button>
+              <b-button v-if="props.row.state == 1" size="is-small" @click="blockConfirm(1, props.row)">Block</b-button>
+              <template v-if="props.row.state == 0">
+                <b-button size="is-small" type="is-primary" @click="approveConfirm(1, props.row)">APPROVE</b-button>
+                <b-button size="is-small" type="is-warning" @click="declineConfirm(1, props.row)">DECLINE</b-button>
               </template>
             </b-table-column>
           </b-table>
         </template>
-      </b-tab-item>
-      <b-tab-item label="TOKENS" value="token">
-        <div class="auction-info">
-          <div class="auction-apply">
-            <b-button
-              type="is-success"
-              class="button btn-sm bg-maroon"
-              @click="addBidToken"
-              >ADD</b-button
-            >
-          </div>
-        </div>
-        
-        <b-table
-          :bordered="true"
-          :data="bidTokens"
-          ref="table"
-        >
-          <b-table-column field="lastscore" label="Chain" v-slot="props">
-            {{chainName(props.row.chainId)}}
-          </b-table-column>
-          <b-table-column field="bidder" label="Address" v-slot="props">
-            {{start_and_end(props.row.tokenAddress)}}
-          </b-table-column>
-          <b-table-column field="name" label="Name" v-slot="props">
-              {{props.row.tokenName}}
-          </b-table-column>
-          <!-- <b-table-column field="type" label="Symbol" v-slot="props">
-            {{props.row.symbol}}
-          </b-table-column>
-          <b-table-column field="leases" label="Decimals" v-slot="props">
-            {{props.row.decimals}}
-          </b-table-column> -->
-          <b-table-column field="totalValue" label="Score" v-slot="props">
-            {{props.row.score}}
-          </b-table-column>
-          <b-table-column field="totalValue" label="Type" v-slot="props">
-            {{props.row.tokenType}}
-          </b-table-column>
-          <b-table-column field="totalValue" label="Age Rank" v-slot="props">
-            {{props.row.ageRank}}
-          </b-table-column>
-          <b-table-column
-            label="Action"
-            v-slot="props"
-          >
-            <div class="buttons">
-              <b-button
-                size="is-small"
-                type="is-warning"
-                @click="editBidToken(props.row)"
-                >EDIT</b-button
-              >
-              <b-button
-                size="is-small"
-                @click="_removeBidToken(props.row)"
-                >REMOVE</b-button
-              >
-            </div>
-          </b-table-column>
-        </b-table>
       </b-tab-item>
     </b-tabs>
 
@@ -167,8 +107,8 @@
       <div class="card">
         <div class="card-content">
          <div>Return Fund?</div>
-          <b-button size="is-small" type="is-success" @click="block(isActive, currentApp.owner, true)">YES</b-button>
-          <b-button size="is-small" type="is-info" @click="block(isActive, currentApp.owner, false)">NO</b-button>
+          <b-button size="is-small" type="is-success" @click="block(isActive, currentApp.applicant, true)">YES</b-button>
+          <b-button size="is-small" type="is-info" @click="block(isActive, currentApp.applicant, false)">NO</b-button>
         </div>
       </div>
     </b-modal>
@@ -181,7 +121,6 @@ import BigNumber from 'bignumber.js'
 import { createNamespacedHelpers } from 'vuex'
 const { mapActions, mapGetters } = createNamespacedHelpers('cell')
 import AddModal from '../components/modals/AddModal.vue'
-import AddTokenModal from "../components/modals/AddTokenModal.vue";
 import CreateAuctionModal from '../components/modals/CreateAuctionModal.vue'
 export default {
   data () {
@@ -195,18 +134,19 @@ export default {
   },
   computed: {
     ...mapGetters([
-      "activeAuctionAdmin",
-      "futureAuctionAdmin",
-      "bidTokens",
-      "availableNetworks"
+      "initLoading",
+      "activeAuction",
+      "activeApplicants",
+      "futureAuction",
+      "futureApplicants"
     ]),
     auctionStatus() {
-      switch(this.activeAuctionAdmin.auctionState) {
-        case 1:
+      switch(this.activeAuction.auctionState) {
+        case '1':
           return 'PENDING...'
-        case 2:
+        case '2':
           return 'ON AUCTION'
-        case 3:
+        case '3':
           return 'FINISHED VOTING'
         default:
           return 'NO AUCTION'
@@ -220,9 +160,7 @@ export default {
         this.init(true)
       }
     })
-    this.getActiveAuctionAdmin();
-    this.getFutureAuctionAdmin();
-    this.getBidTokens();
+
     setInterval(() => {
       this.updateData()
     }, 10000)
@@ -230,8 +168,8 @@ export default {
   methods: {
     ...mapActions(['init', 'approveProject', 'declineProject', 'blockProject', 'startAuction', 'finishAuction',
                     'selectWinnerAuction',
-      'getActiveAuctionAdmin',
-      'getFutureAuctionAdmin', 'getBidTokens', 'deleteBidToken']),
+      'getActiveAuctionInfo',
+      'getFutureAuctionInfo']),
     start_and_end(str) {
       return str.substr(0, 6) + '...' + str.substr(str.length-4, str.length)
     },
@@ -240,19 +178,13 @@ export default {
         .div(new BigNumber(10).pow(this.celltoken.decimals))
         .toFormat()
     },
-    chainName(chainId) {
-      return this.availableNetworks.find((n) => n.chain_id === chainId).short_name;
-    },
     updateData() {
       if (this.tabIndex == 'active') {
         console.log('updating admin active')
-        this.getActiveAuctionAdmin()
+        this.getActiveAuctionInfo()
       } else if (this.tabIndex == 'future') {
         console.log('updating admin future')
-        this.getFutureAuctionAdmin()
-      } else if (this.tabIndex == 'token') {
-        console.log('updating token')
-        this.getBidTokens()
+        this.getFutureAuctionInfo()
       }
     },
     async addParticipant(isActive) {
@@ -265,8 +197,8 @@ export default {
           trapFocus: true,
           fullScreen: true,
           props: {
-            'maxRange': Number(this.activeAuctionAdmin.maxRange),
-            'auctionID': isActive ? this.activeAuctionAdmin.id : this.futureAuctionAdmin.id
+            'maxRange': Number(this.activeAuction.maxRange),
+            'isActive': isActive
           }
         })
       } catch (error) {
@@ -281,20 +213,20 @@ export default {
       }
     },
 
-    approveConfirm(app) {
+    approveConfirm(isActive, app) {
       this.$buefy.dialog.confirm({
-        message: `<span style="color: black">Approve ${app.projectName}(${app.id})?</span>`,
+        message: `<span style="color: black">Approve ${app.project_name}?</span>`,
         title: 'Approve',
-        onConfirm: () => this.approve(app.id)
+        onConfirm: () => this.approve(isActive, app)
       })
     },
 
-    declineConfirm(app) {
+    declineConfirm(isActive, app) {
       this.$buefy.dialog.confirm({
-        message:  `<span style="color: black">Decline ${app.projectName}?</span>`,
+        message:  `<span style="color: black">Decline ${app.project_name}?</span>`,
         title: 'Decline',
         type: 'is-warning',
-        onConfirm: () => this.decline(app.id)
+        onConfirm: () => this.decline(isActive, app)
       })
     },
 
@@ -307,10 +239,10 @@ export default {
       })
     },
 
-    async approve(projectID) {
+    async approve(isActive, applicant) {
       try {
         this.isLoading = true
-        await this.approveProject({acitve: this.activeAuctionAdmin.activeState, projectID})
+        await this.approveProject({isActive, applicant: applicant.applicant})
         this.$buefy.toast.open({
           duration: 2000,
           message: "Approved successfully",
@@ -328,10 +260,10 @@ export default {
       }
     },
 
-    async decline(projectID) {
+    async decline(isActive, applicant) {
       try {
         this.isLoading = true
-        await this.declineProject({acitve: this.activeAuctionAdmin.activeState, projectID})
+        await this.declineProject({isActive, applicant: applicant.applicant})
         this.$buefy.toast.open({
           duration: 2000,
           message: "Declined successfully",
@@ -425,6 +357,27 @@ export default {
       }
     },
 
+    async selectWinner() {
+      try {
+        this.isLoading = true
+        await this.selectWinnerAuction()
+        this.$buefy.toast.open({
+          duration: 2000,
+          message: "SelectWinner Successed",
+          type: "is-success"
+        })
+      } catch (error) {
+        console.log(error)
+        this.$buefy.toast.open({
+          duration: 2000,
+          message: "Start Auction Failed",
+          type: "is-danger"
+        })
+      } finally {
+        this.isLoading = false
+      }
+    },
+
     async createFuture() {
       this.$buefy.modal.open({
         parent: this,
@@ -437,65 +390,6 @@ export default {
         }
       })
     },
-
-    async addBidToken() {
-      try {
-        this.isLoading = true;
-        this.$buefy.modal.open({
-          parent: this,
-          component: AddTokenModal,
-          customClass: "",
-          trapFocus: true,
-          fullScreen: true,
-          props: {
-            baseValue: {}
-          }
-        });
-      } catch (error) {
-        this.$buefy.toast.open({
-          duration: 3000,
-          message: "Error occured!",
-          type: "is-danger",
-        });
-        console.log(error);
-      } finally {
-        this.isLoading = false;
-      }
-    },
-
-    async editBidToken(row) {
-      try {
-        this.isLoading = true;
-        this.$buefy.modal.open({
-          parent: this,
-          component: AddTokenModal,
-          customClass: "",
-          trapFocus: true,
-          fullScreen: true,
-          props: {
-            baseValue: row,
-            isEdit: true
-          }
-        });
-      } catch (error) {
-        this.$buefy.toast.open({
-          duration: 3000,
-          message: "Error occured!",
-          type: "is-danger",
-        });
-        console.log(error);
-      } finally {
-        this.isLoading = false;
-      }
-    },
-
-    async _removeBidToken(row) {
-      this.$buefy.dialog.confirm({
-        message: `<span style="color: black">Remove ${row.tokenName}(${row.tokenAddress})?</span>`,
-        title: 'Remove',
-        onConfirm: () => this.deleteBidToken(row.id)
-      })
-    }
   }
 }
 </script>
@@ -506,7 +400,7 @@ export default {
 
 .cell-auction
   padding: 0
-  @include size(100%, auto, 950px)
+  @include size(100%, auto, 900px)
   @include flexbox(column, flex-start, center)
 
   border-radius: 3px

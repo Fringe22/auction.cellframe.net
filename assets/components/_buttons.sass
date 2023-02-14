@@ -8,7 +8,8 @@
   font-size: 1.1em
   border: 0
   color: $white
-  background: $button-color
+  background: linear-gradient(180deg, #B3A3FF -10.94%, #A263FF 110.94%) 
+  border-radius: 10px !important  
 
   &:disabled
     background: $gray
@@ -47,22 +48,16 @@
     background: $bg-purple !important
 
 .bg-maroon
-  font-size: 16px
-  font-weight: normal!important
-  color: #000
-  background: transparent linear-gradient(258deg, #F6FF65 0%, #B9FF6F 100%) 0% 0% no-repeat padding-box!important
-  border-radius: 16px!important
-  box-shadow: inset 1px 1px 4px #F9FFE6C9, 2px 2px 7px #0B0A0D71
+  background: linear-gradient(180deg, #B3A3FF -10.94%, #A263FF 110.94%) 
+  border-radius: 10px  
   &:hover
-    color: #000
-    background: transparent linear-gradient(90deg, #FFCB55 0%, #F8F825 100%) 0% 0% no-repeat padding-box!important
-    box-shadow: inset 1px 1px 4px #EBEB8DC9, 2px 2px 7px #0D0D0A71
+    background: $bg-dark-maroon !important
   &.is-focused,
   &:active,
   &:visited,
   &:focus
-    color: #000
-    box-shadow: inset 1px 1px 4px #EBEB8DC9, 2px 2px 7px #0D0D0A71!important
+    box-shadow: none !important
+    color: #fff
 
 .bg-maroon-blue
   border-radius: 3px

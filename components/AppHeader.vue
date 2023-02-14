@@ -1,7 +1,8 @@
 <template>
-  <div class="app-header">
+  <div class="app-header-bg">
+    <div class="app-header">
     <nuxt-link class="logo" to="/">
-      <img src="/logo.svg" alt="logo">
+      <img src="/cellframe-logo.svg" alt="">
     </nuxt-link>
     <template v-if="isConnected && !initLoading && activeNetwork && celltoken">
       <div class="app-header__details">
@@ -20,7 +21,7 @@
       <b-button
         v-if="!isConnected"
         :loading="initLoading"
-        class="button btn-sm bg-maroon"
+        class="button connect"
         @click="init"
       >
         Connect Wallet
@@ -28,18 +29,19 @@
       <b-button
         v-if="isConnected && initLoading"
         :loading="initLoading"
-        class="button btn-sm bg-maroon"
+        class="button connect"
       >
         Connect Wallet
       </b-button>
       <button
         v-else-if="isConnected"
-        class="button btn-sm bg-maroon"
+        class="button connect"
         @click="disconnect"
       >
         Disconnect Wallet
       </button>
     </div>
+  </div>
   </div>
 </template>
 
@@ -116,6 +118,33 @@ export default {
 
 <style lang="sass" scoped>
 @import "/assets/utilities/_component-variables.sass"
+.app-header-bg
+  height: 64px
+  
+  top: 0px
+  margin: auto
+  
+
+.app-header
+  height: 64px
+  
+  top: 0px
+  margin: auto
+  padding: 19px 0px 0px 0px
+  @include size(100%, auto, 1156px)
+
+
+
+.connect
+  background: linear-gradient(180deg, #B3A3FF -10.94%, #A263FF 110.94%) 
+  border-radius: 10px
+  height: 35px
+  font-family: 'Blinker'
+  font-style: normal
+  font-weight: 600
+  font-size: 14px
+  line-height: 114%
+  color: #F9F9F9
 
 .app-header
   .logo
@@ -123,6 +152,8 @@ export default {
     @include flexbox(row, center, flex-start)
     img
       height: 30px
+      margin-top: 0px
+      padding-left: 0px
     +mobile
       height: 38px
       img

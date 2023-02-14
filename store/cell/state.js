@@ -19,65 +19,95 @@ export default () => ({
     userBalance: "",
   },
 
-  activeAuctionUser: {
+  activeAuction: {
     auctionState: 0,
     maxRange: 0,
-    minScore: 0,
-    applicants: []
+    minimalCellSlotPrice: 0
   },
 
-  futureAuctionUser: {
+  futureAuction: {
     auctionState: 0,
     maxRange: 0,
-    minScore: 0,
-    project: []
+    minimalCellSlotPrice: 0
   },
+  futureApplicants: [],
+  futureParticipants: [],
 
-  activeAuctionAdmin: {
-    auctionState: 0,
-    maxRange: 0,
-    minScore: 0,
-    applicants: []
-  },
-
-  futureAuctionAdmin: {
-    auctionState: 0,
-    maxRange: 0,
-    minScore: 0,
-    project: []
-  },
+  activeParticipants: [],
+  activeApplicants: [],
   passedAuctions: [],
   winners: [],
-  bidTokens: [],
-  claimFunds: [],
+  
+  myActiveProject: {
+    project_name: '',
+    project_type: '',
+    state: -1
+  },
+  myFutureProject: {
+    project_name: '',
+    project_type: '',
+    state: -1
+  },
 
   eth: {
     networks: [
       {
-        name: "Ethereum Rinkeby",
-        short_name: "Rinkeby",
+        name: "Local network",
+        short_name: "eth",
         chain: "ETH",
-        network: "rinkeby",
-        chain_id: 4,
-        network_id: 4,
+        network: "local",
+        chain_id: 1337,
+        network_id: 5777,
+        explorer_url: "https://ropsten.etherscan.io",
+        rpc_url: "https://ropsten.infura.io/v3/%API_KEY%",
+        blocks_per_day: 6450,
+        native_currency: {
+          symbol: "ETH",
+          name: "Ethereum",
+          decimals: 18,
+          contractAddress: "",
+          balance: "",
+        },
         contracts: {
-          primary: "0x094cAf3B14a51525BE600931E1Ab92d9B20eFcf7",
-          cellslot: "0xFaBfD6212e54431D453AB24fA5BE934E4105a3e3",
-          celltoken: "0x0F6f1C32642cAC8d865FAF4e2ea87996f95515Cc"
-        }
+          primary: "0xba2B2b5A71C670aaC1f664beF0D1D956e08A07B1",
+          cellslot: "0x807ED657F2C0A19367f89e128D79Edbd292AB598",
+          celltoken: "0xCbA52B33EF62F9A5F8cDf857e03efC09CcF62176",
+        },
+        buy: {
+          link:
+            "https://app.uniswap.org/#/swap?outputCurrency=0x025c9f1146d4d94f8f369b9d98104300a3c8ca23",
+          img: "img/uniswap.png",
+          text: "Uniswap",
+        },
       },
       {
-        name: "BSC Testnet",
-        short_name: "BSC Testnet",
-        chain: "BSC",
-        network: "bsctestnet",
-        chain_id: 97,
-        network_id: 97,
+        name: "Ethereum Ropsten",
+        short_name: "eth",
+        chain: "ETH",
+        network: "ropsten",
+        chain_id: 3,
+        network_id: 3,
+        explorer_url: "https://ropsten.etherscan.io",
+        rpc_url: "https://ropsten.infura.io/v3/%API_KEY%",
+        blocks_per_day: 6450,
+        native_currency: {
+          symbol: "ETH",
+          name: "Ethereum",
+          decimals: 18,
+          contractAddress: "",
+          balance: "",
+        },
         contracts: {
           primary: "0xFaCBb7Aff228D6DBe14f02568F3d974CF57EAb44",
           cellslot: "0xFaBfD6212e54431D453AB24fA5BE934E4105a3e3",
-          celltoken: "0xEE15815dbc19cea2811F87318a535078f4430E0e"
-        }
+          celltoken: "0xEE15815dbc19cea2811F87318a535078f4430E0e",
+        },
+        buy: {
+          link:
+            "https://app.uniswap.org/#/swap?outputCurrency=0x025c9f1146d4d94f8f369b9d98104300a3c8ca23",
+          img: "img/uniswap.png",
+          text: "Uniswap",
+        },
       },
       {
         name: "Ethereum Mainnet",
@@ -86,22 +116,26 @@ export default () => ({
         network: "mainnet",
         chain_id: 1,
         network_id: 1,
+        explorer_url: "https://etherscan.io",
+        rpc_url: "https://mainnet.infura.io/v3/%API_KEY%",
+        blocks_per_day: 6450,
+        native_currency: {
+          symbol: "ETH",
+          name: "Ethereum",
+          decimals: 18,
+          contractAddress: "",
+          balance: "",
+        },
         contracts: {
           primary: "0xd8CB0cf6bA6FEf670ad3958D91a05b2069aC9C8b",
           cellslot: "0x06af6474e24986E6B9e32F465BF67F6c3Cd10660",
           celltoken: "0x26c8AFBBFE1EBaca03C2bB082E69D0476Bffe099",
         },
-      },
-      {
-        name: "BSC Mainnet",
-        short_name: "bsc",
-        chain: "BSC",
-        network: "mainnet",
-        chain_id: 56,
-        network_id: 56,
-        contracts: {
-          primary: "0xd8CB0cf6bA6FEf670ad3958D91a05b2069aC9C8b",
-          celltoken: "0xf3e1449ddb6b218da2c9463d4594ceccc8934346",
+        buy: {
+          link:
+            "https://app.uniswap.org/#/swap?outputCurrency=0x025c9f1146d4d94f8f369b9d98104300a3c8ca23",
+          img: "img/uniswap.png",
+          text: "Uniswap",
         },
       },
     ]

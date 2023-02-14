@@ -11,10 +11,6 @@ export default {
     return state.eth.networks.find((n) => n.chain_id === state.web3.chainId);
   },
 
-  availableNetworks(state) {
-    return state.eth.networks
-  },
-
   web3(state) {
     return state.web3
   },
@@ -24,8 +20,37 @@ export default {
   },
 
   activeAuction(state) {
-    const totalScore = state.activeAuctionUser.applicants.reduce((totalValue, cur) => totalValue + parseInt(cur.totalScore), 0)
-    return { ...state.activeAuctionUser, totalScore }
+    const totalScore = state.activeParticipants.reduce((totalValue, cur) => totalValue + parseInt(cur.totalValue), 0)
+    return { ...state.activeAuction, totalScore }
+  },
+
+  activeParticipants(state) {
+    const myAddr = state.web3.address
+    const activeParticipants = state.activeParticipants
+    if (activeParticipants.some(party => party.owner == myAddr)) {
+      return activeParticipants
+    }
+    const activeApplicants = state.activeApplicants
+    const application = activeApplicants.find(app => app.applicant == myAddr)
+    if (application != undefined) {
+      return [{
+        last_score: 0,
+        bidder: '',
+        project_name: application.project_name,
+        isCrowdloan: application.project_type,
+        st_rng: parseInt(application.range/100),
+        end_rng: parseInt(application.range%100),
+        totalValue: 0,
+        owner: myAddr,
+        state: application.state
+      }, 
+      ...activeParticipants]
+    }
+    return state.activeParticipants
+  },
+
+  activeApplicants(state) {
+    return state.activeApplicants
   },
 
   passedAuctions(state) {
@@ -37,23 +62,35 @@ export default {
   },
 
   futureAuction(state) {
-    return {...state.futureAuctionUser}
+    return state.futureAuction
   },
 
-  activeAuctionAdmin(state) {
-    const totalScore = state.activeAuctionAdmin.applicants.reduce((totalValue, cur) => totalValue + parseInt(cur.totalScore), 0)
-    return { ...state.activeAuctionAdmin, totalScore }
+  futureApplicants(state) {
+    return state.futureApplicants
   },
 
-  futureAuctionAdmin(state) {
-    return {...state.futureAuctionAdmin}
-  },
-
-  bidTokens(state) {
-    return state.bidTokens
-  },
-
-  claimFunds(state) {
-    return state.claimFunds
+  futureParticipants(state) {
+    const myAddr = state.web3.address
+    const futureParticipants = state.futureParticipants
+    if (futureParticipants.some(party => party.owner == myAddr)) {
+      return futureParticipants
+    }
+    const futureApplicants = state.futureApplicants
+    const application = futureApplicants.find(app => app.applicant == myAddr)
+    if (application != undefined) {
+      return [{
+        last_score: 0,
+        bidder: '',
+        project_name: application.project_name,
+        isCrowdloan: application.project_type,
+        st_rng: parseInt(application.range/100),
+        end_rng: parseInt(application.range%100),
+        totalValue: 0,
+        owner: myAddr,
+        state: application.state
+      }, 
+      ...futureParticipants]
+    }
+    return state.futureParticipants
   }
 }

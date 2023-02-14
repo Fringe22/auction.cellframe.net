@@ -24,12 +24,21 @@
       </b-field>
       <b-field>
         <b-switch :value="true" type="is-success" v-model="info.hasToken">
-          Project Token
+          Governance Token
         </b-switch>
       </b-field>
       <template v-if="info.hasToken">
-        <b-field label="Token Address">
+        <b-field label="Token Name">
           <b-input v-model="info.tokenName" />
+        </b-field>
+        <b-field label="MAX SUPPLY">
+          <b-numberinput v-model="info.maxSupply" min="0" />
+        </b-field>
+        <b-field label="MAX REWARDS">
+          <b-numberinput v-model="info.maxRewards" min="0" />
+        </b-field>
+        <b-field label="ScorePerToken">
+          <b-numberinput v-model="info.scorePerToken" min="1" />
         </b-field>
       </template>
     </div>
@@ -48,9 +57,9 @@ const { mapActions, mapGetters } = createNamespacedHelpers("cell");
 export default {
   name: "ApplyModal",
   props: {
-    auctionID: {
-      type: Number,
-      default: 0
+    isActive: {
+      type: Boolean,
+      default: true
     }
   },
   data() {
@@ -62,7 +71,10 @@ export default {
         projectName: '',
         projectType: '',
         url: '',
-        tokenAddress: '',
+        tokenName: '',
+        maxSupply: 0,
+        maxRewards: 0,
+        scorePerToken: 1,
         owner: ''
       }
     };
@@ -82,7 +94,7 @@ export default {
   methods: {
     ...mapActions(["addApprovedParticipant"]),
     async add() {
-      if (this.info.projectName === '' || this.info.projectType === '' || this.info.owner === '' || (this.info.hasToken && this.info.tokenAddress === '')) {
+      if (this.info.projectName === '' || this.info.projectType === '' || this.info.owner === '' || (this.info.hasToken && this.info.tokenName === '')) {
         this.$buefy.toast.open({
           duration: 2000,
           message: 'Fill the missing inputs.',
@@ -95,7 +107,7 @@ export default {
         this.isLoading = true;
         await this.addApprovedParticipant({
           info: { ...this.info, projectType: this.info.projectType == '0'?true:false},
-          auctionID: this.auctionID
+          isActive: this.isActive ? 0 : 1
         })
         this.$buefy.toast.open({
           duration: 3000,
