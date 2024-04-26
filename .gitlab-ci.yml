@@ -3,7 +3,6 @@ stages:
   - deploy
 
 variables:
-  NAMESPACE: auction-cellframe-net
   SERVICE: auction-cellframe-net
   SERVICE_IMAGE: "${CI_REGISTRY_IMAGE}:${CI_COMMIT_REF_NAME}-${CI_COMMIT_SHORT_SHA}"
   BUILD_IMAGE: "${CI_REGISTRY}/sources/registry/kanico:latest"
@@ -14,6 +13,7 @@ build:image:test:
   image: 
     name: ${BUILD_IMAGE}
     entrypoint: [""]
+  environment: test
   before_script:
     - mkdir -p /kaniko/.docker
     - cp "${DOCKER_AUTH_CONFIG}" /kaniko/.docker/config.json
