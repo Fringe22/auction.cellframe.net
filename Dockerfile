@@ -1,11 +1,8 @@
-FROM node:21-alpine as builder
+FROM node:16-alpine as builder
 
-ENV PYTHONUNBUFFERED=1
-RUN apk add --update --no-cache python3 pip3 && ln -sf python3 /usr/bin/python
-RUN python3 -m ensurepip
 WORKDIR /app
 COPY . .
-RUN npm install -g npm@10.4.0
+RUN npm install -g npm@8.19.4
 RUN rm -fr /root/.npm/_cacache
 RUN npm cache clear --force
 RUN npm install
