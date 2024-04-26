@@ -1,24 +1,43 @@
-job_test:
+stages:
+  - build
+  - deploy
+
+variables:
+  NAMESPACE: auction-cellframe-net
+  SERVICE: auction-cellframe-net
+  SERVICE_IMAGE: "${CI_REGISTRY_IMAGE}:${CI_COMMIT_REF_NAME}-${CI_COMMIT_SHORT_SHA}"
+  BUILD_IMAGE: "${CI_REGISTRY}/sources/registry/kanico:latest"
+  DEPLOY_IMAGE: "${CI_REGISTRY}/sources/registry/kubectl:latest"
+
+build:image:test:
+  stage: build
+  image: 
+    name: ${BUILD_IMAGE}
+    entrypoint: [""]
+  before_script:
+    - mkdir -p /kaniko/.docker
+    - cp "${DOCKER_AUTH_CONFIG}" /kaniko/.docker/config.json
+  script:
+    - >- 
+      /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
+      --destination "${SERVICE_IMAGE}"
+  tags:
+    - docker
   rules:
     - if: $CI_COMMIT_REF_NAME == "test"
-  script:
-    - cd /home/gitlab-runner/playbooks/sites_deploy
-    - ansible-playbook static_nodejs_deploy.yml
-  variables:
-    host_deploy: test-server
-    site_name: test.auction.cellframe.net
-  tags:
-    - auction-cellframe
 
-job_deploy:
-  rules:
-    - if: $CI_COMMIT_REF_NAME == "master"
+deploy:image:test:
+  stage: deploy
+  image: 
+    name: ${DEPLOY_IMAGE}
+    entrypoint: [""] 
+  before_script:
+    - cp ${K3SDEVCONFIG} /.kube/config
   script:
-    - cd /home/gitlab-runner/playbooks/sites_deploy
-    - ansible-playbook static_nodejs_deploy.yml
-  variables:
-    host_deploy: pre-deploy
-    site_name: auction.cellframe.net
+    - kubectl set image -n ${NAMESPACE} deployment/${SERVICE} ${SERVICE}=${SERVICE_IMAGE}
   tags:
-    - auction-cellframe
- 
+    - docker
+  needs:
+    - build:image:test
