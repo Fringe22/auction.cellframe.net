@@ -16,7 +16,7 @@ build:image:test:
   environment: test
   before_script:
     - mkdir -p /kaniko/.docker
-    - cp "${DOCKER_AUTH_CONFIG}" /kaniko/.docker/config.json
+    - echo "${DOCKER_AUTH_CONFIG}" | base64 -d > /kaniko/.docker/config.json
   script:
     - >- 
       /kaniko/executor
@@ -34,7 +34,7 @@ deploy:image:test:
     name: ${DEPLOY_IMAGE}
     entrypoint: [""] 
   before_script:
-    - cp ${K3SDEVCONFIG} /.kube/config
+    - echo "${K3SDEVCONFIG}" | base64 -d > /.kube/config
   script:
     - kubectl set image -n ${NAMESPACE} deployment/${SERVICE} ${SERVICE}=${SERVICE_IMAGE}
   tags:
