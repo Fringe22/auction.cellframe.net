@@ -5,15 +5,12 @@ stages:
 variables:
   SERVICE: auction-cellframe-net
   SERVICE_IMAGE: "${CI_REGISTRY_IMAGE}:${CI_COMMIT_REF_NAME}-${CI_COMMIT_SHORT_SHA}"
-  BUILD_IMAGE: "${CI_REGISTRY}/sources/registry/kanico:latest"
-  DEPLOY_IMAGE: "${CI_REGISTRY}/sources/registry/kubectl:latest"
 
-build:image:test:
+.build:image:
   stage: build
   image: 
     name: ${BUILD_IMAGE}
     entrypoint: [""]
-  environment: test
   before_script:
     - mkdir -p /kaniko/.docker
     - cp "${DOCKER_AUTH_CONFIG}" /kaniko/.docker/config.json
@@ -25,20 +22,49 @@ build:image:test:
       --destination "${SERVICE_IMAGE}"
   tags:
     - docker
-  rules:
-    - if: $CI_COMMIT_REF_NAME == "test"
 
-deploy:image:test:
+.deploy:image:
   stage: deploy
   image: 
     name: ${DEPLOY_IMAGE}
     entrypoint: [""] 
   before_script:
-    - echo "${K3SDEVCONFIG}" | base64 -d > /.kube/config
+    - echo "${K3S_CONFIG}" | base64 -d > /.kube/config
   script:
     - kubectl set image -n ${NAMESPACE} deployment/${SERVICE} ${SERVICE}=${SERVICE_IMAGE}
   tags:
     - docker
+
+build:image:test:
+  extends: .build:image
+  environment: test
+  rules:
+    - if: $CI_COMMIT_REF_NAME == "test"
+
+build:image:prod:
+  extends: .build:image
+  environment: prod
+  rules:
+    - if: $CI_COMMIT_REF_NAME == "master"
+
+deploy:image:test:
+  stage: deploy
+  extends: .deploy:image
+  environment: test
+  variables:
+    K3S_CONFIG: "${K3SDEVCONFIG}"
+  rules:
+    - if: $CI_COMMIT_REF_NAME == "test"
   needs:
     - build:image:test
-    
+
+deploy:image:prod:
+  stage: deploy
+  extends: .deploy:image
+  environment: prod
+  variables:
+    K3S_CONFIG: "${K3SPRODCONFIG}"
+  rules:
+    - if: $CI_COMMIT_REF_NAME == "master"
+  needs:
+    - build:image:prod
