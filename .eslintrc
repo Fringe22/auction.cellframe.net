@@ -1,0 +1,48 @@
+{
+  "root": true,
+  "extends": [
+    "@nuxtjs/eslint-config-typescript"
+  ],
+  "rules": {
+    "semi": [
+      "error",
+      "never"
+    ],
+    "space-before-function-paren": "off",
+    "quotes": [
+      "error",
+      "single"
+    ],
+    "space-in-parens": [
+      "error",
+      "always"
+    ],
+    "no-console": [
+      "warn",
+      {
+        "allow": [
+          "error"
+        ]
+      }
+    ],
+    "array-bracket-spacing": [
+      "error",
+      "always"
+    ],
+    "comma-dangle": "off",
+    "vue/singleline-html-element-content-newline": "off",
+    "computed-property-spacing": [
+      "error",
+      "always"
+    ],
+    "template-curly-spacing": [
+      "error",
+      "always"
+    ],
+    "arrow-parens": "off",
+    "keyword-spacing": "off",
+    "func-call-spacing": "off",
+    "camelcase": "off",
+    "no-useless-escape": "off"
+  }
+}

@@ -1,0 +1,216 @@
+<script setup lang="ts">
+import DefaultButton from '~/components/UI/DefaultButton.vue'
+import WalletSelect from '~/components/UI/WalletSelect.vue'
+
+const isShowMobileSideBar = ref( false )
+
+function toggleMobileSideBar() {
+  isShowMobileSideBar.value = !isShowMobileSideBar.value
+}
+
+</script>
+
+<template>
+  <header class="header">
+    <div class="header-container header__inner">
+      <NuxtLink to="/">
+        <img
+          src="@/assets/icons/cellframe-logo-icon.svg"
+          alt="logo"
+          class="header__logo"
+        >
+      </NuxtLink>
+      <div class="header__nav d-flex al-c jc-с h-100">
+        <div class="header__balance d-flex al-c jc-с h14-medium">
+          0.00 $CELL
+        </div>
+        <div class="header__wallet">
+          <WalletSelect />
+        </div>
+      </div>
+      <div class="header__actions d-flex al-c">
+        <DefaultButton>
+          Disconnect Wallet
+        </DefaultButton>
+        <div class="header__actions-buttons--mobile d-flex jc-e">
+          <button
+            type="button"
+            @click="toggleMobileSideBar"
+          >
+            <NuxtIcon
+              :name="isShowMobileSideBar ? 'close-icon' : 'burger'"
+              filled
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div
+    class="header__mobile-sidebar mobile-sidebar"
+    :class="{ 'header__mobile-sidebar--mobile-show': isShowMobileSideBar }"
+  >
+    <div class="mobile-sidebar__inner">
+      <ul class="mobile-sidebar__nav-list d-flex column" />
+    </div>
+  </div>
+</template>
+
+<style scoped lang="scss">
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+  color: $white;
+
+  &__logo {
+    width: 149px;
+    height: 30px;
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 64px;
+    padding: 16px 0;
+
+    @include phone_wide {
+      grid-template-columns: 1fr auto;
+      gap: 0;
+    }
+  }
+
+  &__nav {
+    gap: 16px;
+    @include phone_wide {
+      display: none;
+    }
+  }
+
+  &__balance {
+    height: 40px;
+    padding: 10px 12px;
+    background-color: $light-black;
+    border-radius: 8px;
+  }
+
+  &__nav-list {
+    gap: 32px;
+
+    @include phone_wide {
+      display: none;
+    }
+  }
+
+  &__navigation-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    height: 100%;
+
+    &:hover {
+      color: $primary-light-action;
+      cursor: pointer;
+    }
+
+    &.router-link-active {
+      color: $primary-light-action;
+      cursor: default;
+      position: relative;
+
+      &:after {
+        content: '';
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: $primary-light-action;
+        position: absolute;
+        bottom: 0;
+      }
+    }
+  }
+
+  &__actions {
+    gap: 24px;
+  }
+
+  &__actions-buttons {
+    position: relative;
+
+    &--mobile {
+      display: none;
+
+      @include phone_wide {
+        display: flex;
+        width: 32px;
+        height: 32px;
+      }
+    }
+  }
+
+  &__mobile-sidebar {
+    position: fixed;
+    right: 0;
+    transition: all 0.3s ease-in-out;
+    top: 96px;
+    transform: translateX(100%);
+    height: calc(100svh - 96px);
+    background-color: $black-2;
+    width: 100%;
+    padding: 16px 16px 32px 16px;
+    visibility: hidden;
+    display: none;
+
+    @include laptopsmall {
+      display: block;
+      visibility: visible;
+    }
+
+    @include phone_wide {
+      top: 80px;
+      height: calc(100svh - 80px);
+    }
+
+    &--mobile-show {
+      transform: translateX(0);
+    }
+  }
+}
+
+.mobile-sidebar {
+  &__inner {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    height: 100%;
+  }
+
+  &__title {
+    margin-bottom: 8px;
+  }
+
+  &__nav-list {
+    width: 100%;
+  }
+
+  &__nav-item {
+    padding: 16px;
+    justify-content: space-between;
+  }
+
+  &__link {
+    width: 100%;
+    height: 100%;
+
+    &.router-link-active {
+      color: $primary-light-action;
+    }
+  }
+
+  &__nav-item-icon {
+    width: 24px;
+  }
+}
+</style>

@@ -1,0 +1,41 @@
+@use "modules/_mixins.scss" as *;
+
+.container {
+  width: 100%;
+  max-width: 1327px;
+  margin: 0 auto;
+  padding: 31px;
+
+  @include tablet {
+    padding: 24px
+  }
+}
+
+.header-container {
+  width: 100%;
+  height: 100%;
+  max-width: 1327px;
+  padding: 0 31px;
+  margin: 0 auto;
+
+  @include tablet {
+    padding: 0 24px;
+  }
+
+  @include phone_wide {
+    padding: 0 16px;
+  }
+}
+
+.page {
+  padding: 110px 31px 200px;
+
+  @include tablet {
+    padding: 84px 24px 160px;
+  }
+
+  @include phone_wide {
+    padding: 64px 16px 160px;
+  }
+}
+

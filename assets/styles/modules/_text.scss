@@ -1,0 +1,64 @@
+@use "mixins" as *;
+@use "colors" as *;
+
+.h14 {
+  @include h14;
+}
+
+.h14-medium {
+  @include h14-medium;
+}
+
+.h16-light {
+  @include h16-light;
+}
+
+.h16-semi-bold {
+  @include h16-semi-bold;
+}
+
+.h20-semi-bold {
+  @include h20-semi-bold;
+}
+
+.h28-bold {
+  @include h28-bold;
+}
+
+.h42-bold {
+  @include h42-bold;
+}
+
+.h60 {
+  @include h60;
+}
+
+.h72-bold {
+  @include h72-bold;
+}
+
+.t-gray {
+  color: $gray;
+}
+
+.t-accent {
+  color: $primary-light-action;
+}
+
+.t-error {
+  color: $primary;
+}
+
+.t-primary {
+  color: $primary;
+}
+
+.t-blue {
+  color: $blue;
+}
+
+.t-black-light {
+  color: $light-black;
+}
+
+

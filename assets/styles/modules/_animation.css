@@ -1,0 +1,60 @@
+.modal-enter-from {
+  opacity: 0;
+}
+
+.modal-leave-to {
+  opacity: 0;
+}
+
+.modal-enter-from .default-modal__container,
+.modal-leave-to .default-modal__container {
+  transform: translateY(-100%);
+}
+
+
+/*SIDE*/
+
+.side-enter-active {
+  transition: all 0.3s ease-out;
+}
+
+.side-leave-active {
+  transition: all 0.3s;
+}
+
+.side-enter-from,
+.side-leave-to {
+  transform: translateX(100%);
+}
+
+
+/*FADE*/
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.1s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/*ROTATE*/
+@keyframes rotation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes skeleton {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+

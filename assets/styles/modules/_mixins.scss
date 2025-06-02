@@ -1,0 +1,162 @@
+/**** MEDIA QUERY *****/
+@mixin largeDesktop {
+  @media (min-width: 1920px) {
+    @content;
+  }
+}
+
+@mixin minLaptop {
+  @media (min-width: 1440px) {
+    @content;
+  }
+}
+
+@mixin desktopbiggest {
+  @media (min-width: 1680px) and (max-width: 1920px) {
+    @content;
+  }
+}
+
+@mixin desktopbig {
+  @media (min-width: 320px) and (max-width: 1680px) {
+    @content;
+  }
+}
+
+@mixin laptop {
+  @media (min-width: 320px) and (max-width: 1440px) {
+    @content;
+  }
+}
+
+@mixin laptopsmall {
+  @media (min-width: 320px) and (max-width: 1365px) {
+    @content;
+  }
+}
+
+@mixin desktopsmall {
+  @media (min-width: 320px) and (max-width: 1200px) {
+    @content;
+  }
+}
+
+@mixin ipadpro {
+  @media (min-width: 320px) and (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: 320px) and (max-width: 992px) {
+    @content;
+  }
+}
+
+@mixin phone_wide {
+  @media (min-width: 320px) and (max-width: 767px) {
+    @content;
+  }
+}
+
+@mixin phone_logos {
+  @media (min-width: 320px) and (max-width: 550px) {
+    @content;
+  }
+}
+
+@mixin phone {
+  @media (min-width: 320px) and (max-width: 479px) {
+    @content;
+  }
+}
+
+@mixin iphoneSe {
+  @media (max-width: 374px) {
+    @content;
+  }
+}
+
+//TEXT
+
+@mixin h14 {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+@mixin h14-medium {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@mixin h16-light {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 32px;
+}
+
+@mixin h16-semi-bold {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@mixin h20-semi-bold {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+@mixin h28-bold {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 36px;
+}
+
+@mixin h42-bold {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 56px;
+}
+
+@mixin h60 {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 60px;
+  line-height: 69px;
+}
+
+@mixin h72-bold {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 86px;
+}
+

@@ -1,0 +1,89 @@
+@use "reset" as *;
+@use "../fonts/font.css";
+@use "modules/_mixins.scss";
+@use "modules/_colors.scss";
+@use "modules/_text.scss";
+@use "modules/_animation.css";
+@use "modules/_helpers.css";
+
+body {
+  font-size: 16px;
+  font-family: "Inter", sans-serif;
+  color: $white;
+  background-color: #151515;
+  scrollbar-width: thin;
+  scrollbar-color: $light-gray;
+}
+
+.noscroll {
+  overflow: hidden !important;
+}
+
+/* Chrome, Edge и Safari */
+*::-webkit-scrollbar {
+  width: 2px;
+}
+
+*::-webkit-scrollbar-track {
+  background: $light-gray;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: $gray;
+}
+
+.nuxt-icon svg {
+  width: auto !important;
+  height: 100% !important;
+  margin-bottom: 0 !important;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  z-index: 1;
+  background-color: rgba(0, 0, 0, 0.24);
+  transition: opacity 0.3s ease;
+}
+
+.overlay--visible {
+  display: flex;
+}
+
+.skeleton-item {
+  height: 100%;
+  background-color: #e0e0e0;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 100%);
+  animation: skeleton 1.5s infinite;
+}
+
+.bg {
+  background-image: url('/bg.png');
+  background-position: center;
+  background-repeat: repeat;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  isolation: isolate;
+  width: 100%;
+  z-index: -1;
+}
+
+
