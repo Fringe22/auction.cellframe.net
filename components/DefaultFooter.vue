@@ -5,6 +5,12 @@ const navigations = [
     title: 'Get started',
     links: [
       {
+        title: 'Cellframe',
+        href: 'https://cellframe.net/',
+        isExternal: true,
+        icon: '',
+      },
+      {
         title: 'Download',
         href: 'https://cellframe.net/download/',
         isExternal: true,
@@ -83,7 +89,7 @@ const navigations = [
         icon: '',
       },
       {
-        title: 'VPN_service',
+        title: 'VPN service',
         href: 'https://kelvpn.com/',
         isExternal: true,
         icon: '',
@@ -107,13 +113,13 @@ const navigations = [
     title: 'Contact us',
     links: [
       {
-        title: 'pr_cellframe',
+        title: 'pr@cellframe.net',
         href: 'mailto:pr@cellframe.net',
         isExternal: true,
         icon: '',
       },
       {
-        title: 'tech_support',
+        title: 'tech_support@cellframe.net',
         href: 'mailto:tech_support@cellframe.net',
         isExternal: true,
         icon: '',
@@ -327,8 +333,10 @@ const navigations = [
 
 .link {
   gap: 10px;
+  transition: all 0.2s ease;
 
   &:hover {
+    color: $primary-light-action;
     .social-icon {
       box-shadow: 0 0 10px 0 #B3A3FF7A;
       background-color: #CCC2FF;

@@ -79,6 +79,24 @@
 
 //TEXT
 
+@mixin h12 {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+@mixin h12-light {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 24px;
+}
+
 @mixin h14 {
   font-family: "Inter", sans-serif;
   font-optical-sizing: auto;

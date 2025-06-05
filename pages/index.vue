@@ -1,5 +1,49 @@
 <script setup lang="ts">
 import DefaultButton from '~/components/UI/DefaultButton.vue'
+import ActiveAuctionBlock from '~/components/auction/ActiveAuctionBlock.vue'
+import RulesCard from '~/components/rules/RulesCard.vue'
+import AuctionStructure from '~/components/auction/AuctionStructure.vue'
+import EndededAuctionBlock from '~/components/auction/EndedAuctionBlock.vue'
+
+import { auctionRules } from '~/const/auctionRules'
+import type { Project } from '~/types/project'
+
+const activeAuctionProjectList = ref<Project[]>( [
+  {
+    id: 0,
+    name: 'KelVPN',
+    description: 'KelVPN is a decentralized, quantum-resistant VPN service that provides the highest level of protection for your network connection, including protection from quantum threats.',
+    image: 'kelvpn',
+    link: 'https://cellframe.net/',
+    total_score: '48 008 / 250 000',
+    last_score: 240000,
+    range: '1-8',
+    bidder: '0x3aaa...2d58',
+    crowdloan: true,
+    contract: '0x0DAc84a18e5063213cfc4400de2aA0ba6D1EBf73',
+    token_name: 'KelVPN',
+    max_supply: 0,
+    score_per_token: 1,
+    url: 'https://kelvpn.com/',
+  },
+  {
+    id: 1,
+    name: 'Parachain 1',
+    description: 'lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ut lacus vitae nibh malesuada tincidunt.',
+    image: 'kelvpn',
+    link: 'https://Parachain.net/',
+    total_score: '48 008 / 250 000',
+    last_score: 240000,
+    range: '1-8',
+    bidder: '0x3aaa...2d58',
+    crowdloan: true,
+    contract: '0x0DAc84a18e5063213cfc4400de2aA0ba6D1EBf73',
+    token_name: 'Parachain',
+    max_supply: 0,
+    score_per_token: 1,
+    url: 'https://Parachain.com/',
+  }
+] )
 
 </script>
 
@@ -31,6 +75,32 @@ import DefaultButton from '~/components/UI/DefaultButton.vue'
             Invest
           </DefaultButton>
         </div>
+      </div>
+      <div class="main-page__auction-block">
+        <ActiveAuctionBlock :projects="activeAuctionProjectList" />
+      </div>
+      <div class="main-page__rules-block">
+        <div class="main-page__rules-block-title h42-bold">
+          Rules of <span class="t-accent">Cellframe Auction</span>
+        </div>
+        <div class="main-page__rules-block-cards">
+          <RulesCard
+            v-for="( card, index ) in auctionRules"
+            :key="index"
+            :card="card"
+          />
+        </div>
+      </div>
+      <div class="main-page__structure-block">
+        <div class="main-page__structure-block-title h42-bold">
+          Auctions <span class="t-accent">structure</span>
+        </div>
+        <div class="main-page__structure-block-rules w-100">
+          <AuctionStructure />
+        </div>
+      </div>
+      <div class="main-page__auction-block">
+        <EndededAuctionBlock :projects="activeAuctionProjectList" />
       </div>
     </div>
   </div>
@@ -65,6 +135,28 @@ import DefaultButton from '~/components/UI/DefaultButton.vue'
     @include h16-semi-bold();
     width: 100%;
     box-shadow: $box-shadow
+  }
+
+  &__auction-block {
+    width: 100%;
+    max-width: 960px;
+    margin-top: 160px;
+  }
+
+  &__rules-block, &__structure-block {
+    margin-top: 160px;
+    width: 100%;
+  }
+
+  &__structure-block-rules {
+    margin-top: 64px;
+  }
+
+  &__rules-block-cards {
+    margin-top: 64px;
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fill, 366px);
   }
 
 }

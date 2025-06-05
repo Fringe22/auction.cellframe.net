@@ -1,6 +1,14 @@
 @use "mixins" as *;
 @use "colors" as *;
 
+.h12 {
+  @include h12;
+}
+
+.h12-light {
+  @include h12-light;
+}
+
 .h14 {
   @include h14;
 }
@@ -38,7 +46,7 @@
 }
 
 .t-gray {
-  color: $gray;
+  color: $gray-5;
 }
 
 .t-accent {

@@ -24,6 +24,6 @@
     "@types/node": "^22.13.10",
     "eslint": "^8.57.1",
     "sass": "^1.77.2",
-    "typescript": "^5.8.3"
+    "typescript": "^5.3.3"
   }
 }

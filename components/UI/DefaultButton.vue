@@ -72,14 +72,10 @@ const props = defineProps( {
   &__color {
 
     &--secondary {
-      background-color: $white;
-      color: $black;
-      border: 1px solid $gray;
-      border-radius: 40px;
-
-      &:hover {
-        background-color: $gray;
-      }
+      background-color: $black-2;
+      color: $white;
+      border-radius: 16px;
+      border: 1px solid #FFFFFFCC;
     }
 
     &--primary {
@@ -122,8 +118,8 @@ const props = defineProps( {
 
   &__size {
     &--xs {
-      padding: 4px;
-      font-size: 12px;
+      padding: 7px 5px;
+      font-size: 14px;
     }
 
     &--s {
@@ -136,6 +132,7 @@ const props = defineProps( {
 
     &--l {
       padding: 14px 24px;
+      @include h16-semi-bold();
     }
   }
 
