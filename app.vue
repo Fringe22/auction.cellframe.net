@@ -1,6 +1,20 @@
 <script setup lang="ts">
 import DefaultHeader from './components/DefaultHeader.vue'
-import DefaultFooter from './components/DefaultFooter.vue'
+import { useCloseModal, useModal } from './composables/useModal'
+
+const { isShowModal, activeTab, data } = useModal( { modal: '' } )
+
+const modals = {
+  check_status: defineAsyncComponent( () => import( '@/components/modals/CheckStatusModal.vue' ) ),
+  success: defineAsyncComponent( () => import( '@/components/modals/SuccessModal.vue' ) ),
+  error: defineAsyncComponent( () => import( '@/components/modals/ErrorModal.vue' ) ),
+  select_wallet: defineAsyncComponent( () => import( '@/components/modals/SelectWalletModal.vue' ) ),
+}
+
+const closeModal = ( key: string ) => {
+  useCloseModal( key )
+}
+
 </script>
 
 <template>
@@ -12,6 +26,17 @@ import DefaultFooter from './components/DefaultFooter.vue'
     <NuxtLayout>
       <div class="bg" />
       <DefaultHeader />
+      <Teleport to="body">
+        <transition name="modal" tag="div">
+          <component
+            :is="modals[activeTab as keyof typeof modals]"
+            :key="activeTab"
+            :show="isShowModal"
+            :data="data"
+            @close="closeModal( activeTab )"
+          />
+        </transition>
+      </Teleport>
       <main class="main">
         <NuxtPage />
       </main>

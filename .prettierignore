@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.output/
+.nuxt/
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config files that should not be formatted
+*.config.js
+*.config.ts
+
+# Lock files
+package-lock.json
+yarn.lock
+
+# Environment files
+.env*
+
+# Auto-generated files
+types/ 

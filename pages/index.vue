@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import DefaultButton from '~/components/UI/DefaultButton.vue'
 import ActiveAuctionBlock from '~/components/auction/ActiveAuctionBlock.vue'
-import RulesCard from '~/components/rules/RulesCard.vue'
 import AuctionStructure from '~/components/auction/AuctionStructure.vue'
-import EndededAuctionBlock from '~/components/auction/EndedAuctionBlock.vue'
+import EndedAuctionBlock from '~/components/auction/EndedAuctionBlock.vue'
+import RulesCard from '~/components/rules/RulesCard.vue'
 
 import { auctionRules } from '~/const/auctionRules'
 import type { Project } from '~/types/project'
@@ -62,12 +62,18 @@ const activeAuctionProjectList = ref<Project[]>( [
           Live now!
         </div>
         <div class="main-page__actions-buttons d-flex jc-sb">
-          <DefaultButton
-            :theme="'primary'"
+          <NuxtLink
+            to="/create"
             class="main-page__actions-button w-100"
           >
-            Apply Project
-          </DefaultButton>
+            <DefaultButton
+              :theme="'primary'"
+              class="main-page__actions-button w-100"
+            >
+              Apply Project
+            </DefaultButton>
+          </NuxtLink>
+
           <DefaultButton
             :theme="'primary'"
             class="main-page__actions-button w-100"
@@ -100,7 +106,7 @@ const activeAuctionProjectList = ref<Project[]>( [
         </div>
       </div>
       <div class="main-page__auction-block">
-        <EndededAuctionBlock :projects="activeAuctionProjectList" />
+        <EndedAuctionBlock :projects="activeAuctionProjectList" />
       </div>
     </div>
   </div>

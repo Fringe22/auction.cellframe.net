@@ -1,11 +1,21 @@
 <script setup lang="ts">
+import BorderGradientButton from '~/components/UI/BorderGradientButton.vue'
 import DefaultButton from '~/components/UI/DefaultButton.vue'
 import WalletSelect from '~/components/UI/WalletSelect.vue'
+import { useModal } from '~/composables/useModal'
 
 const isShowMobileSideBar = ref( false )
 
 function toggleMobileSideBar() {
   isShowMobileSideBar.value = !isShowMobileSideBar.value
+}
+
+function openModal() {
+  useModal( { modal: 'check_status' } )
+}
+
+function openSelectWalletModal() {
+  useModal( { modal: 'select_wallet' } )
 }
 
 </script>
@@ -20,7 +30,7 @@ function toggleMobileSideBar() {
           class="header__logo"
         >
       </NuxtLink>
-      <div class="header__nav d-flex al-c jc-с h-100">
+      <div class="header__nav d-flex al-c jc-c h-100">
         <div class="header__balance d-flex al-c jc-с h14-medium">
           0.00 $CELL
         </div>
@@ -28,8 +38,16 @@ function toggleMobileSideBar() {
           <WalletSelect />
         </div>
       </div>
-      <div class="header__actions d-flex al-c">
-        <DefaultButton>
+      <div class="header__actions al-c">
+        <BorderGradientButton
+          @click="openModal"
+        >
+          Check status
+        </BorderGradientButton>
+        <DefaultButton
+          size="xs"
+          @click="openSelectWalletModal"
+        >
           Disconnect Wallet
         </DefaultButton>
         <div class="header__actions-buttons--mobile d-flex jc-e">
@@ -134,7 +152,9 @@ function toggleMobileSideBar() {
   }
 
   &__actions {
-    gap: 24px;
+    gap: 16px;
+		display: grid;
+		grid-template-columns: 130px auto;
   }
 
   &__actions-buttons {

@@ -1,3 +1,34 @@
 {
-  "svg.preview.background": "transparent"
+  "svg.preview.background": "transparent",
+  
+  // Автосохранение файлов
+  "files.autoSave": "afterDelay", // Автосохранение через задержку
+  "files.autoSaveDelay": 1000,    // Задержка в миллисекундах (1 секунда)
+  
+  // Автоформатирование при сохранении
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit"
+  },
+  
+  // Настройки табов согласно WebStorm
+  "editor.insertSpaces": false,
+  "editor.tabSize": 2,
+  "editor.detectIndentation": false,
+  
+  // Настройки скобок (отображение пробелов как в WebStorm)
+  "typescript.preferences.quoteStyle": "single",
+  "javascript.preferences.quoteStyle": "single",
+  
+  // ESLint
+  "eslint.validate": [
+    "javascript",
+    "typescript",
+    "vue"
+  ],
+  "eslint.format.enable": true,
+  
+  // Показывать whitespace символы для контроля табов
+  "editor.renderWhitespace": "boundary"
 }

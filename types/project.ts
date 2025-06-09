@@ -15,3 +15,22 @@ export interface Project {
   score_per_token: number,
   url: string,
 }
+
+export interface ProjectForm {
+  auctionId: string
+  projectName: string
+  siteUrl: string
+  description: string
+  email: string
+  airdropAmount: string
+  type: number
+}
+
+export interface ValidationErrors {
+  auctionId?: string
+  projectName?: string
+  siteUrl?: string
+  description?: string
+  email?: string
+  airdropAmount?: string
+}

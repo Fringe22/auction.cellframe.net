@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DefaultSpinner from './DefaultSpinner.vue'
 
 const props = defineProps( {
   isDisabled: {
@@ -8,6 +9,15 @@ const props = defineProps( {
   isSecondary: {
     type: Boolean,
     default: false,
+  },
+  isLoading: {
+    type: Boolean,
+    default: false,
+  },
+  loaderSize: {
+    type: String,
+    default: 's',
+    validator: ( value: string ) => [ 's', 'm', 'l' ].includes( value ),
   },
   size: {
     type: String,
@@ -31,7 +41,7 @@ const props = defineProps( {
   <button
     type="button"
     tabindex="0"
-    class="default-button h16"
+    class="default-button d-flex al-c jc-c h16"
     :class="[
       `default-button__color--${ props.color }`,
       `default-button__theme--${ props.theme }`,
@@ -39,7 +49,10 @@ const props = defineProps( {
     ]"
     :disabled="props.isDisabled"
   >
-    <span class="default-button__content"><slot /></span>
+    <span class="default-button__content d-flex al-c jc-c">
+      <slot v-if="!props.isLoading" />
+      <DefaultSpinner v-else :size="props.loaderSize" />
+    </span>
   </button>
 </template>
 
@@ -54,6 +67,7 @@ const props = defineProps( {
   border: 1px solid transparent;
   background-origin: border-box;
   cursor: pointer;
+	width: 100%;
 
   &:hover {
     background-color: $color-bg-tertiary;
@@ -118,12 +132,12 @@ const props = defineProps( {
 
   &__size {
     &--xs {
-      padding: 7px 5px;
+      padding: 7px 20px;
       font-size: 14px;
     }
 
     &--s {
-      padding: 4px 24px;
+      padding: 14px 24px;
     }
 
     &--m {
@@ -149,7 +163,6 @@ const props = defineProps( {
 
   &__content {
     position: relative;
-    padding: 10px 20px;
   }
 }
 
