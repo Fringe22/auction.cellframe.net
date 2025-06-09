@@ -1,6 +1,13 @@
 <script setup lang="ts">
-import { AccordionContent, AccordionHeader, AccordionItem, AccordionRoot, AccordionTrigger } from 'reka-ui'
-import DefaultButton from '~/components/UI/DefaultButton.vue'
+import {
+	AccordionContent, AccordionHeader, AccordionItem, AccordionRoot, AccordionTrigger,
+	TooltipArrow,
+	TooltipContent,
+	TooltipPortal,
+	TooltipProvider,
+	TooltipRoot,
+	TooltipTrigger
+} from 'reka-ui'
 import type { Project } from '~/types/project'
 
 const props = defineProps<{
@@ -37,19 +44,50 @@ const props = defineProps<{
           <AccordionHeader class="accordion__accordion-header">
             <AccordionTrigger class="accordion__accordion-trigger">
               <div class="accordion__project-name accordion__cell d-flex al-c">
-                <NuxtIcon name="kelvpn" filled class="d-flex accordion__name" />
+                <NuxtIcon
+									name="kelvpn"
+									filled
+									class="d-flex accordion__name"
+									/>
                 <span>{{ item.name }}</span>
               </div>
               <div class="accordion__total-score accordion__cell d-flex al-c">{{ item.total_score }}</div>
-              <div class="accordion__last-score accordion__cell">{{ item.last_score }}</div>
+              <div class="accordion__last-score accordion__cell">
+								{{ item.last_score }}
+							</div>
               <div class="accordion__range accordion__cell">{{ item.range }}</div>
-              <div class="accordion__bidder accordion__cell">{{ item.bidder }}</div>
-              <div class="accordion__crowdloan accordion__cell">{{ item.crowdloan ? 'Yes' : 'No' }}</div>
+              <div class="accordion__bidder accordion__cell">
+								<ClientOnly>
+									<TooltipProvider :delay-duration="100">
+										<TooltipRoot>
+											<TooltipTrigger as-child>
+												<button
+													class="h16-light t-gray"
+												>
+													{{ item.bidder }}
+												</button>
+											</TooltipTrigger>
+											<TooltipPortal>
+												<TooltipContent
+													side="top"
+													align="center"
+													class="tooltip-content"
+													style="z-index: 9999;"
+												>
+													{{ item.bidder }}
+													<TooltipArrow />
+												</TooltipContent>
+											</TooltipPortal>
+										</TooltipRoot>
+								</TooltipProvider>
+							</ClientOnly>
+							</div>
+              <div class="accordion__crowdloan accordion__cell">
+								{{ item.crowdloan ? 'Yes' : 'No' }}
+							</div>
 
               <div class="accordion__action">
-                <ClientOnly>
-                  <DefaultButton size="xs">+ Bid</DefaultButton>
-                </ClientOnly>
+								<slot name="action" />
               </div>
             </AccordionTrigger>
           </AccordionHeader>
@@ -214,3 +252,46 @@ const props = defineProps<{
 }
 
 </style>
+
+<style>
+.tooltip-content {
+  background: #1a1a1a;
+  padding: 8px 12px;
+  border-radius: 6px;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  max-width: 320px;
+  word-break: break-all;
+	text-align: center;
+}
+
+.tooltip-content[data-side="top"] {
+  animation-name: slideUp;
+}
+
+.tooltip-content[data-side="bottom"] {
+  animation-name: slideDown;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}</style>

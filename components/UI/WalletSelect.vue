@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import {
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectItemText,
-  SelectPortal,
-  SelectRoot,
-  SelectTrigger,
-  SelectValue,
-  SelectViewport,
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectItemText,
+	SelectPortal,
+	SelectRoot,
+	SelectTrigger,
+	SelectValue,
+	SelectViewport,
 } from 'reka-ui'
 import DefaultCopyButton from '~/components/UI/DefaultCopyButton.vue'
 
@@ -16,15 +16,36 @@ const fruit = ref()
 
 const vegetables = [ 'Backbone — My wallet | 0x9F…2Uu7 ', 'kelVPN — My wallet | 0x10R…2Uu7' ]
 
+// Функция для извлечения адреса кошелька из строки
+const getWalletAddress = ( walletString: string ) => {
+	console.log( 'getWalletAddress', walletString )
+	return walletString
+}
+
+const handleTriggerClick = ( event: Event ) => {
+	const target = event.target as HTMLElement
+	const copyButton = target.closest( '.copy-button' )
+
+	if ( copyButton ) {
+		event.preventDefault()
+		event.stopPropagation()
+		return false
+	}
+}
+
 </script>
 
 <template>
   <SelectRoot v-model="fruit">
     <SelectTrigger
       class="SelectTrigger"
+      @click="handleTriggerClick"
     >
       <SelectValue placeholder="Select a wallet..." />
-      <DefaultCopyButton v-if="fruit" />
+      <DefaultCopyButton
+        v-if="fruit"
+        :copy-text="getWalletAddress(fruit)"
+      />
       <NuxtIcon name="chevron" filled />
     </SelectTrigger>
 
@@ -96,7 +117,6 @@ const vegetables = [ 'Backbone — My wallet | 0x9F…2Uu7 ', 'kelVPN — My wal
   @include h14;
   color: $white;
   background-color: $light-black;
-  border-radius: 3px;
   display: flex;
   align-items: center;
   height: 40px;
@@ -105,7 +125,18 @@ const vegetables = [ 'Backbone — My wallet | 0x9F…2Uu7 ', 'kelVPN — My wal
   user-select: none;
   width: 100%;
 
+	&:first-child {
+		border-top-left-radius: 8px;
+		border-top-right-radius: 8px;
+	}
+
+	&:last-child {
+		border-bottom-left-radius: 8px;
+		border-bottom-right-radius: 8px;
+	}
+
   &:hover {
+		cursor: pointer;
     background-color: $color-bg-tertiary;
   }
 }

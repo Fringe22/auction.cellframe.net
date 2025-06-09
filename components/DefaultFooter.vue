@@ -207,11 +207,11 @@ const navigations = [
                   class="link d-flex al-c"
                 >
                   <template v-if="item.icon">
-                    <div class="social-icon d-flex al-c jc-с">
+                    <div class="social-icon d-flex al-c jc-c">
                       <NuxtIcon
                         name="telegram-small"
                         filled
-                        class="d-flex al-c jc-с"
+                        class="d-flex al-c jc-c"
                       />
                     </div>
                   </template>
@@ -235,7 +235,7 @@ const navigations = [
                     <a
                       :href="item.href"
                       target="_blank"
-                      class="d-flex al-c jc-с w-100 h-100"
+                      class="d-flex al-c jc-c w-100 h-100"
                     >
                       <NuxtIcon
                         :name="item.icon"

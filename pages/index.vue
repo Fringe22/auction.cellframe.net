@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CountdownTimer from '~/components/UI/CountdownTimer.vue'
 import DefaultButton from '~/components/UI/DefaultButton.vue'
 import ActiveAuctionBlock from '~/components/auction/ActiveAuctionBlock.vue'
 import AuctionStructure from '~/components/auction/AuctionStructure.vue'
@@ -45,6 +46,13 @@ const activeAuctionProjectList = ref<Project[]>( [
   }
 ] )
 
+function toInvestBlock() {
+	const investBlock = document.querySelector( '.active-auction-block__auctions' )
+	if ( investBlock ) {
+		investBlock.scrollIntoView( { behavior: 'smooth', block: 'center' } )
+	}
+}
+
 </script>
 
 <template>
@@ -58,9 +66,17 @@ const activeAuctionProjectList = ref<Project[]>( [
           tokens
           for the lease duration.
         </p>
-        <div class="main-page__auction-status h60">
+				<div v-if="false" class="main-page__auction-status h60">
           Live now!
         </div>
+				<div v-else class="main-page__timer">
+					<div
+					class="main-page__auction-status main-page__auction-status--timer"
+					>
+          <CountdownTimer />
+        </div>
+				<p class="h16-light t-accent">Time to next auction</p>
+				</div>
         <div class="main-page__actions-buttons d-flex jc-sb">
           <NuxtLink
             to="/create"
@@ -68,15 +84,15 @@ const activeAuctionProjectList = ref<Project[]>( [
           >
             <DefaultButton
               :theme="'primary'"
-              class="main-page__actions-button w-100"
+              class="w-100 main-page__actions-button--apply"
             >
               Apply Project
             </DefaultButton>
           </NuxtLink>
-
           <DefaultButton
             :theme="'primary'"
             class="main-page__actions-button w-100"
+						@click="toInvestBlock"
           >
             Invest
           </DefaultButton>
@@ -129,7 +145,16 @@ const activeAuctionProjectList = ref<Project[]>( [
     max-width: 361px;
     width: 100%;
     border: 1px solid #FFFFFF4C;
+
+		&--timer {
+			max-width: 494px;
+			margin-bottom: 16px;
+		}
   }
+
+	&__timer{
+		margin-bottom: 72px;
+	}
 
   &__actions-buttons {
     max-width: 564px;
@@ -140,7 +165,11 @@ const activeAuctionProjectList = ref<Project[]>( [
   &__actions-button {
     @include h16-semi-bold();
     width: 100%;
-    box-shadow: $box-shadow
+    box-shadow: $box-shadow;
+
+		&--apply{
+			@include h16-semi-bold();
+		}
   }
 
   &__auction-block {

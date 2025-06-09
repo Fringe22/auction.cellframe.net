@@ -1,0 +1,300 @@
+<script setup>
+import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
+import DefaultButton from '~/components/UI/DefaultButton.vue'
+import DefaultInput from '~/components/UI/DefaultInput.vue'
+
+import { useModal } from '~/composables/useModal'
+
+const props = defineProps( {
+  show: Boolean,
+} )
+
+const emit = defineEmits( [ 'close' ] )
+
+function closeModal() {
+  emit( 'close' )
+}
+
+const bidAmount = ref( 0 )
+
+const sliderValue = ref( [ 8 ] )
+
+const isLoading = ref( false )
+
+async function lockFunds() {
+	isLoading.value = true
+	try {
+		await new Promise( resolve => setTimeout( resolve, 2000 ) )
+		useModal( { modal: 'success' } )
+	} catch ( error ) {
+		console.error( 'error lockFunds:', error )
+	} finally {
+		isLoading.value = false
+	}
+}
+
+const isDisabled = computed( () => {
+	return bidAmount.value === 0 || isLoading.value
+} )
+
+</script>
+
+<template>
+  <Transition name="bid-modal">
+    <div
+      v-if="props.show"
+      ref="modal"
+      class="bid-modal"
+      tabindex="0"
+    >
+      <div
+        class="bid-modal__overlay"
+        @click="closeModal"
+      />
+
+      <div class="bid-modal__container">
+        <div class="bid-modal__body">
+          <div class="bid-modal__header">
+            <p class="bid-modal__title h16">
+              Bid to KelVPN
+            </p>
+            <button
+              class="bid-modal__close-btn"
+              aria-label="Close modal"
+              @click="closeModal"
+            >
+              <NuxtIcon
+                name="close-button"
+                class="bid-modal__close-icon"
+              />
+            </button>
+          </div>
+
+          <div class="bid-modal__content d-flex column">
+						<div class="bid-modal__text h14 t-gray">
+							By locking your funds in this smart contract, you participate in the auction. If your bid wins, you'll receive the project's airdrop tokens. If your bid doesn't win, your entire locked amount will be automatically returned to your wallet.
+						</div>
+            <DefaultInput
+              v-model="bidAmount"
+							type="number"
+							:label="`Enter your bid amount`"
+							theme="dark"
+							:disabled="isDisabled"
+              class="bid-modal__input"
+            />
+						<div class="bid-modal__slider">
+						<p class="h14 t-gray">
+							Range:
+							<span class="t-accent">
+								{{ sliderValue[0] }}
+							</span>
+						</p>
+						<SliderRoot
+								v-model="sliderValue"
+								class="SliderRoot"
+								:max="8"
+								:min="1"
+								:step="1"
+								thumb-alignment="contain"
+							>
+								<SliderTrack class="SliderTrack">
+									<SliderRange class="SliderRange" />
+								</SliderTrack>
+								<SliderThumb
+									class="SliderThumb"
+									aria-label="Volume"
+								/>
+							</SliderRoot>
+							<div class="slider-labels">
+								<span class="slider-label-min h14 t-gray">1</span>
+								<span class="slider-label-max h14 t-gray">8</span>
+							</div>
+						</div>
+							<DefaultButton
+								style="color: #fff;"
+								size="l"
+								theme="primary"
+								:is-disabled="isDisabled"
+								:is-loading="isLoading"
+								@click="lockFunds"
+							>
+							Lock funds
+							</DefaultButton>
+							<div class="bid-modal__text h14 t-gray">
+								By locking your funds in this smart contract, you will receive approximately 100 airdrop tokens if your bid is successful. If your bid does not win, the full amount you locked will be promptly returned to your wallet.
+						</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Transition>
+</template>
+
+<style scoped lang="scss">
+.bid-modal {
+  backdrop-filter: blur(10px);
+  position: fixed;
+  z-index: 1000;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  transition: 0.2s;
+
+  &__overlay {
+    opacity: 0.5;
+    background: #3F3C54;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    position: absolute;
+  }
+
+  &__container {
+    position: fixed;
+    inset: 0;
+    width: fit-content;
+    height: fit-content;
+    margin: auto;
+    opacity: 1;
+
+    @include phone_wide {
+      padding: 0;
+      width: 100%;
+    }
+  }
+
+  &__body {
+    position: relative;
+    background: $color-bg-quaternary;
+    border-radius: 16px;
+    width: 764px;
+    padding: 0;
+
+    @include phone_wide {
+      width: 100%;
+      height: 100svh;
+      border-radius: 0;
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+		padding: 9px 24px;
+    border-bottom: 1px solid $light-black;
+
+    @include phone_wide {
+		padding: 9px 24px;
+    }
+  }
+
+  &__title {
+    color: $white;
+    margin: 0;
+
+    @include phone_wide {
+    }
+  }
+
+  &__close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: $light-black;
+    }
+  }
+
+  &__close-icon {
+    color: $white;
+
+    &:hover {
+      color: $accent-secondary;
+    }
+  }
+
+  &__content {
+    padding: 24px;
+		gap: 24px;
+		max-height: 500px;
+		overflow-y: auto;
+
+    @include phone_wide {
+      padding: 24px 16px;
+    }
+  }
+
+  &__body-content {
+		margin-top: 24px;
+		background-color: $light-black;
+		border-radius: 8px;
+		padding: 16px;
+		gap: 8px;
+  }
+
+	&__input {
+		margin-bottom: 8px;
+	}
+}
+
+.SliderRoot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  touch-action: none;
+  width: 100%;
+  height: 20px;
+}
+
+.SliderTrack {
+  background-color: $gray-7;
+  position: relative;
+  flex-grow: 1;
+  border-radius: 9999px;
+  height: 6px;
+}
+
+.SliderRange {
+  position: absolute;
+  background-color: $primary-light-action;
+  border-radius: 9999px;
+  height: 100%;
+}
+
+.SliderThumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-color: $primary-light-action;
+  border-radius: 10px;
+}
+.SliderThumb:hover {
+  background-color: $primary-light-action;
+}
+.SliderThumb:focus {
+  outline: none;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+.slider-label-min,
+.slider-label-max {
+  font-size: 14px;
+  color: $gray-7;
+}
+
+</style>

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import AuctionAccordion from '~/components/auction/AuctionAccordion.vue'
+import DefaultButton from '~/components/UI/DefaultButton.vue'
+import { useModal } from '~/composables/useModal'
 import type { Project } from '~/types/project'
 
 const props = defineProps( {
@@ -8,6 +10,10 @@ const props = defineProps( {
     default: () => [],
   }
 } )
+
+function openModal() {
+  useModal( { modal: 'bid' } )
+}
 </script>
 
 <template>
@@ -17,10 +23,23 @@ const props = defineProps( {
         Active
         <span class="t-accent">Auction</span>
       </p>
-      <p class="h16-light active-auction-block__date">Leasing: May 25, 2025 - August 1, 2026</p>
+      <p class="h16-light active-auction-block__date">
+				Leasing: May 25, 2025 - August 1, 2026
+			</p>
     </div>
     <div class="active-auction-block__auctions">
-      <AuctionAccordion :projects="props.projects" />
+      <AuctionAccordion :projects="props.projects">
+        <template #action>
+          <ClientOnly>
+            <DefaultButton
+							size="xs"
+							@click.stop="openModal"
+							>
+							+Bid
+						</DefaultButton>
+          </ClientOnly>
+        </template>
+      </AuctionAccordion>
     </div>
   </div>
 </template>

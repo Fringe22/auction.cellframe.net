@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import AuctionAccordion from '~/components/auction/AuctionAccordion.vue'
-import DefaultLabel from '~/components/UI/DefaultLabel.vue'
 import DefaultButton from '~/components/UI/DefaultButton.vue'
+import DefaultLabel from '~/components/UI/DefaultLabel.vue'
 import type { Project } from '~/types/project'
 
 const props = defineProps( {
@@ -15,7 +15,7 @@ const props = defineProps( {
 
 <template>
   <div class="active-auction-block">
-    <div class="active-auction-block__header d-flex al-c jc-с">
+    <div class="active-auction-block__header d-flex al-c jc-c">
       <p class="active-auction-block__title h28-bold">
         Auction 01
       </p>
@@ -24,9 +24,15 @@ const props = defineProps( {
         :status="'ended'"
       />
     </div>
-    <p class="h14 active-auction-block__date t-gray">Leasing: May 25, 2025 - August 1, 2026</p>
+    <p class="h14 active-auction-block__date t-gray">
+			Leasing: May 25, 2025 - August 1, 2026
+		</p>
     <div class="active-auction-block__auctions">
-      <AuctionAccordion :projects="props.projects" />
+      <AuctionAccordion :projects="props.projects">
+			<template #action>
+				<span class="t-green h14">WINNER</span>
+			</template>
+			</AuctionAccordion>
     </div>
     <div class="active-auction-block__show-more-button-block">
       <DefaultButton

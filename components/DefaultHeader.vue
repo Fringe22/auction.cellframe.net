@@ -48,9 +48,10 @@ function openSelectWalletModal() {
           size="xs"
           @click="openSelectWalletModal"
         >
-          Disconnect Wallet
+          Connect Wallet
         </DefaultButton>
-        <div class="header__actions-buttons--mobile d-flex jc-e">
+      </div>
+			<div class="header__actions-buttons--mobile d-flex jc-e">
           <button
             type="button"
             @click="toggleMobileSideBar"
@@ -61,7 +62,6 @@ function openSelectWalletModal() {
             />
           </button>
         </div>
-      </div>
     </div>
   </header>
   <div
@@ -69,7 +69,16 @@ function openSelectWalletModal() {
     :class="{ 'header__mobile-sidebar--mobile-show': isShowMobileSideBar }"
   >
     <div class="mobile-sidebar__inner">
-      <ul class="mobile-sidebar__nav-list d-flex column" />
+      <ul class="mobile-sidebar__nav-list d-flex column">
+				<li class="mobile-sidebar__nav-item">
+					<button
+						type="button"
+						@click="openModal"
+					>
+						Check status
+					</button>
+				</li>
+			</ul>
     </div>
   </div>
 </template>
@@ -89,10 +98,10 @@ function openSelectWalletModal() {
 
   &__inner {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr 2fr auto;
     align-items: center;
-    gap: 64px;
-    padding: 16px 0;
+    gap: 16px;
+    padding: 16px;
 
     @include phone_wide {
       grid-template-columns: 1fr auto;
@@ -155,6 +164,10 @@ function openSelectWalletModal() {
     gap: 16px;
 		display: grid;
 		grid-template-columns: 130px auto;
+
+		@include phone_wide {
+			display: none;
+		}
   }
 
   &__actions-buttons {
@@ -201,6 +214,7 @@ function openSelectWalletModal() {
 }
 
 .mobile-sidebar {
+	z-index: 1;
   &__inner {
     display: grid;
     grid-template-rows: auto auto 1fr;

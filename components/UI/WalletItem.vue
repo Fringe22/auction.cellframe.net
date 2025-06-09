@@ -8,7 +8,6 @@ import {
 	TooltipTrigger
 } from 'reka-ui'
 
-// Интерфейс для пропсов компонента
 interface WalletItemProps {
 	walletName: string
 	address: string
@@ -16,18 +15,14 @@ interface WalletItemProps {
 	currency?: string
 }
 
-// Пропсы компонента
 const props = withDefaults( defineProps<WalletItemProps>(), {
 	currency: 'CELL'
 } )
 
-// Реактивные переменные
 const isCopying = ref( false )
 
-// Вычисляемые свойства
 const shortenedAddress = computed( () => {
 	if ( !props.address ) { return '' }
-	// Обрезаем адрес: первые 4 символа + ... + последние 4 символа
 	if ( props.address.length <= 8 ) { return props.address }
 	return `${ props.address.slice( 0, 4 ) }...${ props.address.slice( -4 ) }`
 } )
@@ -35,29 +30,19 @@ const shortenedAddress = computed( () => {
 const fullAddress = computed( () => props.address )
 
 const formattedBalance = computed( () => {
-	// Форматируем баланс с разделителями тысяч
-	const formatted = new Intl.NumberFormat( 'ru-RU', {
-		minimumFractionDigits: 2,
-		maximumFractionDigits: 2
-	} ).format( props.balance )
-
-	return `${ formatted } ${ props.currency }`
+	return `${ props.balance } ${ props.currency }`
 } )
 
-// Функция копирования в буфер обмена
 const copyToClipboard = async () => {
 	if ( !props.address || isCopying.value ) { return }
 
 	try {
 		isCopying.value = true
 
-		// Копируем адрес в буфер обмена
 		await navigator.clipboard.writeText( props.address )
 
-		// Можно добавить уведомление об успешном копировании
 		console.log( 'Адрес скопирован в буфер обмена:', props.address )
 
-		// Небольшая задержка для визуальной обратной связи
 		await new Promise( resolve => setTimeout( resolve, 300 ) )
 	} catch ( error ) {
 		console.error( 'Ошибка при копировании в буфер обмена:', error )
@@ -69,15 +54,13 @@ const copyToClipboard = async () => {
 
 <template>
 	<div class="wallet-item">
-		<div class="wallet-name">
-			{{ walletName }}
-		</div>
-
-		<TooltipProvider :delay-duration="300">
+		<div class="wallet-name d-flex column al-start">
+			<span class="h16-semi-bold">{{ walletName }}</span>
+			<TooltipProvider :delay-duration="100">
 			<TooltipRoot>
 				<TooltipTrigger as-child>
 					<button
-						class="wallet-address"
+						class="wallet-address h16-light t-gray"
 						:disabled="isCopying"
 						@click="copyToClipboard"
 					>
@@ -97,22 +80,27 @@ const copyToClipboard = async () => {
 				</TooltipPortal>
 			</TooltipRoot>
 		</TooltipProvider>
-
-		<!-- Баланс кошелька -->
+		</div>
 		<div class="wallet-balance">
 			{{ formattedBalance }}
 		</div>
 	</div>
 </template>
 
-<style>
+<style lang='scss'>
 .wallet-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 16px;
-  background: #2a2a2a;
+  background: $light-black;
   border-radius: 12px;
+	transition: all 0.2s ease;
+	cursor: pointer;
+
+	&:hover {
+		background: $color-bg-tertiary;
+	}
 }
 
 .wallet-name {
@@ -120,22 +108,12 @@ const copyToClipboard = async () => {
 }
 
 .wallet-address {
-  background: none;
-  border: none;
-  color: #888888;
   cursor: pointer;
-  border-radius: 6px;
   transition: all 0.2s ease;
-  margin: 0 12px;
 }
 
 .wallet-address:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: #aaaaaa;
-}
-
-.wallet-address:active {
-  background: rgba(255, 255, 255, 0.1);
+  color: $primary-light-action;
 }
 
 .wallet-address:disabled {
@@ -144,9 +122,6 @@ const copyToClipboard = async () => {
 }
 
 .wallet-balance {
-  font-size: 18px;
-  font-weight: 600;
-  color: #ffffff;
   text-align: right;
   white-space: nowrap;
 }
@@ -158,9 +133,9 @@ const copyToClipboard = async () => {
   box-shadow:
     0 4px 12px rgba(0, 0, 0, 0.4),
     0 0 0 1px rgba(255, 255, 255, 0.1);
-  max-width: 300px;
+  max-width: 320px;
   word-break: break-all;
-  z-index: 50;
+	text-align: center;
 }
 
 .tooltip-content[data-side="top"] {

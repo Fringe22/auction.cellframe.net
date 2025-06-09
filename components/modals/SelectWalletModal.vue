@@ -44,8 +44,10 @@ function closeModal() {
             </button>
           </div>
 
-          <div class="check-status-modal__content">
+          <div class="check-status-modal__content d-flex column">
             <WalletItem
+							v-for="( wallet, index ) in 14"
+							:key="index"
               wallet-name="Wallet name first"
               address="Rj7JKxMNO9qRKVfGHI2PQRSTUVWXYZabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXJu4"
               :balance="10221.56"
@@ -97,7 +99,7 @@ function closeModal() {
     position: relative;
     background: $color-bg-quaternary;
     border-radius: 16px;
-    width: 764px;
+    width: 456px;
     padding: 0;
 
     @include phone_wide {
@@ -150,86 +152,12 @@ function closeModal() {
 
   &__content {
     padding: 24px;
+		gap: 8px;
+		max-height: 500px;
+		overflow-y: auto;
 
     @include phone_wide {
       padding: 24px 16px;
-    }
-  }
-
-  &__search-form {
-		border-radius: 8px;
-		background-color: $black-2;
-    display: flex;
-		align-items: center;
-    gap: 16px;
-		padding: 0 8px;
-
-    @include phone_wide {
-      flex-direction: column;
-      gap: 12px;
-    }
-  }
-
-  &__search-input {
-    flex: 1;
-    padding: 22px 16px;
-		border-radius: 8px;
-    color: $white;
-    transition: all 0.2s;
-
-    &::placeholder {
-      color: rgba(255, 255, 255, 0.6);
-    }
-
-    &:focus {
-      outline: none;
-      border-color: $accent-secondary;
-    }
-
-    @include phone_wide {
-      padding: 14px 16px;
-      font-size: 14px;
-    }
-  }
-
-  &__search-btn {
-    background: $light-black;
-    border: none;
-    border-radius: 12px;
-    padding: 13px 20px;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-
-    &:hover {
-      background: $light-black-hover;
-    }
-
-    &:active {
-      transform: translateY(0);
-    }
-
-    @include phone_wide {
-      padding: 14px 20px;
-      font-size: 14px;
-      justify-content: center;
-    }
-  }
-
-  &__search-text {
-    @include phone_wide {
-      display: none;
-    }
-  }
-
-  &__search-icon {
-    font-size: 16px;
-
-    @include phone_wide {
-      font-size: 18px;
     }
   }
 

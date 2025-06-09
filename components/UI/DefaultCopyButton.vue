@@ -7,8 +7,13 @@ const props = defineProps( {
 } )
 const isSuccessCopy = ref( false )
 
-const copyContent = async () => {
+const copyContent = async ( event ) => {
+  event.stopPropagation()
+  event.stopImmediatePropagation()
+  event.preventDefault()
+
   try {
+		console.log( 'copyContent' )
     await navigator.clipboard.writeText( props.copyText )
     isSuccessCopy.value = true
     setTimeout( () => {
@@ -19,13 +24,28 @@ const copyContent = async () => {
   }
 }
 
+const handleMouseDown = ( event ) => {
+  event.stopPropagation()
+  event.stopImmediatePropagation()
+  event.preventDefault()
+}
+
+const handlePointerDown = ( event ) => {
+  event.stopPropagation()
+  event.stopImmediatePropagation()
+  event.preventDefault()
+}
+
 </script>
 
 <template>
   <button
     class="copy-button"
     type="button"
-    @click="copyContent"
+    @click.stop.prevent="copyContent"
+    @mousedown.stop.prevent="handleMouseDown"
+    @pointerdown.stop.prevent="handlePointerDown"
+    @touchstart.stop.prevent
   >
     <NuxtIcon name="copy" filled />
   </button>

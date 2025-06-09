@@ -1,5 +1,9 @@
 <script setup>
 const props = defineProps( {
+  theme: {
+    type: String,
+    default: 'default',
+  },
   label: {
     type: String,
     required: true,
@@ -41,7 +45,13 @@ defineExpose( {
 
 <template>
   <div class="input-container">
-    <div class="input-wrapper" :class="{ 'input-wrapper--error': error }">
+    <div
+		class="input-wrapper"
+		:class="{
+			'input-wrapper--error': error,
+			'input-wrapper--theme-default': theme === 'default', 'input-wrapper--theme-dark': theme === 'dark',
+			}"
+>
       <input
         :id="id"
         ref="inputElement"
@@ -131,6 +141,10 @@ input:not(:placeholder-shown) + label {
 
 .input-wrapper--error label {
   color: $red;
+}
+
+.input-wrapper--theme-dark {
+  background-color: $black-2;
 }
 
 .input-error {

@@ -9,6 +9,7 @@ const modals = {
   success: defineAsyncComponent( () => import( '@/components/modals/SuccessModal.vue' ) ),
   error: defineAsyncComponent( () => import( '@/components/modals/ErrorModal.vue' ) ),
   select_wallet: defineAsyncComponent( () => import( '@/components/modals/SelectWalletModal.vue' ) ),
+  bid: defineAsyncComponent( () => import( '@/components/modals/BidModal.vue' ) ),
 }
 
 const closeModal = ( key: string ) => {

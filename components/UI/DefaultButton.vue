@@ -35,6 +35,9 @@ const props = defineProps( {
     validator: ( value: string ) => [ 'rounded', 'primary' ].includes( value )
   },
 } )
+
+const emit = defineEmits( [ 'click' ] )
+
 </script>
 
 <template>
@@ -48,6 +51,7 @@ const props = defineProps( {
       `default-button__size--${ props.size }`
     ]"
     :disabled="props.isDisabled"
+    @click="emit( 'click', $event )"
   >
     <span class="default-button__content d-flex al-c jc-c">
       <slot v-if="!props.isLoading" />
@@ -145,7 +149,7 @@ const props = defineProps( {
     }
 
     &--l {
-      padding: 14px 24px;
+      padding: 23px 24px;
       @include h16-semi-bold();
     }
   }

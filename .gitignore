@@ -18,6 +18,10 @@ logs
 .fleet
 .idea
 
+# IDE/Editor settings
+.vscode/
+.cursor/
+
 # Local env files
 .env
 .env.*
