@@ -1,29 +1,41 @@
 {
-  "name": "cellframe-auction",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "nuxt build",
-    "dev": "nuxt dev",
-    "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
-    "lint": "eslint --ext .js,.jsx,.ts,.tsx,.vue .",
-    "lint:fix": "eslint --fix --ext .js,.jsx,.ts,.tsx,.vue ."
-  },
-  "dependencies": {
-    "nuxt": "^3.17.4",
-    "nuxt-icons": "^3.2.1",
-    "reka-ui": "^2.3.0",
-    "vue": "^3.5.15",
-    "vue-router": "^4.5.1"
-  },
-  "devDependencies": {
-    "@nuxtjs/eslint-config-typescript": "^12.1.0",
-    "@nuxtjs/eslint-module": "^4.1.0",
-    "@types/node": "^22.13.10",
-    "eslint": "^8.57.1",
-    "sass": "^1.77.2",
-    "typescript": "^5.3.3"
-  }
+	"name": "cellframe-auction",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "nuxt build",
+		"dev": "nuxt dev",
+		"generate": "nuxt generate",
+		"preview": "nuxt preview",
+		"postinstall": "nuxt prepare",
+		"lint": "eslint --ext .js,.jsx,.ts,.tsx,.vue .",
+		"lint:fix": "eslint --fix --ext .js,.jsx,.ts,.tsx,.vue .",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"format:all": "prettier --write . && eslint --fix --ext .js,.jsx,.ts,.tsx,.vue ."
+	},
+	"dependencies": {
+		"nuxt": "^3.17.4",
+		"nuxt-icons": "^3.2.1",
+		"reka-ui": "^2.3.0",
+		"vue": "^3.5.15",
+		"vue-router": "^4.5.1",
+		"vue-toastification": "^2.0.0-rc.5"
+	},
+	"devDependencies": {
+		"@nuxtjs/eslint-config-typescript": "^12.1.0",
+		"@nuxtjs/eslint-module": "^4.1.0",
+		"@prettier/plugin-pug": "^3.4.0",
+		"@types/node": "^22.13.10",
+		"eslint": "^8.57.1",
+		"eslint-config-prettier": "^10.1.5",
+		"eslint-plugin-prettier": "^5.4.1",
+		"glob": "^11.0.2",
+		"prettier": "^3.5.3",
+		"prettier-eslint": "^16.4.2",
+		"prettier-eslint-cli": "^8.0.1",
+		"prettier-plugin-organize-imports": "^4.1.0",
+		"sass": "^1.77.2",
+		"typescript": "^5.3.3"
+	}
 }

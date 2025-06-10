@@ -37,15 +37,27 @@
   gap: 64px;
 
   &__rule {
+		@include phone_wide {
+			flex-direction: column;
+			gap: 24px;
+		}
   }
 
   &__rule-description {
     width: 24%;
     gap: 10px;
+
+		@include phone_wide {
+			width: 100%;
+		}
   }
 
   &__rule-img {
     width: 50%;
+
+		@include phone_wide {
+			width: 100%;
+		}
 
     img {
       object-fit: contain;

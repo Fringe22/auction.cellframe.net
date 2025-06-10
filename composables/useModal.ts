@@ -6,7 +6,7 @@ const isShowModal: Ref<boolean> = ref( false )
 const modalList: Ref<{ [ key: string ]: boolean }> = ref( { ...modalStates } )
 const data: Ref<Record<string, any>> = ref( {} )
 
-const toggleNoScroll = ( init: boolean = true ): void => {
+export const toggleNoScroll = ( init: boolean = true ): void => {
   if( init ) {
     document?.body?.classList.add( 'noscroll' )
   } else {

@@ -67,11 +67,6 @@ function closeModal() {
     height: fit-content;
     margin: auto;
     opacity: 1;
-
-    @include phone_wide {
-      padding: 0;
-      width: 100%;
-    }
   }
 
   &__header {
@@ -95,15 +90,6 @@ function closeModal() {
     padding: 32px;
     width: 100%;
     max-height: 500px;
-
-    @include phone_wide {
-      width: 100%;
-      height: 100svh;
-      max-height: 100%;
-      border-radius: 0;
-      display: flex;
-      padding: 0;
-    }
   }
 
   &__body-header-icon {

@@ -31,11 +31,11 @@
   padding: 110px 31px 200px;
 
   @include tablet {
-    padding: 84px 24px 160px;
+    padding: 100px 16px 160px;
   }
 
   @include phone_wide {
-    padding: 64px 16px 160px;
+    padding: 80px 16px 160px;
   }
 }
 

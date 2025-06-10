@@ -1,5 +1,5 @@
 <script setup>
-import WalletItem from '@/components/UI/WalletItem.vue'
+import WalletItem from '~/components/UI/WalletItem.vue'
 
 const props = defineProps( {
   show: Boolean,
@@ -91,7 +91,6 @@ function closeModal() {
 
     @include phone_wide {
       padding: 0;
-      width: 100%;
     }
   }
 
@@ -101,12 +100,6 @@ function closeModal() {
     border-radius: 16px;
     width: 456px;
     padding: 0;
-
-    @include phone_wide {
-      width: 100%;
-      height: 100svh;
-      border-radius: 0;
-    }
   }
 
   &__header {

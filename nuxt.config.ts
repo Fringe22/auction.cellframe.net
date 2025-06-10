@@ -1,6 +1,9 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig( {
   compatibilityDate: '2025-05-15',
+	build: {
+		transpile: [ 'vue-toastification' ]
+	},
   devtools: { enabled: true },
   runtimeConfig: {
     public: {
@@ -42,6 +45,10 @@ export default defineNuxtConfig( {
   },
 
   css: [ '~/assets/styles/main.scss' ],
+
+	plugins: [
+		{ src: '~/plugins/toast.js', mode: 'client' }
+	],
 
   modules: [
     [

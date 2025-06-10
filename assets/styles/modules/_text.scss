@@ -29,6 +29,10 @@
   @include h20-semi-bold;
 }
 
+.h20-rubik {
+  @include h20-rubik;
+}
+
 .h28-bold {
   @include h28-bold;
 }
@@ -37,8 +41,16 @@
   @include h42-bold;
 }
 
+.h56 {
+  @include h56;
+}
+
 .h60 {
   @include h60;
+}
+
+.h64 {
+  @include h64;
 }
 
 .h72-bold {

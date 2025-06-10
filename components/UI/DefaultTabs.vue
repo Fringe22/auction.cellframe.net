@@ -47,7 +47,6 @@ function selectTab( index: number ) {
 	padding: 8px;
 	border-radius: 9999px;
 	border: 1px solid #2c2c2c;
-	width: fit-content;
 	height: 100%;
 	gap: 8px;
 }

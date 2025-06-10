@@ -2,12 +2,13 @@
 import BorderGradientButton from '~/components/UI/BorderGradientButton.vue'
 import DefaultButton from '~/components/UI/DefaultButton.vue'
 import WalletSelect from '~/components/UI/WalletSelect.vue'
-import { useModal } from '~/composables/useModal'
+import { useModal, toggleNoScroll } from '~/composables/useModal'
 
 const isShowMobileSideBar = ref( false )
 
 function toggleMobileSideBar() {
   isShowMobileSideBar.value = !isShowMobileSideBar.value
+  toggleNoScroll( isShowMobileSideBar.value )
 }
 
 function openModal() {
@@ -97,11 +98,16 @@ function openSelectWalletModal() {
   }
 
   &__inner {
+    position: relative;
     display: grid;
     grid-template-columns: 1fr 2fr auto;
     align-items: center;
     gap: 16px;
     padding: 16px;
+
+		@include laptopsmall {
+			grid-template-columns: 1fr auto;
+		}
 
     @include phone_wide {
       grid-template-columns: 1fr auto;
@@ -111,6 +117,13 @@ function openSelectWalletModal() {
 
   &__nav {
     gap: 16px;
+
+		@include laptopsmall {
+			position: absolute;
+			top: 56px;
+			left: 0;
+			right: 0;
+		}
     @include phone_wide {
       display: none;
     }
@@ -188,9 +201,9 @@ function openSelectWalletModal() {
     position: fixed;
     right: 0;
     transition: all 0.3s ease-in-out;
-    top: 96px;
+    top: 0;
     transform: translateX(100%);
-    height: calc(100svh - 96px);
+    height: 100svh;
     background-color: $black-2;
     width: 100%;
     padding: 16px 16px 32px 16px;
@@ -203,8 +216,8 @@ function openSelectWalletModal() {
     }
 
     @include phone_wide {
-      top: 80px;
-      height: calc(100svh - 80px);
+      top: 0;
+      height: 100svh;
     }
 
     &--mobile-show {
@@ -214,7 +227,7 @@ function openSelectWalletModal() {
 }
 
 .mobile-sidebar {
-	z-index: 1;
+	z-index: 2;
   &__inner {
     display: grid;
     grid-template-rows: auto auto 1fr;
@@ -227,6 +240,7 @@ function openSelectWalletModal() {
 
   &__nav-list {
     width: 100%;
+		padding-top: 80px;
   }
 
   &__nav-item {

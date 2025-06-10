@@ -38,14 +38,10 @@ const copyToClipboard = async () => {
 
 	try {
 		isCopying.value = true
-
 		await navigator.clipboard.writeText( props.address )
-
-		console.log( 'Адрес скопирован в буфер обмена:', props.address )
-
 		await new Promise( resolve => setTimeout( resolve, 300 ) )
 	} catch ( error ) {
-		console.error( 'Ошибка при копировании в буфер обмена:', error )
+		console.error( 'Error copying to clipboard:', error )
 	} finally {
 		isCopying.value = false
 	}

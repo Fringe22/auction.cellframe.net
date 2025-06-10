@@ -21,15 +21,15 @@ body {
 
 /* Chrome, Edge и Safari */
 *::-webkit-scrollbar {
-  width: 2px;
+  width: 3px;
 }
 
 *::-webkit-scrollbar-track {
-  background: $light-gray;
+  background: #363636;
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: $gray;
+  background-color: #B3A3FF;
 }
 
 .nuxt-icon svg {
