@@ -14,6 +14,7 @@ variables:
   before_script:
     - mkdir -p /kaniko/.docker
     - cp "${DOCKER_AUTH_CONFIG}" /kaniko/.docker/config.json
+    - cp ${ENV} .env
   script:
     - >- 
       /kaniko/executor
@@ -31,6 +32,7 @@ variables:
   before_script:
     - echo "${K3S_CONFIG}" | base64 -d > /.kube/config
   script:
+    - kubectl create configmap ${SERVICE}-env -n ${NAMESPACE} --from-env-file=${ENV} -o yaml --dry-run=client | kubectl apply -n ${NAMESPACE} -f - 
     - kubectl set image -n ${NAMESPACE} deployment/${SERVICE} ${SERVICE}=${SERVICE_IMAGE}
   tags:
     - docker
