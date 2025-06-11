@@ -1,89 +1,88 @@
 <script setup lang="ts">
-import {
-	TooltipArrow,
-	TooltipContent,
-	TooltipPortal,
-	TooltipProvider,
-	TooltipRoot,
-	TooltipTrigger
-} from 'reka-ui'
+import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from 'reka-ui'
 
 interface WalletItemProps {
-	walletName: string
-	address: string
-	balance: number
-	currency?: string
+  walletName: string
+  address: string
+  balance: number
+  currency?: string
 }
 
 const props = withDefaults( defineProps<WalletItemProps>(), {
-	currency: 'CELL'
+  currency: 'CELL'
 } )
 
 const isCopying = ref( false )
 
 const shortenedAddress = computed( () => {
-	if ( !props.address ) { return '' }
-	if ( props.address.length <= 8 ) { return props.address }
-	return `${ props.address.slice( 0, 4 ) }...${ props.address.slice( -4 ) }`
+  if ( !props.address ) {
+    return ''
+  }
+  if ( props.address.length <= 8 ) {
+    return props.address
+  }
+  return `${ props.address.slice( 0, 4 ) }...${ props.address.slice( -4 ) }`
 } )
 
 const fullAddress = computed( () => props.address )
 
 const formattedBalance = computed( () => {
-	return `${ props.balance } ${ props.currency }`
+  return `${ props.balance } ${ props.currency }`
 } )
 
 const copyToClipboard = async () => {
-	if ( !props.address || isCopying.value ) { return }
+  if ( !props.address || isCopying.value ) {
+    return
+  }
 
-	try {
-		isCopying.value = true
-		await navigator.clipboard.writeText( props.address )
-		await new Promise( resolve => setTimeout( resolve, 300 ) )
-	} catch ( error ) {
-		console.error( 'Error copying to clipboard:', error )
-	} finally {
-		isCopying.value = false
-	}
+  try {
+    isCopying.value = true
+    await navigator.clipboard.writeText( props.address )
+    await new Promise( resolve => setTimeout( resolve, 300 ) )
+  } catch ( error ) {
+    console.error( 'Error copying to clipboard:', error )
+  } finally {
+    isCopying.value = false
+  }
 }
 </script>
 
 <template>
-	<div class="wallet-item">
-		<div class="wallet-name d-flex column al-start">
-			<span class="h16-semi-bold">{{ walletName }}</span>
-			<TooltipProvider :delay-duration="100">
-			<TooltipRoot>
-				<TooltipTrigger as-child>
-					<button
-						class="wallet-address h16-light t-gray"
-						:disabled="isCopying"
-						@click="copyToClipboard"
-					>
-						{{ shortenedAddress }}
-					</button>
-				</TooltipTrigger>
-				<TooltipPortal>
-					<TooltipContent
-						side="top"
-						align="center"
-						class="tooltip-content"
-						style="z-index: 9999;"
-					>
-						{{ fullAddress }}
-						<TooltipArrow />
-					</TooltipContent>
-				</TooltipPortal>
-			</TooltipRoot>
-		</TooltipProvider>
-		</div>
-		<div class="wallet-balance">
-			{{ formattedBalance }}
-		</div>
-	</div>
+  <div class="wallet-item">
+    <div class="wallet-name d-flex column al-start">
+      <span class="h16-semi-bold">{{ walletName }}</span>
+      <TooltipProvider :delay-duration="100">
+        <TooltipRoot>
+          <TooltipTrigger as-child>
+            <button
+              class="wallet-address h16-light t-gray"
+              :disabled="isCopying"
+              @click="copyToClipboard"
+            >
+              {{ shortenedAddress }}
+            </button>
+          </TooltipTrigger>
+          <TooltipPortal>
+            <TooltipContent
+              side="top"
+              align="center"
+              class="tooltip-content"
+              style="z-index: 9999"
+            >
+              {{ fullAddress }}
+              <TooltipArrow />
+            </TooltipContent>
+          </TooltipPortal>
+        </TooltipRoot>
+      </TooltipProvider>
+    </div>
+    <div class="wallet-balance">
+      {{ formattedBalance }}
+    </div>
+  </div>
 </template>
 
-<style lang='scss'>
+<style lang="scss">
 .wallet-item {
   display: flex;
   justify-content: space-between;
@@ -91,12 +90,12 @@ const copyToClipboard = async () => {
   padding: 16px;
   background: $light-black;
   border-radius: 12px;
-	transition: all 0.2s ease;
-	cursor: pointer;
+  transition: all 0.2s ease;
+  cursor: pointer;
 
-	&:hover {
-		background: $color-bg-tertiary;
-	}
+  &:hover {
+    background: $color-bg-tertiary;
+  }
 }
 
 .wallet-name {
@@ -131,14 +130,14 @@ const copyToClipboard = async () => {
     0 0 0 1px rgba(255, 255, 255, 0.1);
   max-width: 320px;
   word-break: break-all;
-	text-align: center;
+  text-align: center;
 }
 
-.tooltip-content[data-side="top"] {
+.tooltip-content[data-side='top'] {
   animation-name: slideUp;
 }
 
-.tooltip-content[data-side="bottom"] {
+.tooltip-content[data-side='bottom'] {
   animation-name: slideDown;
 }
 

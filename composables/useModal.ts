@@ -3,11 +3,11 @@ import { modalStates } from '~/const/modals'
 const activeTab: Ref<string> = ref( '' )
 const type: Ref<string> = ref( '' )
 const isShowModal: Ref<boolean> = ref( false )
-const modalList: Ref<{ [ key: string ]: boolean }> = ref( { ...modalStates } )
+const modalList: Ref<{ [key: string]: boolean }> = ref( { ...modalStates } )
 const data: Ref<Record<string, any>> = ref( {} )
 
 export const toggleNoScroll = ( init: boolean = true ): void => {
-  if( init ) {
+  if ( init ) {
     document?.body?.classList.add( 'noscroll' )
   } else {
     document?.body?.classList.remove( 'noscroll' )
@@ -23,19 +23,19 @@ interface UseModalParams {
 interface UseModalResult {
   activeTab: Ref<string>
   isShowModal: Ref<boolean>
-  modalList: Ref<{ [ key: string ]: boolean }>
+  modalList: Ref<{ [key: string]: boolean }>
   data: Ref<Record<string, any>>
   type: Ref<string>
 }
 
 export function useModal( params: UseModalParams ): UseModalResult {
-  if( isShowModal.value && params.modal === activeTab.value ) {
+  if ( isShowModal.value && params.modal === activeTab.value ) {
     useCloseAllModals()
     return { activeTab, isShowModal, modalList, data, type }
   }
   useCloseAllModals()
 
-  if( params.modal in modalList.value ) {
+  if ( params.modal in modalList.value ) {
     modalList.value[ params.modal ] = true
     activeTab.value = params.modal
     type.value = params.type || 'modal'
@@ -44,14 +44,14 @@ export function useModal( params: UseModalParams ): UseModalResult {
     toggleNoScroll( true )
   }
 
-  isShowModal.value = Object.values( modalList.value ).some( ( state ) => state )
+  isShowModal.value = Object.values( modalList.value ).some( state => state )
 
   return { activeTab, isShowModal, modalList, data, type }
 }
 
 export function useCloseAllModals(): void {
   for ( const modal in modalList.value ) {
-    if( Object.prototype.hasOwnProperty.call( modalList.value, modal ) ) {
+    if ( Object.prototype.hasOwnProperty.call( modalList.value, modal ) ) {
       modalList.value[ modal ] = false
     }
   }
@@ -61,11 +61,11 @@ export function useCloseAllModals(): void {
 }
 
 export function useCloseModal( key?: string ): void {
-  if( key ) {
+  if ( key ) {
     modalList.value[ key ] = false
   } else {
     for ( const modal in modalList.value ) {
-      if( Object.prototype.hasOwnProperty.call( modalList.value, modal ) ) {
+      if ( Object.prototype.hasOwnProperty.call( modalList.value, modal ) ) {
         modalList.value[ modal ] = false
       }
     }
@@ -77,7 +77,7 @@ export function useCloseModal( key?: string ): void {
 }
 
 export function confirmAction( value: boolean ): void {
-  if( data.value.callback && typeof data.value.callback === 'function' ) {
+  if ( data.value.callback && typeof data.value.callback === 'function' ) {
     data.value.callback( value )
   }
 }

@@ -1,4 +1,4 @@
-@use "modules/_mixins.scss" as *;
+@use 'modules/_mixins.scss' as *;
 
 .container {
   width: 100%;
@@ -7,7 +7,7 @@
   padding: 31px;
 
   @include tablet {
-    padding: 24px
+    padding: 24px;
   }
 }
 
@@ -38,4 +38,3 @@
     padding: 80px 16px 160px;
   }
 }
-

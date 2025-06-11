@@ -4,9 +4,7 @@ import NotificationModalWrapper from './NotificationModalWrapper.vue'
 
 <template>
   <NotificationModalWrapper>
-    <template #title>
-      Project Under Approval Process
-    </template>
+    <template #title> Project Under Approval Process </template>
     <template #body>
       <img
         src="/public/success.svg"
@@ -15,7 +13,8 @@ import NotificationModalWrapper from './NotificationModalWrapper.vue'
       >
     </template>
     <template #footer>
-      You will receive approximately 100 airdrop tokens if your bid is successful. If your bid does not win, the full amount you locked will be promptly returned to your wallet.
+      You will receive approximately 100 airdrop tokens if your bid is successful. If your bid does not win, the full
+      amount you locked will be promptly returned to your wallet.
     </template>
   </NotificationModalWrapper>
 </template>

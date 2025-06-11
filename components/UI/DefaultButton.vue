@@ -4,25 +4,25 @@ import DefaultSpinner from './DefaultSpinner.vue'
 const props = defineProps( {
   isDisabled: {
     type: Boolean,
-    default: false,
+    default: false
   },
   isSecondary: {
     type: Boolean,
-    default: false,
+    default: false
   },
   isLoading: {
     type: Boolean,
-    default: false,
+    default: false
   },
   loaderSize: {
     type: String,
     default: 's',
-    validator: ( value: string ) => [ 's', 'm', 'l' ].includes( value ),
+    validator: ( value: string ) => [ 's', 'm', 'l' ].includes( value )
   },
   size: {
     type: String,
     default: 'm',
-    validator: ( value: string ) => [ 'xs', 's', 'm', 'l' ].includes( value ),
+    validator: ( value: string ) => [ 'xs', 's', 'm', 'l' ].includes( value )
   },
   color: {
     type: String,
@@ -33,11 +33,10 @@ const props = defineProps( {
     type: String,
     default: 'rounded',
     validator: ( value: string ) => [ 'rounded', 'primary' ].includes( value )
-  },
+  }
 } )
 
 const emit = defineEmits( [ 'click' ] )
-
 </script>
 
 <template>
@@ -46,16 +45,19 @@ const emit = defineEmits( [ 'click' ] )
     tabindex="0"
     class="default-button d-flex al-c jc-c h16"
     :class="[
-      `default-button__color--${ props.color }`,
-      `default-button__theme--${ props.theme }`,
-      `default-button__size--${ props.size }`
+      `default-button__color--${props.color}`,
+      `default-button__theme--${props.theme}`,
+      `default-button__size--${props.size}`
     ]"
     :disabled="props.isDisabled"
-    @click="emit( 'click', $event )"
+    @click="emit('click', $event)"
   >
     <span class="default-button__content d-flex al-c jc-c">
       <slot v-if="!props.isLoading" />
-      <DefaultSpinner v-else :size="props.loaderSize" />
+      <DefaultSpinner
+        v-else
+        :size="props.loaderSize"
+      />
     </span>
   </button>
 </template>
@@ -71,7 +73,7 @@ const emit = defineEmits( [ 'click' ] )
   border: 1px solid transparent;
   background-origin: border-box;
   cursor: pointer;
-	width: 100%;
+  width: 100%;
 
   &:hover {
     background-color: $color-bg-tertiary;
@@ -88,19 +90,19 @@ const emit = defineEmits( [ 'click' ] )
   }
 
   &__color {
-
     &--secondary {
       background-color: $black-2;
       color: $white;
       border-radius: 16px;
-      border: 1px solid #FFFFFFCC;
+      border: 1px solid #ffffffcc;
     }
 
     &--primary {
       position: relative;
       color: $color-bg-main;
-      background-image: linear-gradient($primary-light-action, $color-accent-primary),
-      linear-gradient(to left, $color-accent-primary, $color-font-main);
+      background-image:
+        linear-gradient($primary-light-action, $color-accent-primary),
+        linear-gradient(to left, $color-accent-primary, $color-font-main);
       box-shadow: 0 0 6px 0 $color-accent-secondary;
 
       &:before {
@@ -115,8 +117,9 @@ const emit = defineEmits( [ 'click' ] )
         transform: skewX(-45deg);
         z-index: 0;
         border-image-source: linear-gradient(270deg, $color-font-main 0%, rgba(255, 255, 255, 0) 100%);
-        background-image: linear-gradient($color-accent-tertiary, $color-accent-tertiary),
-        linear-gradient(to right, $color-accent-tertiary, $color-font-main);
+        background-image:
+          linear-gradient($color-accent-tertiary, $color-accent-tertiary),
+          linear-gradient(to right, $color-accent-tertiary, $color-font-main);
       }
 
       &:hover:before {
@@ -155,7 +158,6 @@ const emit = defineEmits( [ 'click' ] )
   }
 
   &__theme {
-
     &--rounded {
       border-radius: 400px;
     }
@@ -169,5 +171,4 @@ const emit = defineEmits( [ 'click' ] )
     position: relative;
   }
 }
-
 </style>

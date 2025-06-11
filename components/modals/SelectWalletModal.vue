@@ -2,7 +2,7 @@
 import WalletItem from '~/components/UI/WalletItem.vue'
 
 const props = defineProps( {
-  show: Boolean,
+  show: Boolean
 } )
 
 const emit = defineEmits( [ 'close' ] )
@@ -11,6 +11,13 @@ function closeModal() {
   emit( 'close' )
 }
 
+const modal = ref( null )
+
+nextTick( () => {
+  setTimeout( () => {
+    modal.value.focus()
+  }, 500 )
+} )
 </script>
 
 <template>
@@ -20,6 +27,7 @@ function closeModal() {
       ref="modal"
       class="check-status-modal"
       tabindex="0"
+      @keyup.esc="closeModal"
     >
       <div
         class="check-status-modal__overlay"
@@ -29,9 +37,7 @@ function closeModal() {
       <div class="check-status-modal__container">
         <div class="check-status-modal__body">
           <div class="check-status-modal__header">
-            <p class="check-status-modal__title h16">
-              Select wallet
-            </p>
+            <p class="check-status-modal__title h16">Select wallet</p>
             <button
               class="check-status-modal__close-btn"
               aria-label="Close modal"
@@ -46,8 +52,8 @@ function closeModal() {
 
           <div class="check-status-modal__content d-flex column">
             <WalletItem
-							v-for="( wallet, index ) in 14"
-							:key="index"
+              v-for="(wallet, index) in 14"
+              :key="index"
               wallet-name="Wallet name first"
               address="Rj7JKxMNO9qRKVfGHI2PQRSTUVWXYZabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXJu4"
               :balance="10221.56"
@@ -73,7 +79,7 @@ function closeModal() {
 
   &__overlay {
     opacity: 0.5;
-    background: #3F3C54;
+    background: #3f3c54;
     bottom: 0;
     left: 0;
     right: 0;
@@ -106,11 +112,11 @@ function closeModal() {
     display: flex;
     justify-content: space-between;
     align-items: center;
-		padding: 9px 24px;
+    padding: 9px 24px;
     border-bottom: 1px solid $light-black;
 
     @include phone_wide {
-		padding: 9px 24px;
+      padding: 9px 24px;
     }
   }
 
@@ -145,9 +151,9 @@ function closeModal() {
 
   &__content {
     padding: 24px;
-		gap: 8px;
-		max-height: 500px;
-		overflow-y: auto;
+    gap: 8px;
+    max-height: 500px;
+    overflow-y: auto;
 
     @include phone_wide {
       padding: 24px 16px;
@@ -155,12 +161,11 @@ function closeModal() {
   }
 
   &__body-content {
-		margin-top: 24px;
-		background-color: $light-black;
-		border-radius: 8px;
-		padding: 16px;
-		gap: 8px;
+    margin-top: 24px;
+    background-color: $light-black;
+    border-radius: 8px;
+    padding: 16px;
+    gap: 8px;
   }
 }
-
 </style>

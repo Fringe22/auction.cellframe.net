@@ -1,5 +1,5 @@
-@use "mixins" as *;
-@use "colors" as *;
+@use 'mixins' as *;
+@use 'colors' as *;
 
 .h12 {
   @include h12;
@@ -88,5 +88,3 @@
 .t-black-light {
   color: $light-black;
 }
-
-

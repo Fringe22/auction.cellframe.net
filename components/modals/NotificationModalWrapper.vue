@@ -1,6 +1,6 @@
 <script setup>
 const props = defineProps( {
-  show: Boolean,
+  show: Boolean
 } )
 
 const emit = defineEmits( [ 'close' ] )
@@ -8,7 +8,6 @@ const emit = defineEmits( [ 'close' ] )
 function closeModal() {
   emit( 'close' )
 }
-
 </script>
 
 <template>
@@ -19,7 +18,10 @@ function closeModal() {
       class="notification-modal"
       tabindex="0"
     >
-      <div class="notification-modal__overlay" @click="closeModal" />
+      <div
+        class="notification-modal__overlay"
+        @click="closeModal"
+      />
       <div class="notification-modal__container">
         <div class="notification-modal__body">
           <div class="notification-modal__body-inner">
@@ -51,8 +53,8 @@ function closeModal() {
   transition: 0.2s;
 
   &__overlay {
-		opacity: 0.5;
-		background: #3F3C54;
+    opacity: 0.5;
+    background: #3f3c54;
     bottom: 0;
     left: 0;
     right: 0;
@@ -84,7 +86,7 @@ function closeModal() {
 
   &__body {
     position: relative;
-		background: $light-block;
+    background: $light-block;
     border-radius: 16px;
     flex-direction: column;
     padding: 32px;
@@ -111,11 +113,11 @@ function closeModal() {
   &__body-inner {
     height: 100%;
     width: 100%;
-		max-width: 392px;
+    max-width: 392px;
     flex-direction: column;
     justify-content: center;
     display: flex;
-		gap: 64px;
+    gap: 64px;
 
     @include phone_wide {
       margin: auto;
@@ -144,10 +146,9 @@ function closeModal() {
     margin-top: 50px;
   }
 
-	&__icon {
-		width: 88px;
-		height: 88px;
-	}
+  &__icon {
+    width: 88px;
+    height: 88px;
+  }
 }
-
 </style>

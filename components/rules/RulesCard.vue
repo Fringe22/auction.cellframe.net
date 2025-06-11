@@ -2,7 +2,7 @@
 const props = defineProps( {
   card: {
     type: Object,
-    default: () => ( {} ),
+    default: () => ( {} )
   }
 } )
 </script>
@@ -13,7 +13,10 @@ const props = defineProps( {
     <div class="rules-card__description t-gray h14">
       {{ props.card.text }}
     </div>
-    <div v-if="props.card.additional_text" class="rules-card__additional-text h12-light t-gray">
+    <div
+      v-if="props.card.additional_text"
+      class="rules-card__additional-text h12-light t-gray"
+    >
       {{ props.card.additional_text }}
     </div>
   </div>

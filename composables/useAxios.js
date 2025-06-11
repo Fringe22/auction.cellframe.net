@@ -23,16 +23,20 @@ export const useAxiosInstance = () => {
       const status = error.response ? error.response.status : null
       const originalRequest = error.config
       const store = useStore()
-      if( status === 401 && !originalRequest._retry ) {
+      if ( status === 401 && !originalRequest._retry ) {
         originalRequest._retry = true
         const router = useRouter()
         try {
-          if( refreshToken.value ) {
-            const response = await instance.post( `${ endpoints.user.refresh }?refresh_token=${ refreshToken.value }`, {}, {
-              headers: {
-                Authorization: ''
+          if ( refreshToken.value ) {
+            const response = await instance.post(
+              `${ endpoints.user.refresh }?refresh_token=${ refreshToken.value }`,
+              {},
+              {
+                headers: {
+                  Authorization: ''
+                }
               }
-            } )
+            )
             const { access, refresh } = response.data
 
             instance.defaults.headers.Authorization = `Bearer ${ access }`
@@ -50,7 +54,7 @@ export const useAxiosInstance = () => {
           store.logout()
           await router.replace( '/login' )
         }
-      } else if( status === 500 ) {
+      } else if ( status === 500 ) {
         store.setErrorMessage( error.response.data.detail )
       } else {
         console.error( error )

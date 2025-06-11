@@ -1,6 +1,6 @@
 <script setup>
 const props = defineProps( {
-  show: Boolean,
+  show: Boolean
 } )
 
 const emit = defineEmits( [ 'close' ] )
@@ -8,7 +8,6 @@ const emit = defineEmits( [ 'close' ] )
 function closeModal() {
   emit( 'close' )
 }
-
 </script>
 
 <template>
@@ -19,7 +18,10 @@ function closeModal() {
       class="main-modal"
       tabindex="0"
     >
-      <div class="main-modal__overlay" @click="closeModal" />
+      <div
+        class="main-modal__overlay"
+        @click="closeModal"
+      />
       <div class="main-modal__container">
         <div class="main-modal__body">
           <div
@@ -60,7 +62,7 @@ function closeModal() {
   transition: 0.2s;
 
   &__overlay {
-    background: #0000003D;
+    background: #0000003d;
     bottom: 0;
     left: 0;
     right: 0;
@@ -166,5 +168,4 @@ function closeModal() {
     margin-top: 50px;
   }
 }
-
 </style>

@@ -18,7 +18,6 @@ function openModal() {
 function openSelectWalletModal() {
   useModal( { modal: 'select_wallet' } )
 }
-
 </script>
 
 <template>
@@ -32,19 +31,13 @@ function openSelectWalletModal() {
         >
       </NuxtLink>
       <div class="header__nav d-flex al-c jc-c h-100">
-        <div class="header__balance d-flex al-c jc-с h14-medium">
-          0.00 $CELL
-        </div>
+        <div class="header__balance d-flex al-c jc-с h14-medium">0.00 $CELL</div>
         <div class="header__wallet">
           <WalletSelect />
         </div>
       </div>
       <div class="header__actions al-c">
-        <BorderGradientButton
-          @click="openModal"
-        >
-          Check status
-        </BorderGradientButton>
+        <BorderGradientButton @click="openModal"> Check status </BorderGradientButton>
         <DefaultButton
           size="xs"
           @click="openSelectWalletModal"
@@ -52,17 +45,17 @@ function openSelectWalletModal() {
           Connect Wallet
         </DefaultButton>
       </div>
-			<div class="header__actions-buttons--mobile d-flex jc-e">
-          <button
-            type="button"
-            @click="toggleMobileSideBar"
-          >
-            <NuxtIcon
-              :name="isShowMobileSideBar ? 'close-icon' : 'burger'"
-              filled
-            />
-          </button>
-        </div>
+      <div class="header__actions-buttons--mobile d-flex jc-e">
+        <button
+          type="button"
+          @click="toggleMobileSideBar"
+        >
+          <NuxtIcon
+            :name="isShowMobileSideBar ? 'close-icon' : 'burger'"
+            filled
+          />
+        </button>
+      </div>
     </div>
   </header>
   <div
@@ -71,15 +64,15 @@ function openSelectWalletModal() {
   >
     <div class="mobile-sidebar__inner">
       <ul class="mobile-sidebar__nav-list d-flex column">
-				<li class="mobile-sidebar__nav-item">
-					<button
-						type="button"
-						@click="openModal"
-					>
-						Check status
-					</button>
-				</li>
-			</ul>
+        <li class="mobile-sidebar__nav-item">
+          <button
+            type="button"
+            @click="openModal"
+          >
+            Check status
+          </button>
+        </li>
+      </ul>
     </div>
   </div>
 </template>
@@ -105,9 +98,9 @@ function openSelectWalletModal() {
     gap: 16px;
     padding: 16px;
 
-		@include laptopsmall {
-			grid-template-columns: 1fr auto;
-		}
+    @include laptopsmall {
+      grid-template-columns: 1fr auto;
+    }
 
     @include phone_wide {
       grid-template-columns: 1fr auto;
@@ -118,12 +111,12 @@ function openSelectWalletModal() {
   &__nav {
     gap: 16px;
 
-		@include laptopsmall {
-			position: absolute;
-			top: 56px;
-			left: 0;
-			right: 0;
-		}
+    @include laptopsmall {
+      position: absolute;
+      top: 56px;
+      left: 0;
+      right: 0;
+    }
     @include phone_wide {
       display: none;
     }
@@ -175,12 +168,12 @@ function openSelectWalletModal() {
 
   &__actions {
     gap: 16px;
-		display: grid;
-		grid-template-columns: 130px auto;
+    display: grid;
+    grid-template-columns: 130px auto;
 
-		@include phone_wide {
-			display: none;
-		}
+    @include phone_wide {
+      display: none;
+    }
   }
 
   &__actions-buttons {
@@ -227,7 +220,7 @@ function openSelectWalletModal() {
 }
 
 .mobile-sidebar {
-	z-index: 2;
+  z-index: 2;
   &__inner {
     display: grid;
     grid-template-rows: auto auto 1fr;
@@ -240,7 +233,7 @@ function openSelectWalletModal() {
 
   &__nav-list {
     width: 100%;
-		padding-top: 80px;
+    padding-top: 80px;
   }
 
   &__nav-item {

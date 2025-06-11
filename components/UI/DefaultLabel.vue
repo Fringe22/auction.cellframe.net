@@ -5,15 +5,12 @@ interface LabelProps {
 }
 
 defineProps<LabelProps>()
-
 </script>
 
 <template>
   <div
     class="default-label d-flex al-c jc-с"
-    :class="[
-      `default-label--${ status }`
-    ]"
+    :class="[`default-label--${status}`]"
   >
     <span class="default-label__text h14">{{ text }}</span>
   </div>

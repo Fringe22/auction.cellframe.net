@@ -4,9 +4,7 @@ import NotificationModalWrapper from './NotificationModalWrapper.vue'
 
 <template>
   <NotificationModalWrapper>
-    <template #title>
-      Something went wrong
-    </template>
+    <template #title> Something went wrong </template>
     <template #body>
       <img
         src="/public/error.svg"
@@ -14,9 +12,7 @@ import NotificationModalWrapper from './NotificationModalWrapper.vue'
         class="notification-modal__icon"
       >
     </template>
-    <template #footer>
-      Please check back later or try again.
-    </template>
+    <template #footer> Please check back later or try again. </template>
   </NotificationModalWrapper>
 </template>
 

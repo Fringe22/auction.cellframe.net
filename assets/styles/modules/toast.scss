@@ -1,16 +1,16 @@
 $vt-color-success: $white;
 $vt-text-color-success: $black;
 
-@import "../../../node_modules/vue-toastification/src/scss/variables";
-@import "../../../node_modules/vue-toastification/src/scss/toastContainer";
-@import "../../../node_modules/vue-toastification/src/scss/toast";
-@import "../../../node_modules/vue-toastification/src/scss/closeButton";
-@import "../../../node_modules/vue-toastification/src/scss/progressBar";
-@import "../../../node_modules/vue-toastification/src/scss/icon";
-@import "../../../node_modules/vue-toastification/src/scss/animations/bounce";
+@import '../../../node_modules/vue-toastification/src/scss/variables';
+@import '../../../node_modules/vue-toastification/src/scss/toastContainer';
+@import '../../../node_modules/vue-toastification/src/scss/toast';
+@import '../../../node_modules/vue-toastification/src/scss/closeButton';
+@import '../../../node_modules/vue-toastification/src/scss/progressBar';
+@import '../../../node_modules/vue-toastification/src/scss/icon';
+@import '../../../node_modules/vue-toastification/src/scss/animations/bounce';
 
 .Vue-Toastification__toast-body {
-  font-family: "Inter";
+  font-family: 'Inter';
   font-style: normal;
   font-weight: 500;
   font-size: 14px;
@@ -25,7 +25,7 @@ $vt-text-color-success: $black;
 .Vue-Toastification__toast--info {
   background-color: $black-soft;
   color: $white;
-	min-height: 40px;
-	padding: 14px;
-	min-width: 197px;
+  min-height: 40px;
+  padding: 14px;
+  min-width: 197px;
 }

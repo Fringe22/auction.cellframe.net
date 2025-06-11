@@ -9,13 +9,12 @@ const modals = {
   success: defineAsyncComponent( () => import( '@/components/modals/SuccessModal.vue' ) ),
   error: defineAsyncComponent( () => import( '@/components/modals/ErrorModal.vue' ) ),
   select_wallet: defineAsyncComponent( () => import( '@/components/modals/SelectWalletModal.vue' ) ),
-  bid: defineAsyncComponent( () => import( '@/components/modals/BidModal.vue' ) ),
+  bid: defineAsyncComponent( () => import( '@/components/modals/BidModal.vue' ) )
 }
 
 const closeModal = ( key: string ) => {
   useCloseModal( key )
 }
-
 </script>
 
 <template>
@@ -28,13 +27,16 @@ const closeModal = ( key: string ) => {
       <div class="bg" />
       <DefaultHeader />
       <Teleport to="body">
-        <transition name="modal" tag="div">
+        <transition
+          name="modal"
+          tag="div"
+        >
           <component
             :is="modals[activeTab as keyof typeof modals]"
             :key="activeTab"
             :show="isShowModal"
             :data="data"
-            @close="closeModal( activeTab )"
+            @close="closeModal(activeTab)"
           />
         </transition>
       </Teleport>
