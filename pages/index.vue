@@ -63,7 +63,10 @@ const isLiveNow = ref( false )
 <template>
 	<div class="main-page page container">
 		<div class="main-page__inner d-flex column al-c t-c jc-с">
-			<h1 class="main-page__title h72-bold">Cellframe <span class="t-accent">Auctions</span></h1>
+			<h1 class="main-page__title h72-bold">
+				Cellframe
+				<span class="t-accent">Auctions</span>
+			</h1>
 			<div class="main-page__auction-info d-flex column jc-с al-c">
 				<p class="main-page__description h16-light">
 					Projects connect to the Cellframe Network by leasing computation slots in quantum-resistant networks for 8-96
@@ -185,8 +188,8 @@ const isLiveNow = ref( false )
 		margin-bottom: 72px;
 
 		@include phone_wide {
-				width: 100%;
-			}
+			width: 100%;
+		}
 	}
 
 	&__actions-buttons {
