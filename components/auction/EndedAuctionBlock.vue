@@ -29,6 +29,9 @@ const props = defineProps( {
 		</p>
     <div class="active-auction-block__auctions">
       <AuctionAccordion :projects="props.projects">
+				<template #winner>
+					<span class="h14-bold t-green">WINNER</span>
+			</template>
 			<template #action>
 				<span class="t-green h14">WINNER</span>
 			</template>
