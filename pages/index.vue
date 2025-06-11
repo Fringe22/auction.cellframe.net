@@ -6,8 +6,15 @@ import AuctionStructure from '~/components/auction/AuctionStructure.vue'
 import EndedAuctionBlock from '~/components/auction/EndedAuctionBlock.vue'
 import RulesCard from '~/components/rules/RulesCard.vue'
 
+import { homeStructuredData, seoConfigs, usePageSEO, useStructuredData } from '~/composables/useSEO'
 import { auctionRules } from '~/const/auctionRules'
 import type { Project } from '~/types/project'
+
+// SEO meta tags for home page
+usePageSEO( seoConfigs.home )
+
+// Structured data for improved SEO
+useStructuredData( homeStructuredData )
 
 const activeAuctionProjectList = ref<Project[]>( [
 	{

@@ -4,9 +4,10 @@
 	"type": "module",
 	"scripts": {
 		"build": "nuxt build",
-		"dev": "nuxt dev",
+		"dev": "nuxi dev --host --dotenv .env.development",
 		"generate": "nuxt generate",
 		"preview": "nuxt preview",
+		"start": "nuxt start",
 		"postinstall": "nuxt prepare",
 		"lint": "eslint --ext .js,.jsx,.ts,.tsx,.vue .",
 		"lint:fix": "eslint --fix --ext .js,.jsx,.ts,.tsx,.vue .",

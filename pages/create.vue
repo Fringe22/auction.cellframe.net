@@ -5,7 +5,11 @@ import DefaultTabs from '~/components/UI/DefaultTabs.vue'
 import DefaultTextArea from '~/components/UI/DefaultTextArea.vue'
 import { useModal } from '~/composables/useModal'
 
+import { seoConfigs, usePageSEO } from '~/composables/useSEO'
 import type { ProjectForm, ValidationErrors } from '~/types/project'
+
+// SEO meta tags for project registration page
+usePageSEO( seoConfigs.create )
 
 const STORAGE_KEY = 'cellframe-auction-project-form'
 

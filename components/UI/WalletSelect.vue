@@ -48,17 +48,37 @@ const handleTriggerClick = ( event: Event ) => {
 
 <template>
 	<SelectRoot v-model="wallet">
-		<SelectTrigger class="SelectTrigger" @click="handleTriggerClick">
+		<SelectTrigger
+			class="SelectTrigger"
+			@click="handleTriggerClick"
+		>
 			<SelectValue placeholder="Select a wallet..." />
-			<DefaultCopyButton v-if="wallet" :copy-text="getWalletAddress(wallet)" />
-			<NuxtIcon name="chevron" filled />
+			<DefaultCopyButton
+				v-if="wallet"
+				:copy-text="getWalletAddress( wallet.address )"
+			/>
+			<NuxtIcon
+				name="chevron"
+				filled
+			/>
 		</SelectTrigger>
 
 		<SelectPortal>
-			<SelectContent class="SelectContent" style="z-index: 20" :side-offset="6" :position="'popper'" :align="'center'">
+			<SelectContent
+				class="SelectContent"
+				style="z-index: 20"
+				:side-offset="6"
+				:position="'popper'"
+				:align="'center'"
+			>
 				<SelectViewport class="SelectViewport">
 					<SelectGroup>
-						<SelectItem v-for="(option, index) in wallets" :key="index" class="SelectItem" :value="option">
+						<SelectItem
+							v-for="(option, index) in wallets"
+							:key="index"
+							class="SelectItem"
+							:value="option"
+						>
 							<SelectItemText>
 								<span>{{ option.name }}</span>
 								<span>{{ option.address }}</span>
