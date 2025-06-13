@@ -56,9 +56,6 @@ async function connectWalletDashboard() {
       } )
     }
   } catch ( error: any ) {
-		setTimeout( () => {
-			useModal( { modal: 'loading' } )
-		}, 500 )
     if ( error.name !== 'CanceledError' ) {
       errorToast( 'Connection error' )
     }

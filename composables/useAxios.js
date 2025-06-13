@@ -1,11 +1,10 @@
 import axios from 'axios'
 
 export const useDashboardAxiosInstance = () => {
-  const runtimeConfig = useRuntimeConfig()
-  const dashboardBaseURL = runtimeConfig.public.NUXT_WALLET_ENGINE_URL
+  const WALLET_ENGINE_URL = 'http://127.0.0.1:8045'
 
   const dashboardInstance = axios.create( {
-    baseURL: dashboardBaseURL,
+    baseURL: WALLET_ENGINE_URL,
     headers: {},
     params: {},
   } )
