@@ -1,0 +1,7 @@
+export const endpoints = {
+  wallet: {
+		connect: '/?method=Connect',
+		wallets: '/?method=GetWallets',
+		wallet_data: '/?method=GetDataWallet'
+  }
+}

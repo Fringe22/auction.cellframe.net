@@ -1,37 +1,75 @@
 <script setup lang="ts">
 import {
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectItemText,
-  SelectPortal,
-  SelectRoot,
-  SelectTrigger,
-  SelectValue,
-  SelectViewport
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectItemText,
+	SelectPortal,
+	SelectRoot,
+	SelectTrigger,
+	SelectValue,
+	SelectViewport
 } from 'reka-ui'
 import DefaultCopyButton from '~/components/UI/DefaultCopyButton.vue'
+import { useWalletStore } from '~/store/useWalletStore'
+import type { WalletWithData } from '~/types/wallet-dashboard'
+
+const walletStore = useWalletStore()
 
 const wallet = ref()
 
-const wallets = [
-  {
-    name: 'Backbone — My wallet',
-    address: '0x9F…2Uu7',
-    balance: 0.0,
-    currency: 'CELL'
-  },
-  {
-    name: 'kelVPN — My wallet',
-    address: '0x10R…2Uu7',
-    balance: 0.0,
-    currency: 'CELL'
-  }
-]
+const flattenedWallets = computed( () => {
+  const result: Array<{
+    walletName: string
+    network: string
+    address: string
+    fullName: string
+    originalWallet: any
+    networkData: any
+  }> = []
 
-const getWalletAddress = ( walletString: string ) => {
-  console.log( 'getWalletAddress', walletString )
-  return walletString
+  walletStore.userWallets.forEach( walletItem => {
+    walletItem.walletData.forEach( networkData => {
+      result.push( {
+        walletName: walletItem.name,
+        network: networkData.network,
+        address: networkData.address,
+        fullName: `${ networkData.network }  —  ${ walletItem.name }`,
+        originalWallet: walletItem,
+        networkData
+      } )
+    } )
+  } )
+
+  return result
+} )
+
+const shortAddress = computed( () => {
+  if ( !wallet.value?.address ) {
+    return ''
+  }
+  return `${ wallet.value.address.slice( 0, 4 ) }...${ wallet.value.address.slice( -4 ) }`
+} )
+
+const selectedWalletDisplay = computed( () => {
+  if ( !wallet.value ) {
+    return ''
+  }
+  return `${ wallet.value.network } — ${ wallet.value.walletName } | ${ shortAddress.value }`
+} )
+
+interface Wallet {
+  walletName: string
+  network: string
+  address: string
+  fullName: string
+  originalWallet: WalletWithData
+  networkData: any
+}
+
+const handleWalletChange = ( value: Wallet ) => {
+  wallet.value = value
+  walletStore.setCurrentUserWallet( value.originalWallet )
 }
 
 const handleTriggerClick = ( event: Event ) => {
@@ -44,18 +82,64 @@ const handleTriggerClick = ( event: Event ) => {
     return false
   }
 }
+
+const findCurrentWalletInFlattened = () => {
+  if ( !walletStore.currentUserWallet ) {
+    return null
+  }
+
+  return flattenedWallets.value.find( item => item.originalWallet === walletStore.currentUserWallet )
+}
+
+const initializeWallet = () => {
+  const currentWallet = findCurrentWalletInFlattened()
+  if ( currentWallet ) {
+    wallet.value = currentWallet
+  }
+}
+
+watch(
+  () => walletStore.currentUserWallet,
+  () => {
+    initializeWallet()
+  },
+  { immediate: true }
+)
+
+watch(
+  flattenedWallets,
+  () => {
+    if ( walletStore.currentUserWallet && !wallet.value ) {
+      initializeWallet()
+    }
+  },
+  { immediate: true }
+)
 </script>
 
 <template>
-  <SelectRoot v-model="wallet">
+  <SelectRoot
+    :model-value="wallet"
+    @update:model-value="handleWalletChange"
+  >
     <SelectTrigger
       class="SelectTrigger"
       @click="handleTriggerClick"
     >
-      <SelectValue placeholder="Select a wallet..." />
-      <DefaultCopyButton
+      <div
         v-if="wallet"
-        :copy-text="getWalletAddress(wallet.address)"
+        class="selected-wallet"
+      >
+        {{ selectedWalletDisplay }}
+      </div>
+      <SelectValue
+        v-else
+        placeholder="Select a wallet..."
+      />
+
+      <DefaultCopyButton
+        v-if="wallet?.address"
+        :copy-text="wallet.address"
       />
       <NuxtIcon
         name="chevron"
@@ -74,14 +158,13 @@ const handleTriggerClick = ( event: Event ) => {
         <SelectViewport class="SelectViewport">
           <SelectGroup>
             <SelectItem
-              v-for="(option, index) in wallets"
-              :key="index"
+              v-for="(item, index) in flattenedWallets"
+              :key="`${item.walletName}-${item.network}-${index}`"
               class="SelectItem"
-              :value="option"
+              :value="item"
             >
               <SelectItemText>
-                <span>{{ option.name }}</span>
-                <span>{{ option.address }}</span>
+                <span>{{ item.fullName }}</span>
               </SelectItemText>
             </SelectItem>
           </SelectGroup>
@@ -112,14 +195,14 @@ const handleTriggerClick = ( event: Event ) => {
   color: $white;
 }
 
+.selected-wallet {
+  color: $white;
+  @include h14;
+}
+
 .SelectContent {
   width: 100%;
   overflow: hidden;
-  background-color: black;
-  border-radius: 6px;
-  box-shadow:
-    0px 10px 38px -10px rgba(22, 23, 24, 0.35),
-    0px 10px 20px -15px rgba(22, 23, 24, 0.2);
   z-index: 2;
 }
 
@@ -136,7 +219,7 @@ const handleTriggerClick = ( event: Event ) => {
   display: flex;
   align-items: center;
   height: 40px;
-  padding: 0 35px 0 25px;
+  padding: 10px 20px;
   position: relative;
   user-select: none;
   width: 100%;
@@ -160,10 +243,6 @@ const handleTriggerClick = ( event: Event ) => {
 .SelectItem[data-disabled] {
   color: var(--mauve-8);
   pointer-events: none;
-}
-
-.SelectItem[data-checked] {
-  background-color: red;
 }
 
 .SelectItem[data-highlighted] {

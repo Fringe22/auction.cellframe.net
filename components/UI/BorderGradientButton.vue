@@ -19,9 +19,18 @@
   cursor: pointer;
   width: 100%;
   height: 40px;
-  background-image: linear-gradient(#4d4d4d, #4d4d4d), linear-gradient(to left, #363636, #ffffff);
-  background-size: 100% 100%;
+
+  background-image:
+    linear-gradient(#363636, #363636),
+    linear-gradient(90deg, #363636 0%, #ffffff 50%, #363636 100%);
+  background-size: 100% 100%, 200% 100%;
+  background-position: 0 0, 100% 0%;
   background-repeat: no-repeat;
+  transition: background-position 350ms ease-out;
+
+  &:hover {
+    background-position: 0 0, 0 0;
+  }
 
   &:before {
     content: '';
@@ -31,10 +40,20 @@
     width: 0;
     height: 100%;
     border-radius: 5px;
-    transition: all 250ms ease-out;
+    transition: all 0.3s ease;
     transform: skewX(-45deg);
-    z-index: 0;
-    background: #4d4d4d;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  &:hover:before {
+    left: 110%;
+    width: 100%;
+  }
+
+  span {
+    position: relative;
+    z-index: 3;
   }
 }
 </style>

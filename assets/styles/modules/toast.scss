@@ -18,8 +18,9 @@ $vt-text-color-success: $black;
 }
 
 .Vue-Toastification__toast--success {
-  background-color: $black-soft;
+  background-color: $light-black;
   color: $white;
+	border: 1px solid rgba(255, 255, 255, 0.2980392157);
 }
 
 .Vue-Toastification__toast--info {

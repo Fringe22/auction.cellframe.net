@@ -1,13 +1,37 @@
-<script setup>
+<script setup lang="ts">
 const props = defineProps( {
-  show: Boolean
+  show: Boolean,
+  isCloseByBg: {
+    type: Boolean,
+    default: true
+  },
+  isCloseByEsc: {
+    type: Boolean,
+    default: false
+  }
 } )
 
-const emit = defineEmits( [ 'close' ] )
+const emit = defineEmits( [ 'close', 'closeByEsc' ] )
 
 function closeModal() {
-  emit( 'close' )
+  if ( props.isCloseByBg ) {
+    emit( 'close' )
+  }
 }
+
+function closeModalByEsc() {
+  if ( props.isCloseByEsc ) {
+		emit( 'closeByEsc' )
+  }
+}
+
+const modal = ref<HTMLElement | null>( null )
+
+nextTick( () => {
+  setTimeout( () => {
+    modal.value?.focus()
+  }, 500 )
+} )
 </script>
 
 <template>
@@ -17,6 +41,7 @@ function closeModal() {
       ref="modal"
       class="notification-modal"
       tabindex="0"
+      @keyup.esc="closeModalByEsc"
     >
       <div
         class="notification-modal__overlay"

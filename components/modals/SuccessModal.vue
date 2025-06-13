@@ -1,9 +1,18 @@
 <script setup lang="ts">
 import NotificationModalWrapper from './NotificationModalWrapper.vue'
+
+const emit = defineEmits( [ 'close' ] )
+
+function closeModal() {
+  emit( 'close' )
+}
 </script>
 
 <template>
-  <NotificationModalWrapper>
+  <NotificationModalWrapper
+    @close="closeModal"
+    @close-by-esc="closeModal"
+  >
     <template #title> Project Under Approval Process </template>
     <template #body>
       <img

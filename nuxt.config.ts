@@ -1,14 +1,13 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig( {
   compatibilityDate: '2025-05-15',
-	build: {
-		transpile: [ 'vue-toastification' ]
-	},
+    build: {
+        transpile: [ 'vue-toastification' ]
+    },
   devtools: { enabled: true },
   runtimeConfig: {
     public: {
-      NUXT_API_BASE_URL: process.env.NUXT_API_BASE_URL,
-      NUXT_API_BASE_WS: process.env.NUXT_API_BASE_WS,
+			NUXT_WALLET_ENGINE_URL: process.env.NUXT_WALLET_ENGINE_URL,
     },
   },
 
@@ -67,26 +66,27 @@ export default defineNuxtConfig( {
 
   css: [ '~/assets/styles/main.scss' ],
 
-	plugins: [
-		{ src: '~/plugins/toast.js', mode: 'client' }
+    plugins: [
+        { src: '~/plugins/toast.js', mode: 'client' }
+    ],
+
+  modules: [ [
+    '@nuxtjs/eslint-module',
+    {
+      lintOnStart: true,
+      emitWarning: true,
+      emitError: true,
+      failOnError: true,
+      failOnWarning: false,
+    }
+
+  ],
+		'nuxt-icons',
+		'reka-ui/nuxt',
+		'@pinia/nuxt'
 	],
 
-  modules: [
-    [
-      '@nuxtjs/eslint-module',
-      {
-        lintOnStart: true,
-        emitWarning: true,
-        emitError: true,
-        failOnError: true,
-      }
-
-    ],
-    'nuxt-icons',
-    'reka-ui/nuxt'
-  ],
-
   typescript: {
-    // typeCheck: true,
+    typeCheck: true
   },
 } )

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from 'reka-ui'
+import { copyToast } from '~/utils/toast'
 
 interface WalletItemProps {
   walletName: string
@@ -11,6 +12,8 @@ interface WalletItemProps {
 const props = withDefaults( defineProps<WalletItemProps>(), {
   currency: 'CELL'
 } )
+
+const emit = defineEmits( [ 'click' ] )
 
 const isCopying = ref( false )
 
@@ -38,7 +41,9 @@ const copyToClipboard = async () => {
   try {
     isCopying.value = true
     await navigator.clipboard.writeText( props.address )
-    await new Promise( resolve => setTimeout( resolve, 300 ) )
+    copyToast( 'Copied to clipboard', {
+      timeout: 1200
+    } )
   } catch ( error ) {
     console.error( 'Error copying to clipboard:', error )
   } finally {
@@ -48,7 +53,10 @@ const copyToClipboard = async () => {
 </script>
 
 <template>
-  <div class="wallet-item">
+  <div
+    class="wallet-item"
+    @click="emit( 'click' )"
+  >
     <div class="wallet-name d-flex column al-start">
       <span class="h16-semi-bold">{{ walletName }}</span>
       <TooltipProvider :delay-duration="100">
@@ -57,7 +65,7 @@ const copyToClipboard = async () => {
             <button
               class="wallet-address h16-light t-gray"
               :disabled="isCopying"
-              @click="copyToClipboard"
+              @click.stop.prevent="copyToClipboard"
             >
               {{ shortenedAddress }}
             </button>
@@ -65,7 +73,6 @@ const copyToClipboard = async () => {
           <TooltipPortal>
             <TooltipContent
               side="top"
-              align="center"
               class="tooltip-content"
               style="z-index: 9999"
             >
