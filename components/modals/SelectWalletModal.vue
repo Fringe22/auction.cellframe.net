@@ -1,8 +1,14 @@
 <script setup lang="ts">
 import WalletItem from '~/components/UI/WalletItem.vue'
-import type { WalletWithData } from '~/types/wallet-dashboard'
 import { useCloseModal } from '~/composables/useModal'
 import { useWalletStore } from '~/store/useWalletStore'
+import type { WalletWithData } from '~/types/wallet-dashboard'
+
+const props = defineProps( {
+  show: Boolean
+} )
+
+const emit = defineEmits( [ 'close' ] )
 
 const walletStore = useWalletStore()
 
@@ -31,12 +37,6 @@ const flattenedWallets = computed( () => {
 
   return result
 } )
-
-const props = defineProps( {
-  show: Boolean
-} )
-
-const emit = defineEmits( [ 'close' ] )
 
 function closeModal() {
   emit( 'close' )

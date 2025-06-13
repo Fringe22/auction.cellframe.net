@@ -77,6 +77,7 @@ export default defineNuxtConfig( {
       emitWarning: true,
       emitError: true,
       failOnError: true,
+      failOnWarning: false,
     }
 
   ],
@@ -86,6 +87,6 @@ export default defineNuxtConfig( {
 	],
 
   typescript: {
-    // typeCheck: true,
+    typeCheck: true
   },
 } )

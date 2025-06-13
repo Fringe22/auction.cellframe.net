@@ -25,7 +25,7 @@ function closeModalByEsc() {
   }
 }
 
-const modal = ref( null )
+const modal = ref<HTMLElement | null>( null )
 
 nextTick( () => {
   setTimeout( () => {
