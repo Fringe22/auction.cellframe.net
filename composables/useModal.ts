@@ -76,7 +76,7 @@ export function useCloseModal( key?: string ): void {
   toggleNoScroll( false )
 }
 
-export function confirmAction( value: boolean ): void {
+export function confirmAction( value?: any ): void {
   if ( data.value.callback && typeof data.value.callback === 'function' ) {
     data.value.callback( value )
   }

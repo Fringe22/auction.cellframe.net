@@ -50,10 +50,7 @@ const handlePointerDown = event => {
     @pointerdown.stop.prevent="handlePointerDown"
     @touchstart.stop.prevent
   >
-    <NuxtIcon
-      name="copy"
-      filled
-    />
+    <NuxtIcon name="copy" />
   </button>
 </template>
 
@@ -62,7 +59,7 @@ const handlePointerDown = event => {
   transition: all ease-out 0.2s;
 
   &:hover {
-    color: $primary;
+    color: $primary-light-action;
   }
 }
 </style>

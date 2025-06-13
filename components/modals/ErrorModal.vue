@@ -1,10 +1,32 @@
 <script setup lang="ts">
 import NotificationModalWrapper from './NotificationModalWrapper.vue'
+
+const props = defineProps( {
+	show: Boolean,
+  data: {
+    type: Object,
+    default: () => ( {
+      title: 'Something went wrong',
+      message: 'Please check back later or try again.'
+    } )
+  }
+} )
+
+const emit = defineEmits( [ 'close' ] )
+
+function closeModal() {
+  emit( 'close' )
+}
 </script>
 
 <template>
-  <NotificationModalWrapper>
-    <template #title> Something went wrong </template>
+  <NotificationModalWrapper
+    :show="props.show"
+    :is-close-by-esc="true"
+    @close="closeModal"
+    @close-by-esc="closeModal"
+  >
+    <template #title>{{ props.data.title }}</template>
     <template #body>
       <img
         src="/public/error.svg"
@@ -12,7 +34,7 @@ import NotificationModalWrapper from './NotificationModalWrapper.vue'
         class="notification-modal__icon"
       >
     </template>
-    <template #footer> Please check back later or try again. </template>
+    <template #footer> {{ props.data.message }} </template>
   </NotificationModalWrapper>
 </template>
 

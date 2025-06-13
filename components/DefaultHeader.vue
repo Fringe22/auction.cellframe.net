@@ -2,9 +2,16 @@
 import BorderGradientButton from '~/components/UI/BorderGradientButton.vue'
 import DefaultButton from '~/components/UI/DefaultButton.vue'
 import WalletSelect from '~/components/UI/WalletSelect.vue'
-import { useModal, toggleNoScroll } from '~/composables/useModal'
+
+import { toggleNoScroll, useModal } from '~/composables/useModal'
+import { useWalletStore } from '~/store/useWalletStore'
+import { successToast } from '~/utils/toast'
+
+const walletStore = useWalletStore()
 
 const isShowMobileSideBar = ref( false )
+
+const emit = defineEmits( [ 'connectWallet' ] )
 
 function toggleMobileSideBar() {
   isShowMobileSideBar.value = !isShowMobileSideBar.value
@@ -15,8 +22,13 @@ function openModal() {
   useModal( { modal: 'check_status' } )
 }
 
-function openSelectWalletModal() {
-  useModal( { modal: 'select_wallet' } )
+function connectWallet() {
+  emit( 'connectWallet' )
+}
+
+function disconnectWallet() {
+  walletStore.clearWalletId()
+  successToast( 'Wallet disconnected successfully' )
 }
 </script>
 
@@ -30,19 +42,32 @@ function openSelectWalletModal() {
           class="header__logo"
         >
       </NuxtLink>
-      <div class="header__nav d-flex al-c jc-c h-100">
-        <div class="header__balance d-flex al-c jc-с h14-medium">0.00 $CELL</div>
-        <div class="header__wallet">
-          <WalletSelect />
+      <div class="header__nav">
+        <div
+          v-if="walletStore.getWalletId"
+          class="header-nav-inner d-flex al-c jc-c h-100"
+        >
+          <div class="header__balance d-flex al-c jc-с h14-medium">0.00 $CELL</div>
+          <div class="header__wallet">
+            <WalletSelect />
+          </div>
         </div>
       </div>
       <div class="header__actions al-c">
         <BorderGradientButton @click="openModal"> Check status </BorderGradientButton>
         <DefaultButton
+          v-if="!walletStore.getWalletId"
           size="xs"
-          @click="openSelectWalletModal"
+          @click="connectWallet"
         >
           Connect Wallet
+        </DefaultButton>
+        <DefaultButton
+          v-else
+          size="xs"
+          @click="disconnectWallet"
+        >
+          Disconnect Wallet
         </DefaultButton>
       </div>
       <div class="header__actions-buttons--mobile d-flex jc-e">
@@ -109,8 +134,6 @@ function openSelectWalletModal() {
   }
 
   &__nav {
-    gap: 16px;
-
     @include laptopsmall {
       position: absolute;
       top: 56px;
@@ -120,6 +143,10 @@ function openSelectWalletModal() {
     @include phone_wide {
       display: none;
     }
+  }
+
+  &-nav-inner {
+    gap: 16px;
   }
 
   &__balance {

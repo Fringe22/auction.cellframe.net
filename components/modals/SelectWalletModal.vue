@@ -1,5 +1,36 @@
-<script setup>
+<script setup lang="ts">
 import WalletItem from '~/components/UI/WalletItem.vue'
+import type { WalletWithData } from '~/types/wallet-dashboard'
+import { useCloseModal } from '~/composables/useModal'
+import { useWalletStore } from '~/store/useWalletStore'
+
+const walletStore = useWalletStore()
+
+const flattenedWallets = computed( () => {
+  const result: Array<{
+    walletName: string
+    network: string
+    address: string
+    fullName: string
+    originalWallet: any
+    networkData: any
+  }> = []
+
+  walletStore.userWallets.forEach( walletItem => {
+    walletItem.walletData.forEach( networkData => {
+      result.push( {
+        walletName: walletItem.name,
+        network: networkData.network,
+        address: networkData.address,
+        fullName: `${ networkData.network }  —  ${ walletItem.name }`,
+        originalWallet: walletItem,
+        networkData
+      } )
+    } )
+  } )
+
+  return result
+} )
 
 const props = defineProps( {
   show: Boolean
@@ -11,13 +42,27 @@ function closeModal() {
   emit( 'close' )
 }
 
-const modal = ref( null )
+const modal = ref<HTMLElement | null>( null )
 
 nextTick( () => {
   setTimeout( () => {
-    modal.value.focus()
+    modal.value?.focus()
   }, 500 )
 } )
+
+interface Wallet {
+  walletName: string
+  network: string
+  address: string
+  fullName: string
+  originalWallet: WalletWithData
+  networkData: any
+}
+
+const handleWalletClick = ( wallet: Wallet ) => {
+  walletStore.setCurrentUserWallet( wallet.originalWallet )
+	useCloseModal( 'selected-wallet' )
+}
 </script>
 
 <template>
@@ -52,12 +97,13 @@ nextTick( () => {
 
           <div class="check-status-modal__content d-flex column">
             <WalletItem
-              v-for="(wallet, index) in 14"
+              v-for="( wallet, index ) in flattenedWallets"
               :key="index"
-              wallet-name="Wallet name first"
-              address="Rj7JKxMNO9qRKVfGHI2PQRSTUVWXYZabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXJu4"
+              :wallet-name="wallet.walletName"
+              :address="wallet.address"
               :balance="10221.56"
               currency="CELL"
+              @click="handleWalletClick( wallet )"
             />
           </div>
         </div>
