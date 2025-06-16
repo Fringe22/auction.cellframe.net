@@ -22,7 +22,7 @@ export const connectDashboard = async ( options: ConnectDashboardOptions = {} ) 
   try {
     const response = await dashboardInstance().get( endpoints.wallet.connect, {
       signal: controller.signal,
-      timeout
+      timeout,
     } )
 
     clearTimeout( timeoutId )
@@ -46,13 +46,13 @@ export const createDashboardAbortController = () => {
     controller,
     abort: ( reason?: string ) => {
       controller.abort( reason || 'Request was aborted by user' )
-    }
+    },
   }
 }
 
 export const fetchDashboardWallets = async ( id: string ): Promise<WalletDashboardWallets> => {
   const response = await dashboardInstance().get( endpoints.wallet.wallets, {
-    params: { id }
+    params: { id },
   } )
   return response.data
 }
@@ -61,8 +61,8 @@ export const fetchWalletData = async ( id: string, walletName: string ) => {
   const response = await dashboardInstance().get( endpoints.wallet.wallet_data, {
     params: {
       id,
-      walletName
-    }
+      walletName,
+    },
   } )
   return response.data
 }

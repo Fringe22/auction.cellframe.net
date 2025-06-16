@@ -23,13 +23,22 @@ export interface WalletDashboardWallets {
   status: string
 }
 
+// TOKEN
+export interface Token {
+  availableCoins: string
+  availableDatoshi: string
+  balance: string
+  datoshi: string
+  tokenName: string
+}
+
 // WALLET DATA
 export interface WalletData {
-	address: string
-	network: string
-	tokens: []
+  address: string
+  network: string
+  tokens: Token[]
 }
 
 export interface WalletWithData extends WalletDashboardWallet {
-	walletData: WalletData[]
+  walletData: WalletData[]
 }

@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import {
-	SelectContent,
-	SelectGroup,
-	SelectItem,
-	SelectItemText,
-	SelectPortal,
-	SelectRoot,
-	SelectTrigger,
-	SelectValue,
-	SelectViewport
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectItemText,
+  SelectPortal,
+  SelectRoot,
+  SelectTrigger,
+  SelectValue,
+  SelectViewport,
 } from 'reka-ui'
 import DefaultCopyButton from '~/components/UI/DefaultCopyButton.vue'
 import { useWalletStore } from '~/store/useWalletStore'
@@ -36,7 +36,7 @@ const flattenedWallets = computed( () => {
         address: networkData.address,
         fullName: `${ networkData.network }  —  ${ walletItem.name }`,
         originalWallet: walletItem,
-        networkData
+        networkData,
       } )
     } )
   } )
@@ -103,7 +103,7 @@ watch(
   () => {
     initializeWallet()
   },
-  { immediate: true }
+  { immediate: true },
 )
 
 watch(
@@ -113,7 +113,7 @@ watch(
       initializeWallet()
     }
   },
-  { immediate: true }
+  { immediate: true },
 )
 </script>
 

@@ -20,16 +20,20 @@
   width: 100%;
   height: 40px;
 
-  background-image:
-    linear-gradient(#363636, #363636),
-    linear-gradient(90deg, #363636 0%, #ffffff 50%, #363636 100%);
-  background-size: 100% 100%, 200% 100%;
-  background-position: 0 0, 100% 0%;
+  background-image: linear-gradient(#363636, #363636), linear-gradient(90deg, #363636 0%, #ffffff 50%, #363636 100%);
+  background-size:
+    100% 100%,
+    200% 100%;
+  background-position:
+    0 0,
+    100% 0%;
   background-repeat: no-repeat;
   transition: background-position 350ms ease-out;
 
   &:hover {
-    background-position: 0 0, 0 0;
+    background-position:
+      0 0,
+      0 0;
   }
 
   &:before {

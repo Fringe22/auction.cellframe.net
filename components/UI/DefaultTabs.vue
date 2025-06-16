@@ -2,12 +2,12 @@
 const props = defineProps( {
   tabs: {
     type: Array,
-    required: true
+    required: true,
   },
   modelValue: {
     type: Number,
-    default: 0
-  }
+    default: 0,
+  },
 } )
 
 const emit = defineEmits( [ 'update:modelValue' ] )
@@ -17,7 +17,7 @@ watch(
   () => props.modelValue,
   val => {
     selectedIndex.value = val
-  }
+  },
 )
 
 function selectTab( index: number ) {

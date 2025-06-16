@@ -33,7 +33,7 @@ const activeAuctionProjectList = ref<Project[]>( [
     token_name: 'KelVPN',
     max_supply: 0,
     score_per_token: 1,
-    url: 'https://kelvpn.com/'
+    url: 'https://kelvpn.com/',
   },
   {
     id: 1,
@@ -51,8 +51,8 @@ const activeAuctionProjectList = ref<Project[]>( [
     token_name: 'Parachain',
     max_supply: 0,
     score_per_token: 1,
-    url: 'https://Parachain.com/'
-  }
+    url: 'https://Parachain.com/',
+  },
 ] )
 
 function toInvestBlock() {
@@ -72,7 +72,9 @@ const isLiveNow = ref( false )
     <div class="main-page__inner d-flex column al-c t-c jc-с">
       <h1 class="main-page__title h72-bold">
         Cellframe
-        <span class="t-accent">Auctions</span>
+        <span class="t-accent">
+          Auctions
+        </span>
       </h1>
       <div class="main-page__auction-info d-flex column jc-с al-c">
         <p class="main-page__description h16-light">
@@ -93,7 +95,9 @@ const isLiveNow = ref( false )
           <div class="main-page__auction-status main-page__auction-status--timer">
             <CountdownTimer :target-date="countDownDate" />
           </div>
-          <p class="h16-light t-accent">Time to next auction</p>
+          <p class="h16-light t-accent">
+            Time to next auction
+          </p>
         </div>
         <div class="main-page__actions-buttons d-flex jc-sb">
           <NuxtLink
@@ -121,7 +125,9 @@ const isLiveNow = ref( false )
       </div>
       <div class="main-page__rules-block">
         <div class="main-page__rules-block-title h42-bold">
-          Rules of <span class="t-accent">Cellframe Auction</span>
+          Rules of <span class="t-accent">
+            Cellframe Auction
+          </span>
         </div>
         <div class="main-page__rules-block-cards">
           <RulesCard
@@ -134,7 +140,9 @@ const isLiveNow = ref( false )
       <div class="main-page__structure-block">
         <div class="main-page__structure-block-title h42-bold">
           Auctions
-          <span class="t-accent">structure</span>
+          <span class="t-accent">
+            structure
+          </span>
         </div>
         <div class="main-page__structure-block-rules w-100">
           <AuctionStructure />

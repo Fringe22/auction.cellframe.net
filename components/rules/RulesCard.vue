@@ -2,14 +2,16 @@
 const props = defineProps( {
   card: {
     type: Object,
-    default: () => ( {} )
-  }
+    default: () => ( {} ),
+  },
 } )
 </script>
 
 <template>
   <div class="rules-card t-s">
-    <div class="rules-card__number h20-semi-bold">{{ props.card.number }}</div>
+    <div class="rules-card__number h20-semi-bold">
+      {{ props.card.number }}
+    </div>
     <div class="rules-card__description t-gray h14">
       {{ props.card.text }}
     </div>

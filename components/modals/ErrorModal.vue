@@ -2,14 +2,14 @@
 import NotificationModalWrapper from './NotificationModalWrapper.vue'
 
 const props = defineProps( {
-	show: Boolean,
+  show: Boolean,
   data: {
     type: Object,
     default: () => ( {
       title: 'Something went wrong',
-      message: 'Please check back later or try again.'
-    } )
-  }
+      message: 'Please check back later or try again.',
+    } ),
+  },
 } )
 
 const emit = defineEmits( [ 'close' ] )
@@ -26,7 +26,9 @@ function closeModal() {
     @close="closeModal"
     @close-by-esc="closeModal"
   >
-    <template #title>{{ props.data.title }}</template>
+    <template #title>
+      {{ props.data.title }}
+    </template>
     <template #body>
       <img
         src="/public/error.svg"
@@ -34,7 +36,9 @@ function closeModal() {
         class="notification-modal__icon"
       >
     </template>
-    <template #footer> {{ props.data.message }} </template>
+    <template #footer>
+      {{ props.data.message }}
+    </template>
   </NotificationModalWrapper>
 </template>
 

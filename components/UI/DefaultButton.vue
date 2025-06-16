@@ -4,36 +4,36 @@ import DefaultSpinner from './DefaultSpinner.vue'
 const props = defineProps( {
   isDisabled: {
     type: Boolean,
-    default: false
+    default: false,
   },
   isSecondary: {
     type: Boolean,
-    default: false
+    default: false,
   },
   isLoading: {
     type: Boolean,
-    default: false
+    default: false,
   },
   loaderSize: {
     type: String,
     default: 's',
-    validator: ( value: string ) => [ 's', 'm', 'l' ].includes( value )
+    validator: ( value: string ) => [ 's', 'm', 'l' ].includes( value ),
   },
   size: {
     type: String,
     default: 'm',
-    validator: ( value: string ) => [ 'xs', 's', 'm', 'l' ].includes( value )
+    validator: ( value: string ) => [ 'xs', 's', 'm', 'l' ].includes( value ),
   },
   color: {
     type: String,
     default: 'primary',
-    validator: ( value: string ) => [ 'secondary', 'primary' ].includes( value )
+    validator: ( value: string ) => [ 'secondary', 'primary' ].includes( value ),
   },
   theme: {
     type: String,
     default: 'rounded',
-    validator: ( value: string ) => [ 'rounded', 'primary' ].includes( value )
-  }
+    validator: ( value: string ) => [ 'rounded', 'primary' ].includes( value ),
+  },
 } )
 
 const emit = defineEmits( [ 'click' ] )
@@ -47,7 +47,7 @@ const emit = defineEmits( [ 'click' ] )
     :class="[
       `default-button__color--${props.color}`,
       `default-button__theme--${props.theme}`,
-      `default-button__size--${props.size}`
+      `default-button__size--${props.size}`,
     ]"
     :disabled="props.isDisabled"
     @click="emit('click', $event)"

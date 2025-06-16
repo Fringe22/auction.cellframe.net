@@ -2,8 +2,8 @@
 const props = defineProps( {
   size: {
     type: String,
-    default: 's'
-  }
+    default: 's',
+  },
 } )
 </script>
 

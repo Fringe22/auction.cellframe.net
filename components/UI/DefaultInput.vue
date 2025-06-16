@@ -2,43 +2,43 @@
 const props = defineProps( {
   theme: {
     type: String,
-    default: 'default'
+    default: 'default',
   },
   label: {
     type: String,
-    required: true
+    required: true,
   },
   id: {
     type: String,
-    required: true
+    required: true,
   },
   type: {
     type: String,
-    default: 'text'
+    default: 'text',
   },
   placeholder: {
     type: Boolean,
-    default: true
+    default: true,
   },
   maxlength: {
     type: [ Number, String ],
-    default: null
+    default: null,
   },
   error: {
     type: String,
-    default: ''
-  }
+    default: '',
+  },
 } )
 
 const model = defineModel( {
   type: [ String, Number ],
-  default: ''
+  default: '',
 } )
 
 const inputElement = ref( null )
 
 defineExpose( {
-  inputElement
+  inputElement,
 } )
 </script>
 
@@ -49,7 +49,7 @@ defineExpose( {
       :class="{
         'input-wrapper--error': error,
         'input-wrapper--theme-default': theme === 'default',
-        'input-wrapper--theme-dark': theme === 'dark'
+        'input-wrapper--theme-dark': theme === 'dark',
       }"
     >
       <input
@@ -60,7 +60,9 @@ defineExpose( {
         :placeholder="props.placeholder ? ' ' : undefined"
         :maxlength="props.maxlength"
       >
-      <label :for="id">{{ props.label }}</label>
+      <label :for="id">
+        {{ props.label }}
+      </label>
     </div>
     <div
       v-if="error"

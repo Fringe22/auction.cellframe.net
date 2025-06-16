@@ -10,13 +10,13 @@
     <div class="dot-spinner__dot" />
     <div class="dot-spinner__dot" />
     <div class="dot-spinner__dot" />
-</div>
+  </div>
 </template>
 
 <style scoped lang="scss">
 .dot-spinner {
   --uib-size: 2.8rem;
-  --uib-speed: .9s;
+  --uib-speed: 0.9s;
   --uib-color: #b3a3ff;
   position: relative;
   display: flex;

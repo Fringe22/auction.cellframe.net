@@ -10,7 +10,7 @@ import {
   TooltipPortal,
   TooltipProvider,
   TooltipRoot,
-  TooltipTrigger
+  TooltipTrigger,
 } from 'reka-ui'
 import type { Project } from '~/types/project'
 
@@ -22,16 +22,30 @@ const props = defineProps<{
 <template>
   <div class="accordion">
     <div class="accordion__accordion-table-header">
-      <div class="accordion__header-cell h12 t-gray">Project name</div>
-      <div class="accordion__header-cell h12 t-gray">Total Score</div>
-      <div class="accordion__header-cell h12 t-gray">Last score</div>
-      <div class="accordion__header-cell h12 t-gray">Range</div>
-      <div class="accordion__header-cell h12 t-gray">Bidder</div>
-      <div class="accordion__header-cell h12 t-gray">Crowdloan</div>
+      <div class="accordion__header-cell h12 t-gray">
+        Project name
+      </div>
+      <div class="accordion__header-cell h12 t-gray">
+        Total Score
+      </div>
+      <div class="accordion__header-cell h12 t-gray">
+        Last score
+      </div>
+      <div class="accordion__header-cell h12 t-gray">
+        Range
+      </div>
+      <div class="accordion__header-cell h12 t-gray">
+        Bidder
+      </div>
+      <div class="accordion__header-cell h12 t-gray">
+        Crowdloan
+      </div>
       <div class="accordion__header-cell h12 t-gray" />
     </div>
     <div class="accordion__accordion-table-header accordion__accordion-table-header--mobile h14">
-      <div class="accordion__header-cell">Auction participants</div>
+      <div class="accordion__header-cell">
+        Auction participants
+      </div>
     </div>
 
     <AccordionRoot
@@ -53,7 +67,9 @@ const props = defineProps<{
                 <slot name="winner" />
               </div>
               <div class="accordion__project-name accordion__cell d-flex al-c">
-                <span class="mobile-visible">Project name</span>
+                <span class="mobile-visible">
+                  Project name
+                </span>
                 <div class="accordion__project d-flex al-c">
                   <NuxtIcon
                     name="kelvpn"
@@ -64,19 +80,27 @@ const props = defineProps<{
                 </div>
               </div>
               <div class="accordion__total-score accordion__cell d-flex al-c">
-                <span class="mobile-visible">Total Score</span>
+                <span class="mobile-visible">
+                  Total Score
+                </span>
                 <span>{{ item.total_score }}</span>
               </div>
               <div class="accordion__last-score accordion__cell">
-                <span class="mobile-visible">Last score</span>
+                <span class="mobile-visible">
+                  Last score
+                </span>
                 <span>{{ item.last_score }}</span>
               </div>
               <div class="accordion__range accordion__cell">
-                <span class="mobile-visible">Range</span>
+                <span class="mobile-visible">
+                  Range
+                </span>
                 <span>{{ item.range }}</span>
               </div>
               <div class="accordion__bidder accordion__cell">
-                <span class="mobile-visible">Bidder</span>
+                <span class="mobile-visible">
+                  Bidder
+                </span>
                 <ClientOnly>
                   <TooltipProvider :delay-duration="100">
                     <TooltipRoot>
@@ -101,7 +125,9 @@ const props = defineProps<{
                 </ClientOnly>
               </div>
               <div class="accordion__crowdloan accordion__cell">
-                <span class="mobile-visible">Crowdloan</span>
+                <span class="mobile-visible">
+                  Crowdloan
+                </span>
                 <span>{{ item.crowdloan ? 'Yes' : 'No' }}</span>
               </div>
 
@@ -117,7 +143,9 @@ const props = defineProps<{
                   <ul class="d-flex column al-start h14">
                     <li class="accordion__description-item d-flex al-start jc-s w-100">
                       <span>{{ item.name }}</span>
-                      <span class="word-break-all">@0x0DAc84a18e5063213cfc4400de2aA0ba6D1EBf73</span>
+                      <span class="word-break-all">
+                        @0x0DAc84a18e5063213cfc4400de2aA0ba6D1EBf73
+                      </span>
                     </li>
                     <li class="accordion__description-item d-flex al-start jc-s w-100">
                       <span>Token Name:</span>
@@ -138,8 +166,12 @@ const props = defineProps<{
                   </ul>
                 </div>
                 <div class="accordion__description-column d-flex column al-start">
-                  <div class="accordion__description-title t-s h14-medium">Description:</div>
-                  <div class="t-s h14">{{ item.description }}</div>
+                  <div class="accordion__description-title t-s h14-medium">
+                    Description:
+                  </div>
+                  <div class="t-s h14">
+                    {{ item.description }}
+                  </div>
                 </div>
               </div>
             </div>

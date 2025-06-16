@@ -35,6 +35,6 @@ export const useWalletStore = defineStore( 'wallet', {
   },
 
   getters: {
-    getWalletId: ( state ) => state.walletId
+    getWalletId: state => state.walletId
   }
 } )

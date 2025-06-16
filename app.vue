@@ -22,7 +22,7 @@ const modals = {
   error: defineAsyncComponent( () => import( '@/components/modals/ErrorModal.vue' ) ),
   select_wallet: defineAsyncComponent( () => import( '@/components/modals/SelectWalletModal.vue' ) ),
   bid: defineAsyncComponent( () => import( '@/components/modals/BidModal.vue' ) ),
-  loading: defineAsyncComponent( () => import( '@/components/modals/GlobalLoadingModal.vue' ) )
+  loading: defineAsyncComponent( () => import( '@/components/modals/GlobalLoadingModal.vue' ) ),
 }
 
 const closeModal = ( key: string ) => {
@@ -30,34 +30,38 @@ const closeModal = ( key: string ) => {
 }
 
 async function connectWalletDashboard() {
+  const CONNECT_TIMEOUT = 60000
   try {
     useModal( {
       modal: 'loading',
       data: {
         title: 'Connecting to Cellframe Wallet',
         loadingMessage: 'Please proceed to the Cellframe Wallet and confirm the connection',
-        callback: cancelWalletConnection
-      }
+        callback: cancelWalletConnection,
+      },
     } )
-    const wallet: WalletDashboardConnect = await connect( 60000 )
+    const wallet: WalletDashboardConnect = await connect( CONNECT_TIMEOUT )
     if ( wallet.status === RequestStatus.OK ) {
       walletStore.setWalletId( wallet.data.id )
       await fetchWallets()
       successToast( 'Wallet connected successfully' )
-      useCloseModal( 'loading' )
     } else if ( wallet.status === RequestStatus.ERROR ) {
       useCloseModal( 'loading' )
       useModal( {
         modal: 'error',
         data: {
           title: 'Connection error',
-          message: wallet.errorMsg || 'Failed to connect to the wallet'
-        }
+          message: wallet.errorMsg || 'Failed to connect to the wallet',
+        },
       } )
     }
   } catch ( error: any ) {
     if ( error.name !== 'CanceledError' ) {
       errorToast( 'Connection error' )
+
+      setTimeout( () => {
+        useCloseModal( 'loading' )
+      }, 500 )
     }
   }
 }
@@ -71,10 +75,11 @@ async function fetchWallets() {
   try {
     const walletsWithData = await fetchWalletsWithData( walletStore.getWalletId || '' )
     walletStore.setUserWallets( walletsWithData as unknown as WalletWithData[] )
-		if ( walletsWithData.length ) {
-			useModal( { modal: 'select_wallet' } )
-		}
+    if ( walletsWithData.length ) {
+      useModal( { modal: 'select_wallet' } )
+    }
   } catch ( error ) {
+    console.error( error )
     walletStore.setUserWallets( [] )
   }
 }

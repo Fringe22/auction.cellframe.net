@@ -6,8 +6,8 @@ import { confirmAction } from '~/composables/useModal'
 const props = defineProps( {
   data: {
     type: Object,
-    default: () => ( {} )
-  }
+    default: () => ( {} ),
+  },
 } )
 
 function closeModalByEsc() {
@@ -22,8 +22,8 @@ function closeModalByEsc() {
     @close-by-esc="closeModalByEsc"
   >
     <template #title>
-			{{ props.data.title }}
-		</template>
+      {{ props.data.title }}
+    </template>
     <template #body>
       <AppLoader />
     </template>

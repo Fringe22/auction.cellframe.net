@@ -1,6 +1,16 @@
 <script setup lang="ts">
 import NotificationModalWrapper from './NotificationModalWrapper.vue'
 
+const props = defineProps( {
+  data: {
+    type: Object,
+    default: () => ( {
+      title: 'Success',
+      message: '',
+    } ),
+  },
+} )
+
 const emit = defineEmits( [ 'close' ] )
 
 function closeModal() {
@@ -13,7 +23,9 @@ function closeModal() {
     @close="closeModal"
     @close-by-esc="closeModal"
   >
-    <template #title> Project Under Approval Process </template>
+    <template #title>
+      {{ props.data.title }}
+    </template>
     <template #body>
       <img
         src="/public/success.svg"
@@ -22,8 +34,7 @@ function closeModal() {
       >
     </template>
     <template #footer>
-      You will receive approximately 100 airdrop tokens if your bid is successful. If your bid does not win, the full
-      amount you locked will be promptly returned to your wallet.
+      {{ props.data.message }}
     </template>
   </NotificationModalWrapper>
 </template>

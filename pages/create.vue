@@ -14,7 +14,7 @@ usePageSEO( seoConfigs.create )
 const STORAGE_KEY = 'cellframe-auction-project-form'
 
 const loadFromStorage = (): Partial<ProjectForm> => {
-  if ( process.client ) {
+  if ( import.meta.client ) {
     try {
       const stored = localStorage.getItem( STORAGE_KEY )
       return stored ? JSON.parse( stored ) : {}
@@ -27,7 +27,7 @@ const loadFromStorage = (): Partial<ProjectForm> => {
 }
 
 const saveToStorage = ( data: ProjectForm ) => {
-  if ( process.client ) {
+  if ( import.meta.client ) {
     try {
       localStorage.setItem( STORAGE_KEY, JSON.stringify( data ) )
     } catch ( error ) {
@@ -56,7 +56,7 @@ const form = reactive<ProjectForm>( {
   description: storedData.description || '',
   email: storedData.email || '',
   airdropAmount: storedData.airdropAmount || '',
-  type: storedData.type || 0
+  type: storedData.type || 0,
 } )
 
 if ( storedData.type !== undefined ) {
@@ -94,9 +94,7 @@ const descriptionMinLength = 5
 const descriptionMaxLength = 500
 
 const validateForm = (): boolean => {
-  for ( const key in errors ) {
-    delete errors[ key as keyof ValidationErrors ]
-  }
+  Object.assign( errors, {} )
 
   let isValid = true
 
@@ -165,7 +163,14 @@ const submitForm = async () => {
     await new Promise( resolve => setTimeout( resolve, 2000 ) )
 
     // alert( 'success submitForm' )
-    useModal( { modal: 'success' } )
+    useModal( {
+      modal: 'success',
+      data: {
+        title: 'Project Under Approval Process',
+        message:
+          'The project is under approval process. You will receive an email with the results of the approval process.',
+      },
+    } )
 
     // form.auctionId = ''
     // form.projectName = ''
@@ -188,7 +193,11 @@ const submitForm = async () => {
 <template>
   <div class="page create">
     <div class="create__inner w-100">
-      <div class="create__title h28-bold t-c">Auction slot <span class="t-accent">registration</span></div>
+      <div class="create__title h28-bold t-c">
+        Auction slot <span class="t-accent">
+          registration
+        </span>
+      </div>
       <div class="create__form d-flex column jc-с">
         <div class="create__form-row">
           <DefaultInput

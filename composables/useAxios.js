@@ -10,20 +10,20 @@ export const useDashboardAxiosInstance = () => {
   } )
 
   dashboardInstance.interceptors.response.use(
-    ( response ) => response,
-    ( error ) => {
+    response => response,
+    error => {
       const status = error.response ? error.response.status : null
 
-      if( status === 401 ) {
+      if ( status === 401 ) {
         console.error( 'Unauthorized request for Dashboard' )
-      } else if( status === 500 ) {
+      } else if ( status === 500 ) {
         console.error( 'Server error for Dashboard' )
       } else {
         console.log( error )
       }
 
       return Promise.reject( error )
-    }
+    },
   )
 
   return dashboardInstance

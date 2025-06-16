@@ -2,24 +2,24 @@
 const props = defineProps( {
   modelValue: {
     type: String,
-    default: ''
+    default: '',
   },
   maxlength: {
     type: Number,
-    default: 500
+    default: 500,
   },
   label: {
     type: String,
-    default: 'Project description'
+    default: 'Project description',
   },
   id: {
     type: String,
-    default: 'project-description'
+    default: 'project-description',
   },
   error: {
     type: String,
-    default: ''
-  }
+    default: '',
+  },
 } )
 
 const emit = defineEmits( [ 'update:modelValue' ] )
@@ -28,7 +28,7 @@ const description = computed( {
   get: () => props.modelValue,
   set: value => {
     emit( 'update:modelValue', value )
-  }
+  },
 } )
 </script>
 
@@ -44,8 +44,12 @@ const description = computed( {
         placeholder=" "
         :maxlength="props.maxlength"
       />
-      <label :for="props.id">{{ props.label }}</label>
-      <div class="char-counter">{{ description.length }}/{{ props.maxlength }}</div>
+      <label :for="props.id">
+        {{ props.label }}
+      </label>
+      <div class="char-counter">
+        {{ description.length }}/{{ props.maxlength }}
+      </div>
     </div>
     <div
       v-if="description.length >= props.maxlength"

@@ -8,15 +8,15 @@ const navigations = [
         title: 'Cellframe',
         href: 'https://cellframe.net/',
         isExternal: true,
-        icon: ''
+        icon: '',
       },
       {
         title: 'Download',
         href: 'https://cellframe.net/download/',
         isExternal: true,
-        icon: ''
-      }
-    ]
+        icon: '',
+      },
+    ],
   },
   {
     category: 'Learn',
@@ -26,39 +26,39 @@ const navigations = [
         title: 'Roadmap',
         href: 'https://cellframe.net/roadmap/',
         isExternal: true,
-        icon: ''
+        icon: '',
       },
       {
         title: 'Team',
         href: 'https://cellframe.net/team/',
         isExternal: true,
-        icon: ''
+        icon: '',
       },
       {
         title: 'Blog',
         href: 'https://cellframe.net/blog/',
         isExternal: true,
-        icon: ''
+        icon: '',
       },
       {
         title: 'Changelog',
         href: 'https://cellframe.net/changelog/',
         isExternal: true,
-        icon: ''
+        icon: '',
       },
       {
         title: 'Partners',
         href: 'https://cellframe.net/partnership/',
         isExternal: true,
-        icon: ''
+        icon: '',
       },
       {
         title: 'FAQ',
         href: 'https://cellframe.net/faq/',
         isExternal: true,
-        icon: ''
-      }
-    ]
+        icon: '',
+      },
+    ],
   },
   {
     category: 'For developers',
@@ -68,15 +68,15 @@ const navigations = [
         title: 'Documentation',
         href: 'https://wiki.cellframe.net/Cellframe+Wiki',
         isExternal: true,
-        icon: ''
+        icon: '',
       },
       {
         title: 'Telegram devs channel',
         href: 'https://t.me/cellframe_dev_en',
         isExternal: true,
-        icon: ''
-      }
-    ]
+        icon: '',
+      },
+    ],
   },
   {
     category: 'Ecosystem',
@@ -86,27 +86,27 @@ const navigations = [
         title: 'Cellframe Bridge',
         href: 'https://bridge.cellframe.net/',
         isExternal: true,
-        icon: ''
+        icon: '',
       },
       {
         title: 'VPN service',
         href: 'https://kelvpn.com/',
         isExternal: true,
-        icon: ''
+        icon: '',
       },
       {
         title: 'Cellframe Shop',
         href: 'https://shop.cellframe.net/',
         isExternal: true,
-        icon: ''
+        icon: '',
       },
       {
         title: 'Cellframe Vote',
         href: 'https://vote.cellframe.net/',
         isExternal: true,
-        icon: ''
-      }
-    ]
+        icon: '',
+      },
+    ],
   },
   {
     category: 'Contact us',
@@ -116,69 +116,69 @@ const navigations = [
         title: 'pr@cellframe.net',
         href: 'mailto:pr@cellframe.net',
         isExternal: true,
-        icon: ''
+        icon: '',
       },
       {
         title: 'tech_support@cellframe.net',
         href: 'mailto:tech_support@cellframe.net',
         isExternal: true,
-        icon: ''
+        icon: '',
       },
       {
         title: 'cellframetechsupport',
         href: 'https://t.me/cellframetechsupport',
         isExternal: true,
-        icon: 'telegram'
+        icon: 'telegram',
       },
       {
         title: 'Feedback Form',
         href: 'https://cellframe.net/feedback-form/',
-        isExternal: true
-      }
+        isExternal: true,
+      },
     ],
     socials: [
       {
         title: 'Twitter',
         href: 'https://twitter.com/cellframenet',
-        icon: 'twitter'
+        icon: 'twitter',
       },
       {
         title: 'Telegram',
         href: 'https://t.me/cellframe',
-        icon: 'telegram'
+        icon: 'telegram',
       },
       {
         title: 'Instagram',
         href: 'https://www.instagram.com/cellframe.network/',
-        icon: 'instagram'
+        icon: 'instagram',
       },
       {
         title: 'Medium',
         href: 'https://cellframe.medium.com/',
-        icon: 'medium'
+        icon: 'medium',
       },
       {
         title: 'Gitlab',
         href: 'https://gitlab.demlabs.net/cellframe/cellframe-sdk',
-        icon: 'gitlab'
+        icon: 'gitlab',
       },
       {
         title: 'Youtube',
         href: 'https://www.youtube.com/c/CellframeNetwork',
-        icon: 'youtube'
+        icon: 'youtube',
       },
       {
         title: 'Wiki',
         href: 'https://wiki.cellframe.net/',
-        icon: 'wiki'
+        icon: 'wiki',
       },
       {
         title: 'Discord',
         href: 'https://discord.gg/AFhNmTufeG',
-        icon: 'discord'
+        icon: 'discord',
       }
-    ]
-  }
+    ],
+  },
 ]
 </script>
 
@@ -252,7 +252,9 @@ const navigations = [
     </div>
     <div class="footer__bottom-panel">
       <div class="footer__bottom-panel-inner">
-        <p class="h16-light">© {{ new Date().getFullYear() }} Demlabs Inc</p>
+        <p class="h16-light">
+          © {{ new Date().getFullYear() }} Demlabs Inc
+        </p>
       </div>
     </div>
   </footer>

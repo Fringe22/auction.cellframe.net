@@ -17,7 +17,7 @@ export const useAbortableRequest = (): AbortableRequestState & {
   const abortController = ref<AbortController | null>( null )
   const executeRequest = async <T>(
     requestFn: ( controller: AbortController ) => Promise<T>,
-    options: { timeout?: number } = {}
+    options: { timeout?: number } = {},
   ): Promise<T | null> => {
     const { timeout = 60000 } = options
     reset()
@@ -69,6 +69,6 @@ export const useAbortableRequest = (): AbortableRequestState & {
     abortController,
     executeRequest,
     abortRequest,
-    reset
+    reset,
   }
 }

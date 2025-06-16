@@ -15,15 +15,15 @@ const defaultOptions = {
   hideProgressBar: true,
   closeButton: false,
   rtl: false,
-  containerClassName: 'my-container-class'
+  containerClassName: 'my-container-class',
 }
 
 export const successToast = ( text, options ) => {
   toast.success( text, {
     ...defaultOptions,
     ...options,
-		position: 'top-right',
-    icon: SuccessIcon
+    position: 'top-right',
+    icon: SuccessIcon,
   } )
 }
 
@@ -31,16 +31,16 @@ export const errorToast = ( text, options ) => {
   toast.error( text, {
     ...defaultOptions,
     ...options,
-		position: 'top-right',
-    icon: true
+    position: 'top-right',
+    icon: true,
   } )
 }
 
 export const copyToast = ( text, options ) => {
   toast.info( text, {
-		position: 'top-center',
+    position: 'top-center',
     ...defaultOptions,
     ...options,
-    icon: SuccessIcon
+    icon: SuccessIcon,
   } )
 }

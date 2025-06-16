@@ -1,6 +1,6 @@
 <script setup>
 const props = defineProps( {
-  show: Boolean
+  show: Boolean,
 } )
 
 const isShowResults = ref( false )
@@ -35,7 +35,6 @@ onMounted( () => {
 } )
 
 const modal = ref( null )
-
 </script>
 
 <template>
@@ -45,7 +44,7 @@ const modal = ref( null )
       ref="modal"
       class="check-status-modal"
       tabindex="0"
-			@keyup.esc="closeModal"
+      @keyup.esc="closeModal"
     >
       <div
         class="check-status-modal__overlay"
@@ -55,7 +54,9 @@ const modal = ref( null )
       <div class="check-status-modal__container">
         <div class="check-status-modal__body">
           <div class="check-status-modal__header">
-            <p class="check-status-modal__title h16">Check project status</p>
+            <p class="check-status-modal__title h16">
+              Check project status
+            </p>
             <button
               class="check-status-modal__close-btn"
               aria-label="Close modal"
@@ -82,7 +83,9 @@ const modal = ref( null )
                 class="check-status-modal__search-btn h14"
                 @click="handleSearch"
               >
-                <span class="check-status-modal__search-text">Search</span>
+                <span class="check-status-modal__search-text">
+                  Search
+                </span>
                 <NuxtIcon
                   name="search"
                   filled
@@ -97,22 +100,36 @@ const modal = ref( null )
             >
               <div class="check-status-modal__result d-flex column">
                 <div class="check-status-modal__result-item d-flex al-c jc-sb">
-                  <div class="check-status-modal__result-item-title h14-medium">Project ID</div>
-                  <div class="check-status-modal__result-item-value h14 t-gray">123456789012334</div>
+                  <div class="check-status-modal__result-item-title h14-medium">
+                    Project ID
+                  </div>
+                  <div class="check-status-modal__result-item-value h14 t-gray">
+                    123456789012334
+                  </div>
                 </div>
                 <div class="check-status-modal__result-item d-flex al-c jc-sb">
-                  <div class="check-status-modal__result-item-title h14-medium">Auction ID</div>
-                  <div class="check-status-modal__result-item-value h14 t-gray">12001</div>
+                  <div class="check-status-modal__result-item-title h14-medium">
+                    Auction ID
+                  </div>
+                  <div class="check-status-modal__result-item-value h14 t-gray">
+                    12001
+                  </div>
                 </div>
                 <div class="check-status-modal__result-item d-flex al-c jc-sb">
-                  <div class="check-status-modal__result-item-title h14-medium">Name</div>
+                  <div class="check-status-modal__result-item-title h14-medium">
+                    Name
+                  </div>
                   <div class="check-status-modal__result-item-value h14 t-gray">
                     KelVPN0x0DAc84a18e5063213cfc4400de2aA0ba6D1EBf73
                   </div>
                 </div>
                 <div class="check-status-modal__result-item d-flex al-c jc-sb">
-                  <div class="check-status-modal__result-item-title h14-medium">Status</div>
-                  <div class="check-status-modal__result-item-value h14 t-green">Passed</div>
+                  <div class="check-status-modal__result-item-title h14-medium">
+                    Status
+                  </div>
+                  <div class="check-status-modal__result-item-value h14 t-green">
+                    Passed
+                  </div>
                 </div>
               </div>
               <slot />

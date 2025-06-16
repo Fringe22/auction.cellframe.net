@@ -7,8 +7,8 @@ import type { Project } from '~/types/project'
 const props = defineProps( {
   projects: {
     type: Array as PropType<Project[]>,
-    default: () => []
-  }
+    default: () => [],
+  },
 } )
 
 function openModal() {
@@ -21,9 +21,13 @@ function openModal() {
     <div class="active-auction-block__header">
       <p class="active-auction-block__title h42-bold">
         Active
-        <span class="t-accent">Auction</span>
+        <span class="t-accent">
+          Auction
+        </span>
       </p>
-      <p class="h16-light active-auction-block__date">Leasing: May 25, 2025 - August 1, 2026</p>
+      <p class="h16-light active-auction-block__date">
+        Leasing: May 25, 2025 - August 1, 2026
+      </p>
     </div>
     <div class="active-auction-block__auctions">
       <AuctionAccordion :projects="props.projects">
