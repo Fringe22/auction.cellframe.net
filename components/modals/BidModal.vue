@@ -32,7 +32,7 @@ async function lockFunds() {
       data: {
         title: 'Thanks for your support',
         message:
-          'You will receive approximately 100 airdrop tokens if your bid is successful. If your bid does not win, the full amount you locked will be promptly returned to your wallet.',
+          'You will receive an airdrop of the project’s tokens if your bid is successful. If your bid does not win, the full amount you locked will be promptly returned to your wallet.',
       },
     } )
   } catch ( error ) {
@@ -143,9 +143,11 @@ nextTick( () => {
               Lock funds
             </DefaultButton>
             <div class="bid-modal__text h14 t-gray">
-              By locking your funds in this smart contract, you will receive approximately 100 airdrop tokens if your
-              bid is successful. If your bid does not win, the full amount you locked will be promptly returned to your
-              wallet.
+              By locking your funds in this smart contract, you will receive
+              <span class="t-accent">
+                an airdrop of the project’s tokens
+              </span>
+              if your bid is successful. If your bid does not win, the full amount you locked will be promptly returned to your wallet.
             </div>
           </div>
         </div>

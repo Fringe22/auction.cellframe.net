@@ -4,36 +4,36 @@ import DefaultSpinner from './DefaultSpinner.vue'
 const props = defineProps( {
   isDisabled: {
     type: Boolean,
-    default: false,
+    default: false
   },
   isSecondary: {
     type: Boolean,
-    default: false,
+    default: false
   },
   isLoading: {
     type: Boolean,
-    default: false,
+    default: false
   },
   loaderSize: {
     type: String,
     default: 's',
-    validator: ( value: string ) => [ 's', 'm', 'l' ].includes( value ),
+    validator: ( value: string ) => [ 's', 'm', 'l' ].includes( value )
   },
   size: {
     type: String,
     default: 'm',
-    validator: ( value: string ) => [ 'xs', 's', 'm', 'l' ].includes( value ),
+    validator: ( value: string ) => [ 'xs', 's', 'm', 'l' ].includes( value )
   },
   color: {
     type: String,
     default: 'primary',
-    validator: ( value: string ) => [ 'secondary', 'primary' ].includes( value ),
+    validator: ( value: string ) => [ 'secondary', 'primary' ].includes( value )
   },
   theme: {
     type: String,
     default: 'rounded',
-    validator: ( value: string ) => [ 'rounded', 'primary' ].includes( value ),
-  },
+    validator: ( value: string ) => [ 'rounded', 'primary' ].includes( value )
+  }
 } )
 
 const emit = defineEmits( [ 'click' ] )
@@ -66,18 +66,21 @@ const emit = defineEmits( [ 'click' ] )
 .default-button {
   @include h14();
   position: relative;
-  overflow: hidden;
-  background-color: $light-black;
-  color: $white;
-  transition: all 0.3s ease;
   border: 1px solid transparent;
   background-origin: border-box;
+  background-clip: content-box, border-box;
+  overflow: hidden;
   cursor: pointer;
   width: 100%;
-
-  &:hover {
-    background-color: $color-bg-tertiary;
-  }
+  height: 100%;
+  background-size:
+    100% 100%,
+    200% 100%;
+  background-position:
+    0 0,
+    100% 0%;
+  background-repeat: no-repeat;
+  transition: background-position 350ms ease-out;
 
   @include phone_wide {
     padding: 8px 10px;
@@ -103,7 +106,6 @@ const emit = defineEmits( [ 'click' ] )
       background-image:
         linear-gradient($primary-light-action, $color-accent-primary),
         linear-gradient(to left, $color-accent-primary, $color-font-main);
-      box-shadow: 0 0 6px 0 $color-accent-secondary;
 
       &:before {
         content: '';
@@ -113,18 +115,21 @@ const emit = defineEmits( [ 'click' ] )
         width: 0;
         height: 100%;
         border-radius: 5px;
-        transition: all 250ms ease-out;
+        transition: all 0.3s ease;
         transform: skewX(-45deg);
-        z-index: 0;
-        border-image-source: linear-gradient(270deg, $color-font-main 0%, rgba(255, 255, 255, 0) 100%);
-        background-image:
-          linear-gradient($color-accent-tertiary, $color-accent-tertiary),
-          linear-gradient(to right, $color-accent-tertiary, $color-font-main);
+        z-index: 2;
+        background: rgba(255, 255, 255, 0.15);
       }
 
       &:hover:before {
-        width: 200%;
-        left: -30%;
+        width: 100%;
+        left: 120%;
+      }
+
+      &:hover {
+        background-image:
+          linear-gradient($primary-light-action, $color-accent-primary),
+          linear-gradient(to right, $color-accent-primary, $color-font-main);
       }
     }
 
@@ -139,20 +144,28 @@ const emit = defineEmits( [ 'click' ] )
 
   &__size {
     &--xs {
-      padding: 7px 20px;
       font-size: 14px;
+      .default-button__content {
+        padding: 7px 20px;
+      }
     }
 
     &--s {
-      padding: 14px 24px;
+      .default-button__content {
+        padding: 14px 24px;
+      }
     }
 
     &--m {
-      padding: 8px 24px;
+      .default-button__content {
+        padding: 8px 24px;
+      }
     }
 
     &--l {
-      padding: 23px 24px;
+      .default-button__content {
+        padding: 23px 24px;
+      }
       @include h16-semi-bold();
     }
   }
@@ -169,6 +182,7 @@ const emit = defineEmits( [ 'click' ] )
 
   &__content {
     position: relative;
+    padding: 0 20px;
   }
 }
 </style>

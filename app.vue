@@ -46,7 +46,6 @@ async function connectWalletDashboard() {
       await fetchWallets()
       successToast( 'Wallet connected successfully' )
     } else if ( wallet.status === RequestStatus.ERROR ) {
-      useCloseModal( 'loading' )
       useModal( {
         modal: 'error',
         data: {
@@ -55,8 +54,8 @@ async function connectWalletDashboard() {
         },
       } )
     }
-  } catch ( error: any ) {
-    if ( error.name !== 'CanceledError' ) {
+  } catch ( error: unknown ) {
+    if ( error instanceof Error && error.name !== 'CanceledError' ) {
       errorToast( 'Connection error' )
 
       setTimeout( () => {
@@ -104,7 +103,10 @@ onUnmounted( () => {
       :height="3"
     />
     <NuxtLayout>
-      <div class="bg" />
+      <div
+        :class="{ 'bg--light': walletStore.getWalletId }"
+        class="bg"
+      />
       <DefaultHeader @connect-wallet="connectWalletDashboard" />
       <Teleport to="body">
         <transition

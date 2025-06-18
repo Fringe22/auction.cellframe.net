@@ -302,7 +302,7 @@ const submitForm = async (): Promise<void> => {
       data: {
         title: 'Project Under Approval Process',
         message:
-          'The project is under approval process. You will receive an email with the results of the approval process.'
+          'An admin will reach out to you via the provided contacts to confirm the details.'
       }
     } )
     successToast( 'Successfully submitted' )

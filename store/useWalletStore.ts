@@ -9,7 +9,7 @@ export const useWalletStore = defineStore( 'wallet', {
   } ),
 
   actions: {
-    setWalletId( id: string ) {
+    async setWalletId( id: string ) {
       const walletIdCookie = useCookie( 'walletId', {
         maxAge: 1800,
         sameSite: 'lax',
@@ -31,6 +31,12 @@ export const useWalletStore = defineStore( 'wallet', {
 
     setCurrentUserWallet( wallet: WalletWithData ) {
       this.currentUserWallet = wallet
+    },
+
+    resetData() {
+      this.clearWalletId()
+      this.userWallets = []
+      this.currentUserWallet = null
     }
   },
 

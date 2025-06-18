@@ -30,14 +30,16 @@ function connectWallet() {
 }
 
 function disconnectWallet() {
-  walletStore.clearWalletId()
-  successToast( 'Wallet disconnected successfully' )
+  walletStore.resetData()
+  successToast( 'Wallet disconnected' )
 }
 
+const currentWalletData = computed( () => {
+  return walletStore.currentUserWallet?.walletData[ 0 ]
+} )
+
 const balanceInCell = computed( () => {
-  return (
-    walletStore.currentUserWallet?.walletData[ 0 ].tokens.find( ( token: Token ) => token.tokenName === 'CELL' )?.balance || 0
-  )
+  return currentWalletData.value?.tokens.find( ( token: Token ) => token.tokenName === 'CELL' )?.balance || 0
 } )
 </script>
 
@@ -56,18 +58,23 @@ const balanceInCell = computed( () => {
           v-if="walletStore.getWalletId"
           class="header-nav-inner d-flex al-c jc-c h-100"
         >
-          <div class="header__balance d-flex al-c jc-с h14-medium">
+          <div
+            v-if="walletStore.currentUserWallet"
+            class="header__balance d-flex al-c jc-с h14-medium"
+          >
             <span class="header__balance-value">
               {{ Number(balanceInCell).toFixed(2) }}
             </span>
             $CELL
             <DefaultTooltip>
               <template #trigger>
-                <NuxtIcon
-                  name="info"
-                  filled
-                  class="header__balance-icon d-flex"
-                />
+                <div class="header__balance-icon-wrapper">
+                  <NuxtIcon
+                    name="info"
+                    filled
+                    class="header__balance-icon d-flex"
+                  />
+                </div>
               </template>
               <template #content>
                 {{ balanceInCell }}
@@ -164,7 +171,7 @@ const balanceInCell = computed( () => {
   &__nav {
     @include laptopsmall {
       position: absolute;
-      top: 56px;
+      top: 65px;
       left: 0;
       right: 0;
     }

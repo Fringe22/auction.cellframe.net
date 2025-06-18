@@ -2,7 +2,7 @@
 import WalletItem from '~/components/UI/WalletItem.vue'
 import { useCloseModal } from '~/composables/useModal'
 import { useWalletStore } from '~/store/useWalletStore'
-import type { WalletWithData, Token } from '~/types/wallet-dashboard'
+import type { WalletWithData, WalletData, Token } from '~/types/wallet-dashboard'
 
 const props = defineProps( {
   show: Boolean,
@@ -18,8 +18,8 @@ const flattenedWallets = computed( () => {
     network: string
     address: string
     fullName: string
-    originalWallet: any
-    networkData: any
+    originalWallet: WalletWithData
+    networkData: WalletData
   }> = []
 
   walletStore.userWallets.forEach( walletItem => {
@@ -56,7 +56,7 @@ interface Wallet {
   address: string
   fullName: string
   originalWallet: WalletWithData
-  networkData: any
+  networkData: WalletData
 }
 
 const handleWalletClick = ( wallet: Wallet ) => {
@@ -103,7 +103,7 @@ const handleWalletClick = ( wallet: Wallet ) => {
               :key="index"
               :wallet-name="wallet.walletName"
               :address="wallet.address"
-              :balance="wallet.networkData.tokens.find((token: Token) => token.tokenName === 'CELL')?.balance"
+              :balance="wallet.networkData.tokens.find((token: Token) => token.tokenName === 'CELL')?.balance || 0"
               currency="CELL"
               @click="handleWalletClick(wallet)"
             />

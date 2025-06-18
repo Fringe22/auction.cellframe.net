@@ -102,7 +102,7 @@ const props = defineProps<{
                   Bidder
                 </span>
                 <ClientOnly>
-                  <TooltipProvider :delay-duration="100">
+                  <TooltipProvider :delay-duration="0">
                     <TooltipRoot>
                       <TooltipTrigger as-child>
                         <button class="h16-light t-gray">
