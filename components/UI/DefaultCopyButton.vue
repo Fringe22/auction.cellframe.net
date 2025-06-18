@@ -4,8 +4,8 @@ import { copyToast } from '~/utils/toast'
 const props = defineProps( {
   copyText: {
     type: [ String, Number ],
-    default: ''
-  }
+    default: '',
+  },
 } )
 const isSuccessCopy = ref( false )
 
@@ -17,7 +17,7 @@ const copyContent = async event => {
   try {
     await navigator.clipboard.writeText( props.copyText )
     copyToast( 'Copied to clipboard', {
-      timeout: 1200
+      timeout: 1200,
     } )
     isSuccessCopy.value = true
     setTimeout( () => {

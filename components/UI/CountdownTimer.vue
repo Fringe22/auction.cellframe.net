@@ -11,14 +11,14 @@ interface Props {
 }
 
 const props = withDefaults( defineProps<Props>(), {
-  targetDate: () => new Date( Date.now() + 30 * 24 * 60 * 60 * 1000 )
+  targetDate: () => new Date( Date.now() + 30 * 24 * 60 * 60 * 1000 ),
 } )
 
 const timeLeft = ref<TimeLeft>( {
   days: 0,
   hours: 0,
   minutes: 0,
-  seconds: 0
+  seconds: 0,
 } )
 
 let intervalId: NodeJS.Timeout | null = null

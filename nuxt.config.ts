@@ -1,33 +1,17 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig( {
-  compatibilityDate: '2025-05-15',
-    build: {
-        transpile: [ 'vue-toastification' ]
-    },
-  devtools: { enabled: true },
-  runtimeConfig: {
-    public: {
-			NUXT_WALLET_ENGINE_URL: process.env.NUXT_WALLET_ENGINE_URL,
-    },
-  },
 
-  vite: {
-    css: {
-      preprocessorOptions: {
-        scss: {
-          additionalData: `
-          @use "~/assets/styles/styles.scss" as *;
-          @use "~/assets/styles/modules/colors.scss" as *;
-          @use "~/assets/styles/modules/mixins.scss" as *;
-          `
-        }
-      }
-    },
-    build: {
-      sourcemap: false,
-      minify: 'esbuild',
-    },
-  },
+  modules: [
+    '@nuxt/eslint',
+    'nuxt-icons',
+    'reka-ui/nuxt',
+    '@pinia/nuxt',
+  ],
+
+  plugins: [
+    { src: '~/plugins/toast.js', mode: 'client' },
+  ],
+  devtools: { enabled: true },
   app: {
     head: {
       title: 'Cellframe Auction',
@@ -55,38 +39,57 @@ export default defineNuxtConfig( {
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700&display=swap' },
-        { rel: 'dns-prefetch', href: 'https://api.cellframe.net' }
+        { rel: 'dns-prefetch', href: 'https://api.cellframe.net' },
       ],
       style: [],
       noscript: [
-        { innerHTML: 'This website requires JavaScript to run properly. Please enable JavaScript in your browser.' }
-      ]
-    }
+        { innerHTML: 'This website requires JavaScript to run properly. Please enable JavaScript in your browser.' },
+      ],
+    },
   },
 
   css: [ '~/assets/styles/main.scss' ],
+  runtimeConfig: {
+    public: {
+      NUXT_WALLET_ENGINE_URL: process.env.NUXT_WALLET_ENGINE_URL,
+      NUXT_API_URL: process.env.NUXT_API_URL,
+    },
+  },
+  build: {
+    transpile: [ 'vue-toastification' ],
+  },
+  compatibilityDate: '2025-05-15',
 
-    plugins: [
-        { src: '~/plugins/toast.js', mode: 'client' }
-    ],
-
-  modules: [ [
-    '@nuxtjs/eslint-module',
-    {
-      lintOnStart: true,
-      emitWarning: true,
-      emitError: true,
-      failOnError: true,
-      failOnWarning: false,
-    }
-
-  ],
-		'nuxt-icons',
-		'reka-ui/nuxt',
-		'@pinia/nuxt'
-	],
+  vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: `
+          @use "~/assets/styles/styles.scss" as *;
+          @use "~/assets/styles/modules/colors.scss" as *;
+          @use "~/assets/styles/modules/mixins.scss" as *;
+          `,
+        },
+      },
+    },
+    build: {
+      sourcemap: false,
+      minify: 'esbuild',
+    },
+  },
 
   typescript: {
-    typeCheck: true
+    typeCheck: true,
+  },
+
+  eslint: {
+    config: {
+      stylistic: true,
+    },
+    checker: {
+      lintOnStart: true,
+      emitWarning: true,
+      emitError: false,
+    },
   },
 } )

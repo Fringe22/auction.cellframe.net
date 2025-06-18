@@ -23,7 +23,7 @@ export const useDashboardConnection = () => {
     try {
       const data = await connectDashboard( {
         timeout,
-        abortController
+        abortController,
       } )
 
       dashboardData.value = data
@@ -86,6 +86,6 @@ export const useDashboardConnection = () => {
     reset,
     disconnect,
     quickConnect,
-    extendedConnect
+    extendedConnect,
   }
 }

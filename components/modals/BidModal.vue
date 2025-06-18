@@ -6,7 +6,7 @@ import DefaultInput from '~/components/UI/DefaultInput.vue'
 import { useModal } from '~/composables/useModal'
 
 const props = defineProps( {
-  show: Boolean
+  show: Boolean,
 } )
 
 const emit = defineEmits( [ 'close' ] )
@@ -27,7 +27,14 @@ async function lockFunds() {
   isLoading.value = true
   try {
     await new Promise( resolve => setTimeout( resolve, 2000 ) )
-    useModal( { modal: 'success' } )
+    useModal( {
+      modal: 'success',
+      data: {
+        title: 'Thanks for your support',
+        message:
+          'You will receive an airdrop of the project’s tokens if your bid is successful. If your bid does not win, the full amount you locked will be promptly returned to your wallet.',
+      },
+    } )
   } catch ( error ) {
     console.error( 'error lockFunds:', error )
   } finally {
@@ -63,7 +70,9 @@ nextTick( () => {
       <div class="bid-modal__container">
         <div class="bid-modal__body">
           <div class="bid-modal__header">
-            <p class="bid-modal__title h16">Bid to KelVPN</p>
+            <p class="bid-modal__title h16">
+              Bid to KelVPN
+            </p>
             <button
               class="bid-modal__close-btn"
               aria-label="Close modal"
@@ -86,7 +95,7 @@ nextTick( () => {
               id="bid-amount"
               v-model="bidAmount"
               type="number"
-              :label="`Enter your bid amount`"
+              :label="`Bid amount in $CELL`"
               theme="dark"
               :disabled="isDisabled"
               class="bid-modal__input"
@@ -115,8 +124,12 @@ nextTick( () => {
                 />
               </SliderRoot>
               <div class="slider-labels">
-                <span class="slider-label-min h14 t-gray">1</span>
-                <span class="slider-label-max h14 t-gray">8</span>
+                <span class="slider-label-min h14 t-gray">
+                  1
+                </span>
+                <span class="slider-label-max h14 t-gray">
+                  8
+                </span>
               </div>
             </div>
             <DefaultButton
@@ -130,9 +143,11 @@ nextTick( () => {
               Lock funds
             </DefaultButton>
             <div class="bid-modal__text h14 t-gray">
-              By locking your funds in this smart contract, you will receive approximately 100 airdrop tokens if your
-              bid is successful. If your bid does not win, the full amount you locked will be promptly returned to your
-              wallet.
+              By locking your funds in this smart contract, you will receive
+              <span class="t-accent">
+                an airdrop of the project’s tokens
+              </span>
+              if your bid is successful. If your bid does not win, the full amount you locked will be promptly returned to your wallet.
             </div>
           </div>
         </div>

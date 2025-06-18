@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import BorderGradientButton from '~/components/UI/BorderGradientButton.vue'
 import DefaultButton from '~/components/UI/DefaultButton.vue'
+import DefaultTooltip from '~/components/UI/DefaultTooltip.vue'
 import WalletSelect from '~/components/UI/WalletSelect.vue'
 
 import { toggleNoScroll, useModal } from '~/composables/useModal'
 import { useWalletStore } from '~/store/useWalletStore'
 import { successToast } from '~/utils/toast'
+
+import type { Token } from '~/types/wallet-dashboard'
 
 const walletStore = useWalletStore()
 
@@ -27,9 +30,17 @@ function connectWallet() {
 }
 
 function disconnectWallet() {
-  walletStore.clearWalletId()
-  successToast( 'Wallet disconnected successfully' )
+  walletStore.resetData()
+  successToast( 'Wallet disconnected' )
 }
+
+const currentWalletData = computed( () => {
+  return walletStore.currentUserWallet?.walletData[ 0 ]
+} )
+
+const balanceInCell = computed( () => {
+  return currentWalletData.value?.tokens.find( ( token: Token ) => token.tokenName === 'CELL' )?.balance || 0
+} )
 </script>
 
 <template>
@@ -47,14 +58,38 @@ function disconnectWallet() {
           v-if="walletStore.getWalletId"
           class="header-nav-inner d-flex al-c jc-c h-100"
         >
-          <div class="header__balance d-flex al-c jc-с h14-medium">0.00 $CELL</div>
+          <div
+            v-if="walletStore.currentUserWallet"
+            class="header__balance d-flex al-c jc-с h14-medium"
+          >
+            <span class="header__balance-value">
+              {{ Number(balanceInCell).toFixed(2) }}
+            </span>
+            $CELL
+            <DefaultTooltip>
+              <template #trigger>
+                <div class="header__balance-icon-wrapper">
+                  <NuxtIcon
+                    name="info"
+                    filled
+                    class="header__balance-icon d-flex"
+                  />
+                </div>
+              </template>
+              <template #content>
+                {{ balanceInCell }}
+              </template>
+            </DefaultTooltip>
+          </div>
           <div class="header__wallet">
             <WalletSelect />
           </div>
         </div>
       </div>
       <div class="header__actions al-c">
-        <BorderGradientButton @click="openModal"> Check status </BorderGradientButton>
+        <BorderGradientButton @click="openModal">
+          Check status
+        </BorderGradientButton>
         <DefaultButton
           v-if="!walletStore.getWalletId"
           size="xs"
@@ -136,10 +171,11 @@ function disconnectWallet() {
   &__nav {
     @include laptopsmall {
       position: absolute;
-      top: 56px;
+      top: 65px;
       left: 0;
       right: 0;
     }
+
     @include phone_wide {
       display: none;
     }
@@ -154,6 +190,12 @@ function disconnectWallet() {
     padding: 10px 12px;
     background-color: $light-black;
     border-radius: 8px;
+    gap: 4px;
+  }
+
+  &__balance-icon {
+    width: 16px;
+    height: 16px;
   }
 
   &__nav-list {
@@ -248,6 +290,7 @@ function disconnectWallet() {
 
 .mobile-sidebar {
   z-index: 2;
+
   &__inner {
     display: grid;
     grid-template-rows: auto auto 1fr;

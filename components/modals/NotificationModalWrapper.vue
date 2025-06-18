@@ -3,12 +3,12 @@ const props = defineProps( {
   show: Boolean,
   isCloseByBg: {
     type: Boolean,
-    default: true
+    default: true,
   },
   isCloseByEsc: {
     type: Boolean,
-    default: false
-  }
+    default: false,
+  },
 } )
 
 const emit = defineEmits( [ 'close', 'closeByEsc' ] )
@@ -21,7 +21,7 @@ function closeModal() {
 
 function closeModalByEsc() {
   if ( props.isCloseByEsc ) {
-		emit( 'closeByEsc' )
+    emit( 'closeByEsc' )
   }
 }
 

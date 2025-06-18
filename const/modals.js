@@ -4,5 +4,5 @@ export const modalStates = {
   error: false,
   select_wallet: false,
   bid: false,
-  loading: false
+  loading: false,
 }

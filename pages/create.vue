@@ -3,18 +3,45 @@ import DefaultButton from '~/components/UI/DefaultButton.vue'
 import DefaultInput from '~/components/UI/DefaultInput.vue'
 import DefaultTabs from '~/components/UI/DefaultTabs.vue'
 import DefaultTextArea from '~/components/UI/DefaultTextArea.vue'
+
+import { successToast } from '~/utils/toast'
 import { useModal } from '~/composables/useModal'
+import { fetchCreateProject } from '~/queries/project_service'
+
+import type { ProjectForm } from '~/types/project'
+import { ParticipationType } from '~/types/project'
 
 import { seoConfigs, usePageSEO } from '~/composables/useSEO'
-import type { ProjectForm, ValidationErrors } from '~/types/project'
-
 // SEO meta tags for project registration page
 usePageSEO( seoConfigs.create )
 
 const STORAGE_KEY = 'cellframe-auction-project-form'
+const VALIDATION_RULES = {
+  projectName: { minLength: 3 },
+  description: { minLength: 50, maxLength: 500 },
+  airdropAmount: { min: 0.05 }
+} as const
 
-const loadFromStorage = (): Partial<ProjectForm> => {
-  if ( process.client ) {
+interface Tab {
+  label: string
+  value: number
+}
+
+const tabs: Tab[] = [
+  {
+    label: 'Crowdloan',
+    value: ParticipationType.CROWDLOAN
+  },
+  {
+    label: 'Private',
+    value: ParticipationType.PRIVATE
+  }
+]
+
+const useLocalStorage = () => {
+  const load = (): Partial<ProjectForm> => {
+    if ( !import.meta.client ) return {}
+
     try {
       const stored = localStorage.getItem( STORAGE_KEY )
       return stored ? JSON.parse( stored ) : {}
@@ -23,230 +50,344 @@ const loadFromStorage = (): Partial<ProjectForm> => {
       return {}
     }
   }
-  return {}
-}
 
-const saveToStorage = ( data: ProjectForm ) => {
-  if ( process.client ) {
+  const save = ( data: ProjectForm ): void => {
+    if ( !import.meta.client ) return
+
     try {
       localStorage.setItem( STORAGE_KEY, JSON.stringify( data ) )
     } catch ( error ) {
       console.error( 'error localStorage:', error )
     }
   }
+
+  const clear = (): void => {
+    if ( !import.meta.client ) return
+
+    try {
+      localStorage.removeItem( STORAGE_KEY )
+    } catch ( error ) {
+      console.error( 'Error clearing localStorage:', error )
+    }
+  }
+
+  return { load, save, clear }
 }
 
-// const clearStorage = () => {
-//   if ( process.client ) {
-//     try {
-//       localStorage.removeItem( STORAGE_KEY )
-//     } catch ( error ) {
-//       console.error( 'error localStorage:', error )
-//     }
-//   }
-// }
+const { load: loadFromStorage, save: saveToStorage, clear: clearStorage } = useLocalStorage()
 
-const activeTab = ref( 0 )
+const activeTab = ref<ParticipationType>( ParticipationType.CROWDLOAN )
 
-const storedData = loadFromStorage()
 const form = reactive<ProjectForm>( {
-  auctionId: storedData.auctionId || '',
-  projectName: storedData.projectName || '',
-  siteUrl: storedData.siteUrl || '',
-  description: storedData.description || '',
-  email: storedData.email || '',
-  airdropAmount: storedData.airdropAmount || '',
-  type: storedData.type || 0
+  project_name: '',
+  site_url: '',
+  project_description: '',
+  participation_type: ParticipationType.CROWDLOAN,
+  airdrop_amount: '',
+  airdrop_token_symbol: '',
+  contact_email: '',
+  requested_slot_duration: 1
 } )
 
-if ( storedData.type !== undefined ) {
-  activeTab.value = storedData.type
+onMounted( () => {
+  const storedData = loadFromStorage()
+
+  if ( storedData.project_name ) form.project_name = storedData.project_name
+  if ( storedData.site_url ) form.site_url = storedData.site_url
+  if ( storedData.project_description ) form.project_description = storedData.project_description
+  if ( storedData.airdrop_amount ) form.airdrop_amount = storedData.airdrop_amount
+  if ( storedData.airdrop_token_symbol ) form.airdrop_token_symbol = storedData.airdrop_token_symbol
+  if ( storedData.contact_email ) form.contact_email = storedData.contact_email
+  if ( storedData.requested_slot_duration !== undefined )
+    form.requested_slot_duration = storedData.requested_slot_duration
+
+  if ( storedData.participation_type !== undefined ) {
+    form.participation_type = storedData.participation_type
+    activeTab.value = storedData.participation_type as ParticipationType
+  }
+} )
+
+export interface ValidationErrors {
+  project_name: string
+  site_url: string
+  project_description: string
+  participation_type: string
+  airdrop_amount: string | number
+  airdrop_token_symbol?: string
+  contact_email: string
 }
 
-const errors = reactive<ValidationErrors>( {} )
+const errors = reactive<ValidationErrors>( {
+  project_name: '',
+  site_url: '',
+  project_description: '',
+  participation_type: '',
+  airdrop_amount: '',
+  airdrop_token_symbol: '',
+  contact_email: ''
+} )
 
 const isSubmitting = ref( false )
-
-watchEffect( () => {
-  saveToStorage( form )
-} )
+const hasSubmissionAttempt = ref( false )
 
 watch( activeTab, newVal => {
-  form.type = newVal
+  form.participation_type = newVal
 } )
 
-const isValidEmail = ( email: string ): boolean => {
+const validateEmail = ( email: string ): boolean => {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   return emailRegex.test( email )
 }
 
-const isValidUrl = ( url: string ): boolean => {
+const validateUrl = ( url: string ): boolean => {
   try {
-    const validUrl = new URL( url )
-    return !!validUrl
+    new URL( url )
+    return true
   } catch {
     return false
   }
 }
 
-const projectNameMinLength = 3
-const descriptionMinLength = 5
-const descriptionMaxLength = 500
+const validateNumber = ( value: string | number, min: number = 0 ): boolean => {
+  const num = typeof value === 'string' ? parseFloat( value ) : value
+  return !isNaN( num ) && num >= min
+}
 
-const validateForm = (): boolean => {
-  for ( const key in errors ) {
-    delete errors[ key as keyof ValidationErrors ]
+const projectNameMinLength = VALIDATION_RULES.projectName.minLength
+const descriptionMinLength = VALIDATION_RULES.description.minLength
+const descriptionMaxLength = VALIDATION_RULES.description.maxLength
+
+const clearAllErrors = (): void => {
+  Object.keys( errors ).forEach( key => {
+    const errorKey = key as keyof ValidationErrors
+    if ( typeof errors[ errorKey ] === 'string' ) {
+      ;( errors[ errorKey ] as string ) = ''
+    }
+  } )
+}
+
+const clearFieldError = ( fieldName: keyof ValidationErrors ): void => {
+  if ( typeof errors[ fieldName ] === 'string' ) {
+    ;( errors[ fieldName ] as string ) = ''
   }
+}
+
+const validateField = ( fieldName: keyof ValidationErrors ): boolean => {
+  clearFieldError( fieldName )
 
   let isValid = true
 
-  if ( !form.auctionId.trim() ) {
-    errors.auctionId = 'Auction ID is required'
-    isValid = false
-  }
+  switch ( fieldName ) {
+    case 'project_name':
+      if ( !form.project_name.trim() ) {
+        errors.project_name = 'Project name is required'
+        isValid = false
+      } else if ( form.project_name.length < projectNameMinLength ) {
+        errors.project_name = `Project name must contain at least ${ projectNameMinLength } characters`
+        isValid = false
+      }
+      break
 
-  if ( !form.projectName.trim() ) {
-    errors.projectName = 'Project name is required'
-    isValid = false
-  } else if ( form.projectName.length < projectNameMinLength ) {
-    errors.projectName = 'Project name must contain at least 3 characters'
-    isValid = false
-  }
+    case 'site_url':
+      if ( !form.site_url.trim() ) {
+        errors.site_url = 'URL is required'
+        isValid = false
+      } else if ( !validateUrl( form.site_url ) ) {
+        errors.site_url = 'Enter a valid URL (e.g. https://example.com)'
+        isValid = false
+      }
+      break
 
-  if ( !form.siteUrl.trim() ) {
-    errors.siteUrl = 'URL is required'
-    isValid = false
-  } else if ( !isValidUrl( form.siteUrl ) ) {
-    errors.siteUrl = 'Enter a valid URL (e.g. https://example.com)'
-    isValid = false
-  }
+    case 'project_description':
+      if ( !form.project_description.trim() ) {
+        errors.project_description = 'Description is required'
+        isValid = false
+      } else if ( form.project_description.length < descriptionMinLength ) {
+        errors.project_description = `Description must contain at least ${ descriptionMinLength } characters`
+        isValid = false
+      } else if ( form.project_description.length > descriptionMaxLength ) {
+        errors.project_description = `Description must not exceed ${ descriptionMaxLength } characters`
+        isValid = false
+      }
+      break
 
-  if ( !form.description.trim() ) {
-    errors.description = 'Description is required'
-    isValid = false
-  } else if ( form.description.length < descriptionMinLength ) {
-    errors.description = 'Description must contain at least 50 characters'
-    isValid = false
-  }
+    case 'contact_email':
+      if ( !form.contact_email ) {
+        errors.contact_email = 'Email is required'
+        isValid = false
+      } else if ( !validateEmail( form.contact_email ) ) {
+        errors.contact_email = 'Enter a valid email address'
+        isValid = false
+      }
+      break
 
-  if ( !form.email.trim() ) {
-    errors.email = 'Email is required'
-    isValid = false
-  } else if ( !isValidEmail( form.email ) ) {
-    errors.email = 'Enter a valid email address'
-    isValid = false
-  }
-
-  if ( !form.airdropAmount.trim() ) {
-    errors.airdropAmount = 'Airdrop amount is required'
-    isValid = false
-  } else {
-    const amount = parseFloat( form.airdropAmount )
-    if ( isNaN( amount ) || amount <= 0 ) {
-      errors.airdropAmount = 'Enter a positive number'
-      isValid = false
-    }
+    case 'airdrop_amount':
+      if ( !form.airdrop_amount ) {
+        errors.airdrop_amount = 'Airdrop amount is required'
+        isValid = false
+      } else if ( !validateNumber( form.airdrop_amount, VALIDATION_RULES.airdropAmount.min ) ) {
+        errors.airdrop_amount = `Enter a number greater than ${ VALIDATION_RULES.airdropAmount.min }`
+        isValid = false
+      }
+      break
   }
 
   return isValid
 }
 
-const submitForm = async () => {
+const validateForm = (): boolean => {
+  clearAllErrors()
+
+  let isValid = true
+  const fieldsToValidate: ( keyof ValidationErrors )[] = [
+    'project_name',
+    'site_url',
+    'project_description',
+    'contact_email',
+    'airdrop_amount'
+  ]
+
+  fieldsToValidate.forEach( fieldName => {
+    if ( !validateField( fieldName ) ) {
+      isValid = false
+    }
+  } )
+
+  return isValid
+}
+
+const handleFieldBlur = ( fieldName: keyof ValidationErrors ): void => {
+  if ( hasSubmissionAttempt.value ) {
+    validateField( fieldName )
+  }
+}
+
+const resetForm = (): void => {
+  const initialFormValues: ProjectForm = {
+    project_name: '',
+    site_url: '',
+    project_description: '',
+    participation_type: ParticipationType.CROWDLOAN,
+    airdrop_amount: '',
+    airdrop_token_symbol: '',
+    contact_email: '',
+    requested_slot_duration: 1
+  }
+
+  Object.assign( form, initialFormValues )
+
+  form.participation_type = ParticipationType.CROWDLOAN
+  form.requested_slot_duration = 1
+  activeTab.value = ParticipationType.CROWDLOAN
+
+  hasSubmissionAttempt.value = false
+  clearAllErrors()
+
+  clearStorage()
+}
+
+const submitForm = async (): Promise<void> => {
+  hasSubmissionAttempt.value = true
+
   if ( !validateForm() ) {
-    console.log( 'form errors:', errors )
     return
   }
 
   isSubmitting.value = true
 
   try {
-    console.log( 'form:', form )
+    await fetchCreateProject( form )
+    useModal( {
+      modal: 'success',
+      data: {
+        title: 'Project Under Approval Process',
+        message:
+          'An admin will reach out to you via the provided contacts to confirm the details.'
+      }
+    } )
+    successToast( 'Successfully submitted' )
 
-    await new Promise( resolve => setTimeout( resolve, 2000 ) )
-
-    // alert( 'success submitForm' )
-    useModal( { modal: 'success' } )
-
-    // form.auctionId = ''
-    // form.projectName = ''
-    // form.siteUrl = ''
-    // form.description = ''
-    // form.email = ''
-    // form.airdropAmount = ''
-    // form.type = 0
-    // activeTab.value = 0
-    // clearStorage()
+    resetForm()
   } catch ( error ) {
-    console.error( 'error submitForm:', error )
-    alert( 'error submitForm' )
+    console.error( 'Error submitting form:', error )
   } finally {
     isSubmitting.value = false
   }
 }
+
+onBeforeUnmount( () => {
+  saveToStorage( form )
+} )
 </script>
 
 <template>
   <div class="page create">
     <div class="create__inner w-100">
-      <div class="create__title h28-bold t-c">Auction slot <span class="t-accent">registration</span></div>
-      <div class="create__form d-flex column jc-с">
-        <div class="create__form-row">
-          <DefaultInput
-            id="id"
-            v-model="form.auctionId"
-            label="Auction ID"
-            type="text"
-            :error="errors.auctionId"
-          />
-        </div>
-        <div class="create__form-row create__form-row-project-name d-flex jc-sb al-c">
+      <div class="create__title h28-bold t-c">
+        Auction slot
+        <span class="t-accent">
+          registration
+        </span>
+      </div>
+      <form
+        class="create__form d-flex column jc-с"
+        @submit.prevent="submitForm"
+      >
+        <div class="create__form-row create__form-row-project-name d-flex jc-sb al-start">
           <div class="create__input-container w-100">
             <DefaultInput
               id="project_name"
-              v-model="form.projectName"
-              label="Project Name"
+              v-model.trim="form.project_name"
+              label="Project name"
               type="text"
-              :error="errors.projectName"
+              :error="errors.project_name"
+              @blur="handleFieldBlur('project_name')"
             />
           </div>
           <DefaultTabs
             v-model="activeTab"
-            :tabs="['Crowdloan', 'Private']"
+            :tabs="tabs"
             class="create__tabs"
           />
         </div>
         <div class="create__form-row">
           <DefaultInput
             id="site_url"
-            v-model="form.siteUrl"
+            v-model.trim="form.site_url"
             label="Site URL"
-            type="text"
-            :error="errors.siteUrl"
+            type="url"
+            :error="errors.site_url"
+            @blur="handleFieldBlur('site_url')"
           />
         </div>
         <div class="create__form-area">
           <DefaultTextArea
-            v-model="form.description"
-            :maxlength="descriptionMaxLength"
-            :error="errors.description"
+            v-model.trim="form.project_description"
+            label="Project description"
+            :maxlength="VALIDATION_RULES.description.maxLength"
+            :error="errors.project_description"
+            @blur="handleFieldBlur('project_description')"
           />
         </div>
         <div class="create__form-row">
           <DefaultInput
             id="email"
-            v-model="form.email"
+            v-model.trim="form.contact_email"
             label="E-mail address"
             type="email"
-            :error="errors.email"
+            :error="errors.contact_email"
+            @blur="handleFieldBlur('contact_email')"
           />
         </div>
         <div class="create__form-row">
           <DefaultInput
             id="airdrop"
-            v-model="form.airdropAmount"
+            v-model.trim="form.airdrop_amount"
             label="Airdrop amount"
-            type="text"
-            :error="errors.airdropAmount"
+            type="number"
+            :min="String(VALIDATION_RULES.airdropAmount.min)"
+            :error="String(errors.airdrop_amount)"
+            @blur="handleFieldBlur('airdrop_amount')"
           />
           <p class="create__form-row-text t-gray h14">
             This amount will be distributed among those who voted for your project. In case of loss, the funds will be
@@ -255,17 +396,17 @@ const submitForm = async () => {
         </div>
         <div class="create__form-row create__form-row--button d-flex jc-с al-c">
           <DefaultButton
+            type="submit"
             :is-disabled="isSubmitting"
             :is-loading="isSubmitting"
-            :theme="'primary'"
+            theme="primary"
             size="s"
             loader-size="s"
-            @click="submitForm"
           >
-            {{ isSubmitting ? 'Sending...' : 'Apply now' }}
+            Apply now
           </DefaultButton>
         </div>
-      </div>
+      </form>
     </div>
   </div>
 </template>

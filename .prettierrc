@@ -11,5 +11,18 @@
   "vueIndentScriptAndStyle": false,
   "endOfLine": "lf",
   "printWidth": 120,
-  "singleAttributePerLine": true
+  "singleAttributePerLine": true,
+  "overrides": [
+    {
+      "files": "*.vue",
+      "options": {
+        "parser": "vue",
+        "useTabs": false,
+        "tabWidth": 2,
+        "singleAttributePerLine": true,
+        "htmlWhitespaceSensitivity": "css",
+        "vueIndentScriptAndStyle": false
+      }
+    }
+  ]
 }

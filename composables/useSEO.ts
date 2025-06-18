@@ -36,13 +36,13 @@ export const usePageSEO = ( config: SEOConfig ) => {
     twitterTitle: title,
     twitterDescription: description,
     twitterImage: image,
-    robots: config.robots || 'index, follow'
+    robots: config.robots || 'index, follow',
   } )
 
   // Add canonical separately if specified
   if ( config.canonical ) {
     useHead( {
-      link: [ { rel: 'canonical', href: config.canonical } ]
+      link: [ { rel: 'canonical', href: config.canonical } ],
     } )
   }
 }
@@ -56,9 +56,9 @@ export const useStructuredData = ( structuredData: Record<string, any> ) => {
     script: [
       {
         type: 'application/ld+json',
-        innerHTML: JSON.stringify( structuredData )
-      }
-    ]
+        innerHTML: JSON.stringify( structuredData ),
+      },
+    ],
   } )
 }
 
@@ -71,15 +71,15 @@ export const seoConfigs = {
     description:
       'Connect your project to the quantum-resistant Cellframe network through decentralized auctions. Lease computational slots for 8-96 weeks using CELL tokens.',
     keywords:
-      'cellframe auction, slot auction, blockchain auction, CELL token, quantum-resistant network, parachain, decentralized auctions'
+      'cellframe auction, slot auction, blockchain auction, CELL token, quantum-resistant network, parachain, decentralized auctions',
   },
   create: {
     title: 'Project Registration',
     description:
       'Register your project to participate in Cellframe Network slot auctions. Submit your application to connect to the quantum-resistant blockchain network.',
     keywords:
-      'project registration, cellframe auction, application submission, slot auction, blockchain project, parachain slot'
-  }
+      'project registration, cellframe auction, application submission, slot auction, blockchain project, parachain slot',
+  },
 }
 
 /**
@@ -92,5 +92,5 @@ export const homeStructuredData = {
   description:
     'Decentralized platform for connecting projects to quantum-resistant Cellframe network through slot auctions',
   url: 'https://auction.cellframe.net',
-  sameAs: [ 'https://cellframe.net', 'https://t.me/cellframe_net' ]
+  sameAs: [ 'https://cellframe.net', 'https://t.me/cellframe_net' ],
 }

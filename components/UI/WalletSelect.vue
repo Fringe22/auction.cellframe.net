@@ -1,18 +1,19 @@
 <script setup lang="ts">
 import {
-	SelectContent,
-	SelectGroup,
-	SelectItem,
-	SelectItemText,
-	SelectPortal,
-	SelectRoot,
-	SelectTrigger,
-	SelectValue,
-	SelectViewport
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectItemText,
+  SelectPortal,
+  SelectRoot,
+  SelectTrigger,
+  SelectValue,
+  SelectViewport,
 } from 'reka-ui'
 import DefaultCopyButton from '~/components/UI/DefaultCopyButton.vue'
+
 import { useWalletStore } from '~/store/useWalletStore'
-import type { WalletWithData } from '~/types/wallet-dashboard'
+import type { WalletWithData, WalletData } from '~/types/wallet-dashboard'
 
 const walletStore = useWalletStore()
 
@@ -24,8 +25,8 @@ const flattenedWallets = computed( () => {
     network: string
     address: string
     fullName: string
-    originalWallet: any
-    networkData: any
+    originalWallet: WalletWithData
+    networkData: WalletData
   }> = []
 
   walletStore.userWallets.forEach( walletItem => {
@@ -36,7 +37,7 @@ const flattenedWallets = computed( () => {
         address: networkData.address,
         fullName: `${ networkData.network }  —  ${ walletItem.name }`,
         originalWallet: walletItem,
-        networkData
+        networkData,
       } )
     } )
   } )
@@ -64,7 +65,7 @@ interface Wallet {
   address: string
   fullName: string
   originalWallet: WalletWithData
-  networkData: any
+  networkData: WalletData
 }
 
 const handleWalletChange = ( value: Wallet ) => {
@@ -103,7 +104,7 @@ watch(
   () => {
     initializeWallet()
   },
-  { immediate: true }
+  { immediate: true },
 )
 
 watch(
@@ -113,7 +114,7 @@ watch(
       initializeWallet()
     }
   },
-  { immediate: true }
+  { immediate: true },
 )
 </script>
 

@@ -5,12 +5,12 @@ import { copyToast } from '~/utils/toast'
 interface WalletItemProps {
   walletName: string
   address: string
-  balance: number
+  balance: number | string
   currency?: string
 }
 
 const props = withDefaults( defineProps<WalletItemProps>(), {
-  currency: 'CELL'
+  currency: 'CELL',
 } )
 
 const emit = defineEmits( [ 'click' ] )
@@ -42,7 +42,7 @@ const copyToClipboard = async () => {
     isCopying.value = true
     await navigator.clipboard.writeText( props.address )
     copyToast( 'Copied to clipboard', {
-      timeout: 1200
+      timeout: 1200,
     } )
   } catch ( error ) {
     console.error( 'Error copying to clipboard:', error )
@@ -55,10 +55,12 @@ const copyToClipboard = async () => {
 <template>
   <div
     class="wallet-item"
-    @click="emit( 'click' )"
+    @click="emit('click')"
   >
     <div class="wallet-name d-flex column al-start">
-      <span class="h16-semi-bold">{{ walletName }}</span>
+      <span class="h16-semi-bold">
+        {{ walletName }}
+      </span>
       <TooltipProvider :delay-duration="100">
         <TooltipRoot>
           <TooltipTrigger as-child>

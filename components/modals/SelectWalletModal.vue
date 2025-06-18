@@ -2,10 +2,10 @@
 import WalletItem from '~/components/UI/WalletItem.vue'
 import { useCloseModal } from '~/composables/useModal'
 import { useWalletStore } from '~/store/useWalletStore'
-import type { WalletWithData } from '~/types/wallet-dashboard'
+import type { WalletWithData, WalletData, Token } from '~/types/wallet-dashboard'
 
 const props = defineProps( {
-  show: Boolean
+  show: Boolean,
 } )
 
 const emit = defineEmits( [ 'close' ] )
@@ -18,8 +18,8 @@ const flattenedWallets = computed( () => {
     network: string
     address: string
     fullName: string
-    originalWallet: any
-    networkData: any
+    originalWallet: WalletWithData
+    networkData: WalletData
   }> = []
 
   walletStore.userWallets.forEach( walletItem => {
@@ -30,7 +30,7 @@ const flattenedWallets = computed( () => {
         address: networkData.address,
         fullName: `${ networkData.network }  —  ${ walletItem.name }`,
         originalWallet: walletItem,
-        networkData
+        networkData,
       } )
     } )
   } )
@@ -56,12 +56,12 @@ interface Wallet {
   address: string
   fullName: string
   originalWallet: WalletWithData
-  networkData: any
+  networkData: WalletData
 }
 
 const handleWalletClick = ( wallet: Wallet ) => {
   walletStore.setCurrentUserWallet( wallet.originalWallet )
-	useCloseModal( 'selected-wallet' )
+  useCloseModal( 'selected-wallet' )
 }
 </script>
 
@@ -82,7 +82,9 @@ const handleWalletClick = ( wallet: Wallet ) => {
       <div class="check-status-modal__container">
         <div class="check-status-modal__body">
           <div class="check-status-modal__header">
-            <p class="check-status-modal__title h16">Select wallet</p>
+            <p class="check-status-modal__title h16">
+              Select wallet
+            </p>
             <button
               class="check-status-modal__close-btn"
               aria-label="Close modal"
@@ -97,13 +99,13 @@ const handleWalletClick = ( wallet: Wallet ) => {
 
           <div class="check-status-modal__content d-flex column">
             <WalletItem
-              v-for="( wallet, index ) in flattenedWallets"
+              v-for="(wallet, index) in flattenedWallets"
               :key="index"
               :wallet-name="wallet.walletName"
               :address="wallet.address"
-              :balance="10221.56"
+              :balance="wallet.networkData.tokens.find((token: Token) => token.tokenName === 'CELL')?.balance || 0"
               currency="CELL"
-              @click="handleWalletClick( wallet )"
+              @click="handleWalletClick(wallet)"
             />
           </div>
         </div>
