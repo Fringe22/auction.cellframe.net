@@ -12,15 +12,15 @@ export default withNuxt({
       ignoreWhenNoAttributes: true,
       ignoreWhenEmpty: true,
       ignores: ['pre', 'textarea'],
-      externalIgnores: []
+      externalIgnores: [],
     }],
     '@typescript-eslint/no-unused-vars': [
       'error',
       {
         varsIgnorePattern: '^_',
         argsIgnorePattern: '^_',
-        ignoreRestSiblings: true
-      }
+        ignoreRestSiblings: true,
+      },
     ],
 
     '@typescript-eslint/ban-types': 'off',
@@ -52,7 +52,7 @@ export default withNuxt({
       ObjectExpression: 1,
       ImportDeclaration: 1,
       flatTernaryExpressions: false,
-      ignoreComments: false
+      ignoreComments: false,
     }],
     '@stylistic/keyword-spacing': 'off',
     'camelcase': 'off',
@@ -63,25 +63,25 @@ export default withNuxt({
       baseIndent: 1,
       closeBracket: 0,
       alignAttributesVertically: true,
-      ignores: []
+      ignores: [],
     }],
     'vue/script-indent': ['error', 2, {
       baseIndent: 0,
       switchCase: 1,
-      ignores: []
+      ignores: [],
     }],
     'vue/space-in-parens': 'off',
     'vue/max-attributes-per-line': ['error', {
       singleline: {
-        max: 2
+        max: 2,
       },
       multiline: {
-        max: 1
-      }
+        max: 1,
+      },
     }],
     'vue/first-attribute-linebreak': ['error', {
       singleline: 'ignore',
-      multiline: 'below'
+      multiline: 'below',
     }],
     'vue/block-tag-newline': 'off',
 
@@ -89,6 +89,6 @@ export default withNuxt({
     '@stylistic/member-delimiter-style': 'off',
     '@stylistic/no-trailing-spaces': 'off',
     '@stylistic/operator-linebreak': 'off',
-    '@stylistic/quote-props': 'off'
-  }
+    '@stylistic/quote-props': 'off',
+  },
 })

@@ -1,13 +1,18 @@
 <script setup lang="ts">
+interface Tab {
+  label: string
+  value: number
+}
+
 const props = defineProps( {
   tabs: {
-    type: Array,
-    required: true,
+    type: Array as () => Tab[],
+    required: true
   },
   modelValue: {
     type: Number,
-    default: 0,
-  },
+    required: true
+  }
 } )
 
 const emit = defineEmits( [ 'update:modelValue' ] )
@@ -18,23 +23,25 @@ watch(
   val => {
     selectedIndex.value = val
   },
+  { immediate: true }
 )
 
-function selectTab( index: number ) {
-  selectedIndex.value = index
-  emit( 'update:modelValue', index )
+function selectTab( tab: { value: number } ) {
+  selectedIndex.value = tab.value
+  emit( 'update:modelValue', tab.value )
 }
 </script>
 
 <template>
   <div class="tabs">
     <button
-      v-for="(tab, index) in tabs"
-      :key="index"
-      :class="['tab-button h14', { active: selectedIndex === index }]"
-      @click="selectTab(index)"
+      v-for="tab in tabs"
+      :key="tab.value"
+      type="button"
+      :class="['tabs__tab-button h14', { active: selectedIndex === tab.value }]"
+      @click="selectTab( tab )"
     >
-      {{ tab }}
+      {{ tab.label }}
     </button>
   </div>
 </template>
@@ -49,23 +56,23 @@ function selectTab( index: number ) {
   border: 1px solid #2c2c2c;
   height: 100%;
   gap: 8px;
-}
 
-.tab-button {
-  padding: 8px 24px;
-  border: none;
-  border-radius: 9999px;
-  color: $white;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  background-color: #272727;
+  &__tab-button {
+    padding: 8px 24px;
+    border: none;
+    border-radius: 9999px;
+    color: $white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    background-color: #272727;
 
-  &.active {
-    background-color: $primary-light-action;
-  }
+    &.active {
+      background-color: $primary-light-action;
+    }
 
-  &:hover:not(.active) {
-    background-color: rgba(255, 255, 255, 0.1);
+    &:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
   }
 }
 </style>

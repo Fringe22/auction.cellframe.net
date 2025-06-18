@@ -30,12 +30,18 @@ const props = defineProps( {
   },
 } )
 
+const emit = defineEmits( [ 'blur' ] )
+
 const model = defineModel( {
   type: [ String, Number ],
   default: '',
 } )
 
 const inputElement = ref( null )
+
+const handleBlur = ( event ) => {
+  emit( 'blur', event )
+}
 
 defineExpose( {
   inputElement,
@@ -59,6 +65,7 @@ defineExpose( {
         :type="props.type"
         :placeholder="props.placeholder ? ' ' : undefined"
         :maxlength="props.maxlength"
+        @blur="handleBlur"
       >
       <label :for="id">
         {{ props.label }}

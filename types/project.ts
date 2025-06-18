@@ -16,21 +16,20 @@ export interface Project {
   url: string,
 }
 
-export interface ProjectForm {
-  auctionId: string
-  projectName: string
-  siteUrl: string
-  description: string
-  email: string
-  airdropAmount: string
-  type: number
-}
+export const ParticipationType = {
+  CROWDLOAN: 1,
+  PRIVATE: 2,
+} as const
 
-export interface ValidationErrors {
-  auctionId?: string
-  projectName?: string
-  siteUrl?: string
-  description?: string
-  email?: string
-  airdropAmount?: string
+export type ParticipationType = ( typeof ParticipationType )[keyof typeof ParticipationType]
+
+export interface ProjectForm {
+  project_name: string,
+  site_url: string,
+  project_description: string,
+  participation_type: ParticipationType,
+  airdrop_amount: number | string,
+  airdrop_token_symbol?: string
+  contact_email?: string,
+  requested_slot_duration?: number,
 }

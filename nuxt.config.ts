@@ -52,6 +52,7 @@ export default defineNuxtConfig( {
   runtimeConfig: {
     public: {
       NUXT_WALLET_ENGINE_URL: process.env.NUXT_WALLET_ENGINE_URL,
+      NUXT_API_URL: process.env.NUXT_API_URL,
     },
   },
   build: {

@@ -30,6 +30,14 @@ const props = defineProps( {
   padding: 32px;
   border-radius: 8px;
 
+  &__number {
+    margin-bottom: 16px;
+
+    @include phone_wide{
+      margin-bottom: 8px;
+    }
+  }
+
   &__additional-text {
     margin-top: 25px;
   }

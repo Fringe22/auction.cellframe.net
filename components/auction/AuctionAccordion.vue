@@ -251,7 +251,7 @@ const props = defineProps<{
       1fr
       2fr
       1fr
-      auto;
+      1fr;
     align-items: center;
     height: 64px;
     background-color: $black-soft;

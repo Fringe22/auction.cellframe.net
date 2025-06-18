@@ -4,4 +4,7 @@ export const endpoints = {
     wallets: '/?method=GetWallets',
     wallet_data: '/?method=GetDataWallet',
   },
+  project: {
+    create: 'projects/applications'
+  },
 }

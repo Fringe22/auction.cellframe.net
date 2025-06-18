@@ -2,34 +2,38 @@
 const props = defineProps( {
   modelValue: {
     type: String,
-    default: '',
+    default: ''
   },
   maxlength: {
     type: Number,
-    default: 500,
+    default: 500
   },
   label: {
     type: String,
-    default: 'Project description',
+    default: 'Project description'
   },
   id: {
     type: String,
-    default: 'project-description',
+    default: 'project-description'
   },
   error: {
     type: String,
-    default: '',
-  },
+    default: ''
+  }
 } )
 
-const emit = defineEmits( [ 'update:modelValue' ] )
+const emit = defineEmits( [ 'update:modelValue', 'blur' ] )
 
 const description = computed( {
   get: () => props.modelValue,
   set: value => {
     emit( 'update:modelValue', value )
-  },
+  }
 } )
+
+const handleBlur = ( event ) => {
+  emit( 'blur', event )
+}
 </script>
 
 <template>
@@ -43,16 +47,19 @@ const description = computed( {
         v-model="description"
         placeholder=" "
         :maxlength="props.maxlength"
+        @blur="handleBlur"
       />
       <label :for="props.id">
         {{ props.label }}
       </label>
-      <div class="char-counter">
-        {{ description.length }}/{{ props.maxlength }}
-      </div>
+      <ClientOnly>
+        <div class="char-counter">
+          {{ description.length }}/{{ props.maxlength }}
+        </div>
+      </ClientOnly>
     </div>
     <div
-      v-if="description.length >= props.maxlength"
+      v-if="description.length > props.maxlength"
       class="error-text"
     >
       The maximum allowed number of characters is {{ props.maxlength }}
