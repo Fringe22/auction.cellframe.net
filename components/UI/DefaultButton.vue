@@ -147,6 +147,7 @@ const emit = defineEmits( [ 'click' ] )
     }
 
     &--s {
+      @include h16-semi-bold();
       .default-button__content {
         padding: 14px 24px;
       }
