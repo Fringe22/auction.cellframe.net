@@ -11,9 +11,10 @@ import {
   SelectViewport,
 } from 'reka-ui'
 import DefaultCopyButton from '~/components/UI/DefaultCopyButton.vue'
+import DefaultTooltip from '~/components/UI/DefaultTooltip.vue'
 
 import { useWalletStore } from '~/store/useWalletStore'
-import type { WalletWithData, WalletData } from '~/types/wallet-dashboard'
+import type { WalletData, WalletWithData } from '~/types/wallet-dashboard'
 
 const walletStore = useWalletStore()
 
@@ -56,7 +57,7 @@ const selectedWalletDisplay = computed( () => {
   if ( !wallet.value ) {
     return ''
   }
-  return `${ wallet.value.network } — ${ wallet.value.walletName } | ${ shortAddress.value }`
+  return `${ wallet.value.network } — ${ wallet.value.walletName }`
 } )
 
 interface Wallet {
@@ -132,6 +133,14 @@ watch(
         class="selected-wallet"
       >
         {{ selectedWalletDisplay }}
+        <DefaultTooltip>
+          <template #trigger>
+            <span>| {{ shortAddress }}</span>
+          </template>
+          <template #content>
+            {{ wallet?.address }}
+          </template>
+        </DefaultTooltip>
       </div>
       <SelectValue
         v-else

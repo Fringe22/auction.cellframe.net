@@ -78,9 +78,10 @@ const isLiveNow = ref( false )
       </h1>
       <div class="main-page__auction-info d-flex column jc-с al-c">
         <p class="main-page__description h16-light">
-          Projects connect to the Cellframe Network by leasing computation slots in quantum-resistant networks for 8-96
-          weeks. These slots are allocated through decentralized on-chain auctions, where winning projects bond CELL
-          tokens for the lease duration.
+          Projects connect to the Cellframe Network by leasing computation slots in quantum-resistant networks for
+          <span class="t-accent">
+            96 weeks.
+          </span> These slots are allocated through decentralized on-chain auctions, where winning projects bond CELL tokens for the lease duration.
         </p>
         <div
           v-if="isLiveNow"

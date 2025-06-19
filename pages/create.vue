@@ -4,9 +4,9 @@ import DefaultInput from '~/components/UI/DefaultInput.vue'
 import DefaultTabs from '~/components/UI/DefaultTabs.vue'
 import DefaultTextArea from '~/components/UI/DefaultTextArea.vue'
 
-import { successToast } from '~/utils/toast'
 import { useModal } from '~/composables/useModal'
 import { fetchCreateProject } from '~/queries/project_service'
+import { successToast } from '~/utils/toast'
 
 import type { ProjectForm } from '~/types/project'
 import { ParticipationType } from '~/types/project'
@@ -113,7 +113,7 @@ export interface ValidationErrors {
   project_description: string
   participation_type: string
   airdrop_amount: string | number
-  airdrop_token_symbol?: string
+  airdrop_token_symbol: string
   contact_email: string
 }
 
@@ -230,6 +230,13 @@ const validateField = ( fieldName: keyof ValidationErrors ): boolean => {
         isValid = false
       }
       break
+
+    case 'airdrop_token_symbol':
+      if ( !form.airdrop_token_symbol ) {
+        errors.airdrop_token_symbol = 'Token name is required'
+        isValid = false
+      }
+      break
   }
 
   return isValid
@@ -244,7 +251,8 @@ const validateForm = (): boolean => {
     'site_url',
     'project_description',
     'contact_email',
-    'airdrop_amount'
+    'airdrop_amount',
+    'airdrop_token_symbol'
   ]
 
   fieldsToValidate.forEach( fieldName => {
@@ -287,6 +295,7 @@ const resetForm = (): void => {
 }
 
 const submitForm = async (): Promise<void> => {
+  useModal( { modal: 'error' } )
   hasSubmissionAttempt.value = true
 
   if ( !validateForm() ) {
@@ -377,6 +386,16 @@ onBeforeUnmount( () => {
             type="email"
             :error="errors.contact_email"
             @blur="handleFieldBlur('contact_email')"
+          />
+        </div>
+        <div class="create__form-row">
+          <DefaultInput
+            id="airdrop_token_symbol"
+            v-model.trim="form.airdrop_token_symbol"
+            label="Token name"
+            type="text"
+            :error="errors.airdrop_token_symbol"
+            @blur="handleFieldBlur('airdrop_token_symbol')"
           />
         </div>
         <div class="create__form-row">

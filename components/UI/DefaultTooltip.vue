@@ -24,9 +24,13 @@ import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRo
   </TooltipProvider>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .tooltip-trigger {
   cursor: pointer;
+
+  &:hover {
+    color: $primary-light-action;
+  }
 }
 .TooltipContent {
   border-radius: 4px;

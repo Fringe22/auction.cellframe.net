@@ -82,10 +82,6 @@ const emit = defineEmits( [ 'click' ] )
   background-repeat: no-repeat;
   transition: background-position 350ms ease-out;
 
-  @include phone_wide {
-    padding: 8px 10px;
-  }
-
   &[disabled] {
     opacity: 0.6;
     cursor: not-allowed;

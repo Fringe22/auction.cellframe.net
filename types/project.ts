@@ -29,7 +29,7 @@ export interface ProjectForm {
   project_description: string,
   participation_type: ParticipationType,
   airdrop_amount: number | string,
-  airdrop_token_symbol?: string
+  airdrop_token_symbol: string
   contact_email?: string,
   requested_slot_duration?: number,
 }

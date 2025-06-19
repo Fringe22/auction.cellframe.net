@@ -23,6 +23,7 @@ function closeModal() {
   <NotificationModalWrapper
     :show="props.show"
     :is-close-by-esc="true"
+    class="error-modal"
     @close="closeModal"
     @close-by-esc="closeModal"
   >
@@ -42,7 +43,16 @@ function closeModal() {
   </NotificationModalWrapper>
 </template>
 
-<style scoped lang="scss">
+<style lang="scss">
+.error-modal {
+   .notification-modal__container {
+    width: 456px;
+
+    @include phone_wide {
+      width: 100%;
+    }
+  }
+}
 .notification-modal__icon {
   width: 88px;
   height: 88px;
