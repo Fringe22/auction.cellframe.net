@@ -92,6 +92,8 @@ const form = reactive<ProjectForm>( {
   logo: null
 } )
 
+const isAgree = ref( false )
+
 onMounted( () => {
   const storedData = loadFromStorage()
 
@@ -309,7 +311,7 @@ const resetForm = (): void => {
 }
 
 const submitForm = async (): Promise<void> => {
-  if ( !validateForm() ) {
+  if ( !validateForm() || !isAgree.value ) {
     return
   }
 
@@ -408,16 +410,6 @@ onBeforeUnmount( () => {
           />
         </div>
         <div class="create__form-row">
-          <DefaultInput
-            id="airdrop_token_symbol"
-            v-model.trim="form.airdrop_token_symbol"
-            label="Token name"
-            type="text"
-            :error="errors.airdrop_token_symbol"
-            @blur="handleFieldBlur('airdrop_token_symbol')"
-          />
-        </div>
-        <div class="create__form-row">
           <div class="create__form-row--ticker">
             <div class="create__form-row">
               <DefaultInput
@@ -447,12 +439,12 @@ onBeforeUnmount( () => {
           </p>
         </div>
         <div class="create__form-row">
-          <DefaultCheckbox>
+          <DefaultCheckbox v-model="isAgree">
             <template #label>
               <p class="h14">
                 I agree to the
                 <span class="t-accent">
-                  <NuxtLink to="/privacy-policy">
+                  <NuxtLink to="/docs/privacy-policy">
                     privacy policy
                   </NuxtLink>
                 </span>
@@ -463,7 +455,7 @@ onBeforeUnmount( () => {
         <div class="create__form-row create__form-row--button d-flex jc-с al-c">
           <DefaultButton
             type="submit"
-            :is-disabled="isSubmitting"
+            :is-disabled="!isAgree || isSubmitting"
             :is-loading="isSubmitting"
             theme="primary"
             size="s"
@@ -493,6 +485,7 @@ onBeforeUnmount( () => {
     &--button {
       width: 100%;
       margin: 16px auto 0;
+      border-radius:16px;
       box-shadow: $box-shadow;
     }
 

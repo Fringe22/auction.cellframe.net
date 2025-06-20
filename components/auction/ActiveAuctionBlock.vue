@@ -2,6 +2,8 @@
 import AuctionAccordion from '~/components/auction/AuctionAccordion.vue'
 import DefaultButton from '~/components/UI/DefaultButton.vue'
 import { useModal } from '~/composables/useModal'
+import { useWalletStore } from '~/store/useWalletStore'
+
 import type { Project } from '~/types/project'
 
 const props = defineProps( {
@@ -11,7 +13,13 @@ const props = defineProps( {
   },
 } )
 
+const walletStore = useWalletStore()
+
 function openModal() {
+  if ( !walletStore.getWalletId ) {
+    return
+  }
+
   useModal( { modal: 'bid' } )
 }
 </script>
@@ -35,6 +43,7 @@ function openModal() {
           <ClientOnly>
             <DefaultButton
               size="xs"
+              :is-disabled="!walletStore.getWalletId"
               @click.stop="openModal"
             >
               +Bid

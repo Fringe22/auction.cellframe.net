@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import WalletItem from '~/components/UI/WalletItem.vue'
+
+import { useActiveToken } from '~/composables/useActiveToken'
 import { useCloseModal } from '~/composables/useModal'
 import { useWalletStore } from '~/store/useWalletStore'
+
 import type { WalletWithData, WalletData, Token } from '~/types/wallet-dashboard'
 
 const props = defineProps( {
@@ -63,6 +66,10 @@ const handleWalletClick = ( wallet: Wallet ) => {
   walletStore.setCurrentUserWallet( wallet.originalWallet )
   useCloseModal( 'selected-wallet' )
 }
+
+const balanceInActiveToken = ( wallet: Wallet ) => {
+  return wallet.networkData.tokens.find( ( token: Token ) => token.tokenName === useActiveToken() )?.balance || 0
+}
 </script>
 
 <template>
@@ -103,8 +110,8 @@ const handleWalletClick = ( wallet: Wallet ) => {
               :key="index"
               :wallet-name="wallet.walletName"
               :address="wallet.address"
-              :balance="wallet.networkData.tokens.find((token: Token) => token.tokenName === 'CELL')?.balance || 0"
-              currency="CELL"
+              :balance="balanceInActiveToken( wallet )"
+              :currency="useActiveToken()"
               @click="handleWalletClick(wallet)"
             />
           </div>

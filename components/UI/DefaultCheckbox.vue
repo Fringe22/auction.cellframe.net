@@ -1,14 +1,21 @@
 <script setup lang="ts">
 import { CheckboxIndicator, CheckboxRoot } from 'reka-ui'
 
-const checkboxOne = ref( true )
+const emit = defineEmits( [ 'update:model-value' ] )
+
+const handleCheckboxChange = ( value: boolean | 'indeterminate' ) => {
+  if ( value === 'indeterminate' ) {
+    return
+  }
+  emit( 'update:model-value', value )
+}
 </script>
 
 <template>
   <div class="default-checkbox">
     <label class="default-checkbox__inner d-flex al-c">
       <CheckboxRoot
-        v-model="checkboxOne"
+        @update:model-value="handleCheckboxChange"
         class="CheckboxRoot"
       >
         <CheckboxIndicator class="CheckboxIndicator">

@@ -85,7 +85,13 @@ const emit = defineEmits( [ 'click' ] )
   &[disabled] {
     opacity: 0.6;
     cursor: not-allowed;
-    background-color: $gray-4;
+    background-color: $color-font-secondary;
+    background-image: none;
+
+    &:hover {
+      background-color: $color-font-secondary;
+      background-image: none;
+    }
   }
 
   &__color {

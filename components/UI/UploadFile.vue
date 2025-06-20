@@ -172,11 +172,15 @@ const clearFile = () => {
     align-items: center;
     justify-content: center;
     padding: 19px 0;
-    border: 1px dotted $primary-light-action;
+    border: 1px dashed $primary-light-action;
     border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.2s ease;
-    background-color: transparent;
+    background-color: $black-2;
+
+    &:hover {
+      background-color: $light-block;
+    }
 
     &--dragging {
       background-color: rgba($primary-light-action, 0.1);
@@ -184,7 +188,7 @@ const clearFile = () => {
 
     &--has-file {
       justify-content: flex-start;
-      padding: 16px;
+      padding: 8px 16px;
     }
   }
 
@@ -211,9 +215,9 @@ const clearFile = () => {
 
   &__thumbnail {
     flex-shrink: 0;
-    width: 48px;
-    height: 48px;
-    border-radius: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 40px;
     object-fit: cover;
   }
 
