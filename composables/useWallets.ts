@@ -1,4 +1,6 @@
+import { useActiveToken } from '~/composables/useActiveToken'
 import { fetchDashboardWallets, fetchWalletData } from '~/queries/dashboard_service'
+
 import type { Token, WalletDashboardWallets } from '~/types/wallet-dashboard'
 
 export const useWallets = () => {
@@ -14,7 +16,7 @@ export const useWallets = () => {
         fetchWalletData( walletId, wallet.name ).catch( error => {
           console.error( `Error fetching data for wallet ${ wallet.name }:`, error )
           return null
-        } ),
+        } )
       )
 
       const walletsWithDataResults = await Promise.all( walletDataPromises )
@@ -23,7 +25,7 @@ export const useWallets = () => {
         const walletData = walletsWithDataResults[ index ]
         return {
           ...wallet,
-          walletData: walletData?.data || null,
+          walletData: walletData?.data || null
         }
       } )
 
@@ -36,13 +38,15 @@ export const useWallets = () => {
           const filteredWalletData = wallet.walletData.filter(
             networkData =>
               networkData.tokens &&
-              networkData.tokens.some( ( token: Token ) => token.tokenName === 'CELL' && parseFloat( token.balance ) > 0 ),
+              networkData.tokens.some(
+                ( token: Token ) => token.tokenName === useActiveToken() && parseFloat( token.balance ) > 0
+              )
           )
 
           return filteredWalletData.length > 0
             ? {
               ...wallet,
-              walletData: filteredWalletData,
+              walletData: filteredWalletData
             }
             : null
         } )
@@ -56,6 +60,6 @@ export const useWallets = () => {
   }
 
   return {
-    fetchWalletsWithData,
+    fetchWalletsWithData
   }
 }

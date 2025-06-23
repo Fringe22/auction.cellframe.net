@@ -1,12 +1,18 @@
-<script setup>
+<script setup lang="ts">
 import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
 import DefaultButton from '~/components/UI/DefaultButton.vue'
 import DefaultInput from '~/components/UI/DefaultInput.vue'
 
+import { useActiveToken } from '~/composables/useActiveToken'
 import { useModal } from '~/composables/useModal'
+import { useWalletStore } from '~/store/useWalletStore'
+
+import type { Token } from '~/types/wallet-dashboard'
+
+const walletStore = useWalletStore()
 
 const props = defineProps( {
-  show: Boolean,
+  show: Boolean
 } )
 
 const emit = defineEmits( [ 'close' ] )
@@ -15,11 +21,14 @@ function closeModal() {
   emit( 'close' )
 }
 
-const modal = ref( null )
+const MIN_BID_AMOUNT = 1
+const MAX_BID_AMOUNT = 8
 
-const bidAmount = ref( 0 )
+const modal = ref<HTMLDivElement | null>( null )
 
-const sliderValue = ref( [ 8 ] )
+const bidAmount = ref( '' )
+
+const sliderValue = ref( [ MAX_BID_AMOUNT ] )
 
 const isLoading = ref( false )
 
@@ -43,12 +52,22 @@ async function lockFunds() {
 }
 
 const isDisabled = computed( () => {
-  return bidAmount.value === 0 || isLoading.value
+  const amount = Number( bidAmount.value )
+  return !amount || amount < MIN_BID_AMOUNT || amount > balanceInActiveToken.value || isLoading.value
+} )
+
+const currentWalletData = computed( () => {
+  return walletStore.currentUserWallet?.walletData[ 0 ]
+} )
+
+const balanceInActiveToken = computed( () => {
+  const balance = currentWalletData.value?.tokens.find( ( token: Token ) => token.tokenName === useActiveToken() )?.balance
+  return Number( balance ) || 0
 } )
 
 nextTick( () => {
   setTimeout( () => {
-    modal.value.focus()
+    modal.value?.focus()
   }, 500 )
 } )
 </script>
@@ -95,11 +114,14 @@ nextTick( () => {
               id="bid-amount"
               v-model="bidAmount"
               type="number"
-              :label="`Bid amount in $CELL`"
+              :label="`Bid amount in $${useActiveToken()}`"
               theme="dark"
               :disabled="isDisabled"
               class="bid-modal__input"
             />
+            <div class="h14 t-gray">
+              Your balance: {{ balanceInActiveToken }} {{ useActiveToken() }}
+            </div>
             <div class="bid-modal__slider">
               <p class="h14 t-gray">
                 Range:
@@ -110,8 +132,8 @@ nextTick( () => {
               <SliderRoot
                 v-model="sliderValue"
                 class="SliderRoot"
-                :max="8"
-                :min="1"
+                :max="MAX_BID_AMOUNT"
+                :min="MIN_BID_AMOUNT"
                 :step="1"
                 thumb-alignment="contain"
               >
@@ -125,10 +147,10 @@ nextTick( () => {
               </SliderRoot>
               <div class="slider-labels">
                 <span class="slider-label-min h14 t-gray">
-                  1
+                  {{ MIN_BID_AMOUNT }}
                 </span>
                 <span class="slider-label-max h14 t-gray">
-                  8
+                  {{ MAX_BID_AMOUNT }}
                 </span>
               </div>
             </div>
@@ -147,7 +169,8 @@ nextTick( () => {
               <span class="t-accent">
                 an airdrop of the project’s tokens
               </span>
-              if your bid is successful. If your bid does not win, the full amount you locked will be promptly returned to your wallet.
+              if your bid is successful. If your bid does not win, the full amount you locked will be promptly returned
+              to your wallet.
             </div>
           </div>
         </div>
@@ -242,7 +265,7 @@ nextTick( () => {
   &__content {
     padding: 24px;
     gap: 24px;
-    max-height: 500px;
+    max-height: 550px;
     overflow-y: auto;
 
     @include phone_wide {

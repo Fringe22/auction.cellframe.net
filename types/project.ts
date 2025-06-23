@@ -28,8 +28,9 @@ export interface ProjectForm {
   site_url: string,
   project_description: string,
   participation_type: ParticipationType,
-  airdrop_amount: number | string,
-  airdrop_token_symbol?: string
-  contact_email?: string,
-  requested_slot_duration?: number,
+  airdrop_amount: string | number,
+  airdrop_token_symbol: string,
+  contact_email: string,
+  requested_slot_duration: number,
+  logo?: File | null,
 }

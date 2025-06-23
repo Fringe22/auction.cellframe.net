@@ -61,7 +61,7 @@ const copyToClipboard = async () => {
       <span class="h16-semi-bold">
         {{ walletName }}
       </span>
-      <TooltipProvider :delay-duration="100">
+      <TooltipProvider :delay-duration="0">
         <TooltipRoot>
           <TooltipTrigger as-child>
             <button

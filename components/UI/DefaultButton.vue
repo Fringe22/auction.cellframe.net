@@ -82,14 +82,16 @@ const emit = defineEmits( [ 'click' ] )
   background-repeat: no-repeat;
   transition: background-position 350ms ease-out;
 
-  @include phone_wide {
-    padding: 8px 10px;
-  }
-
   &[disabled] {
     opacity: 0.6;
     cursor: not-allowed;
-    background-color: $gray-4;
+    background-color: $color-font-secondary;
+    background-image: none;
+
+    &:hover {
+      background-color: $color-font-secondary;
+      background-image: none;
+    }
   }
 
   &__color {
@@ -151,6 +153,7 @@ const emit = defineEmits( [ 'click' ] )
     }
 
     &--s {
+      @include h16-semi-bold();
       .default-button__content {
         padding: 14px 24px;
       }

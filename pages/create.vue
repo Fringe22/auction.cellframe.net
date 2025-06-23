@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import DefaultButton from '~/components/UI/DefaultButton.vue'
+import DefaultCheckbox from '~/components/UI/DefaultCheckbox.vue'
 import DefaultInput from '~/components/UI/DefaultInput.vue'
 import DefaultTabs from '~/components/UI/DefaultTabs.vue'
 import DefaultTextArea from '~/components/UI/DefaultTextArea.vue'
+import UploadFile from '~/components/UI/UploadFile.vue'
 
-import { successToast } from '~/utils/toast'
 import { useModal } from '~/composables/useModal'
 import { fetchCreateProject } from '~/queries/project_service'
+import { successToast } from '~/utils/toast'
 
 import type { ProjectForm } from '~/types/project'
 import { ParticipationType } from '~/types/project'
@@ -86,8 +88,11 @@ const form = reactive<ProjectForm>( {
   airdrop_amount: '',
   airdrop_token_symbol: '',
   contact_email: '',
-  requested_slot_duration: 1
+  requested_slot_duration: 1,
+  logo: null
 } )
+
+const isAgree = ref( false )
 
 onMounted( () => {
   const storedData = loadFromStorage()
@@ -113,8 +118,9 @@ export interface ValidationErrors {
   project_description: string
   participation_type: string
   airdrop_amount: string | number
-  airdrop_token_symbol?: string
+  airdrop_token_symbol: string
   contact_email: string
+  logo: string
 }
 
 const errors = reactive<ValidationErrors>( {
@@ -124,7 +130,8 @@ const errors = reactive<ValidationErrors>( {
   participation_type: '',
   airdrop_amount: '',
   airdrop_token_symbol: '',
-  contact_email: ''
+  contact_email: '',
+  logo: ''
 } )
 
 const isSubmitting = ref( false )
@@ -211,6 +218,13 @@ const validateField = ( fieldName: keyof ValidationErrors ): boolean => {
       }
       break
 
+    case 'logo':
+      if ( !form.logo ) {
+        errors.logo = 'Project logo is required'
+        isValid = false
+      }
+      break
+
     case 'contact_email':
       if ( !form.contact_email ) {
         errors.contact_email = 'Email is required'
@@ -230,6 +244,13 @@ const validateField = ( fieldName: keyof ValidationErrors ): boolean => {
         isValid = false
       }
       break
+
+    case 'airdrop_token_symbol':
+      if ( !form.airdrop_token_symbol ) {
+        errors.airdrop_token_symbol = 'Token name is required'
+        isValid = false
+      }
+      break
   }
 
   return isValid
@@ -244,7 +265,9 @@ const validateForm = (): boolean => {
     'site_url',
     'project_description',
     'contact_email',
-    'airdrop_amount'
+    'airdrop_amount',
+    'airdrop_token_symbol',
+    'logo'
   ]
 
   fieldsToValidate.forEach( fieldName => {
@@ -271,7 +294,8 @@ const resetForm = (): void => {
     airdrop_amount: '',
     airdrop_token_symbol: '',
     contact_email: '',
-    requested_slot_duration: 1
+    requested_slot_duration: 1,
+    logo: null
   }
 
   Object.assign( form, initialFormValues )
@@ -287,9 +311,7 @@ const resetForm = (): void => {
 }
 
 const submitForm = async (): Promise<void> => {
-  hasSubmissionAttempt.value = true
-
-  if ( !validateForm() ) {
+  if ( !validateForm() || !isAgree.value ) {
     return
   }
 
@@ -369,6 +391,14 @@ onBeforeUnmount( () => {
             @blur="handleFieldBlur('project_description')"
           />
         </div>
+        <div class="create__form-row create__form-row--logo">
+          <UploadFile
+            v-model="form.logo"
+            hint="File format: JPG, SVG or PNG, max 48px and 1MB"
+            :error="errors.logo"
+            @blur="handleFieldBlur('logo')"
+          />
+        </div>
         <div class="create__form-row">
           <DefaultInput
             id="email"
@@ -380,24 +410,52 @@ onBeforeUnmount( () => {
           />
         </div>
         <div class="create__form-row">
-          <DefaultInput
-            id="airdrop"
-            v-model.trim="form.airdrop_amount"
-            label="Airdrop amount"
-            type="number"
-            :min="String(VALIDATION_RULES.airdropAmount.min)"
-            :error="String(errors.airdrop_amount)"
-            @blur="handleFieldBlur('airdrop_amount')"
-          />
+          <div class="create__form-row--ticker">
+            <div class="create__form-row">
+              <DefaultInput
+                id="airdrop"
+                v-model.trim="form.airdrop_token_symbol"
+                label="Token name (Ticker)"
+                type="text"
+                :error="errors.airdrop_token_symbol"
+                @blur="handleFieldBlur('airdrop_token_symbol')"
+              />
+            </div>
+            <div class="create__form-row">
+              <DefaultInput
+                id="airdrop"
+                v-model.trim="form.airdrop_amount"
+                label="Airdrop amount"
+                type="number"
+                :min="String(VALIDATION_RULES.airdropAmount.min)"
+                :error="String(errors.airdrop_amount)"
+                @blur="handleFieldBlur('airdrop_amount')"
+              />
+            </div>
+          </div>
           <p class="create__form-row-text t-gray h14">
             This amount will be distributed among those who voted for your project. In case of loss, the funds will be
             returned to your wallet.
           </p>
         </div>
+        <div class="create__form-row">
+          <DefaultCheckbox v-model="isAgree">
+            <template #label>
+              <p class="h14">
+                I agree to the
+                <span class="t-accent">
+                  <NuxtLink to="/docs/privacy-policy">
+                    privacy policy
+                  </NuxtLink>
+                </span>
+              </p>
+            </template>
+          </DefaultCheckbox>
+        </div>
         <div class="create__form-row create__form-row--button d-flex jc-с al-c">
           <DefaultButton
             type="submit"
-            :is-disabled="isSubmitting"
+            :is-disabled="!isAgree || isSubmitting"
             :is-loading="isSubmitting"
             theme="primary"
             size="s"
@@ -413,7 +471,7 @@ onBeforeUnmount( () => {
 
 <style scoped lang="scss">
 .create {
-  max-width: 762px;
+  max-width: 824px;
   margin: 0 auto;
 
   &__form {
@@ -425,14 +483,25 @@ onBeforeUnmount( () => {
     gap: 16px;
 
     &--button {
-      max-width: 267px;
       width: 100%;
-      margin: 0 auto;
+      margin: 16px auto 0;
+      border-radius:16px;
+      box-shadow: $box-shadow;
+    }
+
+    &--ticker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    &--logo {
+      margin-bottom: 16px;
     }
   }
 
   &__form-row-text {
-    padding: 16px;
+    padding: 16px 0;
   }
 
   &__input-container {

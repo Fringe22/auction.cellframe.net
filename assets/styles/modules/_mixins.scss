@@ -124,6 +124,15 @@
   line-height: 20px;
 }
 
+@mixin h15-rubik {
+  font-family: 'Rubik', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 24px;
+}
+
 @mixin h16-light {
   font-family: 'Inter', sans-serif;
   font-optical-sizing: auto;

@@ -4,6 +4,7 @@ import DefaultButton from '~/components/UI/DefaultButton.vue'
 import DefaultTooltip from '~/components/UI/DefaultTooltip.vue'
 import WalletSelect from '~/components/UI/WalletSelect.vue'
 
+import { useActiveToken } from '~/composables/useActiveToken'
 import { toggleNoScroll, useModal } from '~/composables/useModal'
 import { useWalletStore } from '~/store/useWalletStore'
 import { successToast } from '~/utils/toast'
@@ -25,8 +26,12 @@ function openModal() {
   useModal( { modal: 'check_status' } )
 }
 
-function connectWallet() {
-  emit( 'connectWallet' )
+function actionWithWallet() {
+  if ( walletStore.getWalletId ) {
+    disconnectWallet()
+  } else {
+    emit( 'connectWallet' )
+  }
 }
 
 function disconnectWallet() {
@@ -38,8 +43,12 @@ const currentWalletData = computed( () => {
   return walletStore.currentUserWallet?.walletData[ 0 ]
 } )
 
-const balanceInCell = computed( () => {
-  return currentWalletData.value?.tokens.find( ( token: Token ) => token.tokenName === 'CELL' )?.balance || 0
+const balanceInActiveToken = computed( () => {
+  return currentWalletData.value?.tokens.find( ( token: Token ) => token.tokenName === useActiveToken() )?.balance || 0
+} )
+
+const walletButtonText = computed( () => {
+  return walletStore.getWalletId ? 'Disconnect Wallet' : 'Connect Wallet'
 } )
 </script>
 
@@ -63,9 +72,9 @@ const balanceInCell = computed( () => {
             class="header__balance d-flex al-c jc-с h14-medium"
           >
             <span class="header__balance-value">
-              {{ Number(balanceInCell).toFixed(2) }}
+              {{ Number(balanceInActiveToken).toFixed(2) }}
             </span>
-            $CELL
+            ${{ useActiveToken() }}
             <DefaultTooltip>
               <template #trigger>
                 <div class="header__balance-icon-wrapper">
@@ -77,7 +86,7 @@ const balanceInCell = computed( () => {
                 </div>
               </template>
               <template #content>
-                {{ balanceInCell }}
+                {{ balanceInActiveToken }}
               </template>
             </DefaultTooltip>
           </div>
@@ -91,18 +100,10 @@ const balanceInCell = computed( () => {
           Check status
         </BorderGradientButton>
         <DefaultButton
-          v-if="!walletStore.getWalletId"
           size="xs"
-          @click="connectWallet"
+          @click="actionWithWallet"
         >
-          Connect Wallet
-        </DefaultButton>
-        <DefaultButton
-          v-else
-          size="xs"
-          @click="disconnectWallet"
-        >
-          Disconnect Wallet
+          {{ walletButtonText }}
         </DefaultButton>
       </div>
       <div class="header__actions-buttons--mobile d-flex jc-e">
