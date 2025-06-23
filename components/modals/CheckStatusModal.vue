@@ -1,40 +1,69 @@
-<script setup>
+<script setup lang="ts">
+import AppLoader from '~/components/UI/AppLoader.vue'
+
+import { fetchSearchProject } from '~/queries/project_service'
+import { errorToast } from '~/utils/toast'
+
+import type { ProjectSearch } from '~/types/project'
+
 const props = defineProps( {
-  show: Boolean,
+  show: Boolean
 } )
 
-const isShowResults = ref( false )
+const emit = defineEmits( [ 'close' ] )
 
-const emit = defineEmits( [ 'close', 'search' ] )
+const isShowResults = ref<boolean>( false )
 
-const searchQuery = ref( '' )
+const searchQuery = ref<string>( '' )
+const isHasLoading = ref<boolean>( false )
 
-const searchInputRef = ref( null )
+const searchInputRef = ref<HTMLInputElement | null>( null )
 
 function closeModal() {
   emit( 'close' )
 }
 
-function handleSearch() {
-  if ( searchQuery.value.trim() ) {
-    emit( 'search', searchQuery.value.trim() )
+const projectList = ref<ProjectSearch[]>( [] )
+
+async function handleSearch() {
+  if ( !searchQuery.value.trim() ) {
+    return
+  }
+
+  try {
+    isHasLoading.value = true
+    const { projects } = await fetchSearchProject( searchQuery.value.trim() )
+    projectList.value = projects || []
     isShowResults.value = true
+  } catch {
+    errorToast( 'Something went wrong' )
+    projectList.value = []
+    isShowResults.value = false
+  } finally {
+    isHasLoading.value = false
   }
 }
 
-function handleKeyPress( event ) {
+function handleKeyPress( event: KeyboardEvent ) {
   if ( event.key === 'Enter' ) {
     handleSearch()
   }
 }
+
+function handleInput() {
+  if ( !searchQuery.value.trim() ) {
+    isShowResults.value = false
+    projectList.value = []
+  }
+}
+
+const modal = ref<HTMLDivElement | null>( null )
 
 onMounted( () => {
   nextTick( () => {
     searchInputRef.value?.focus()
   } )
 } )
-
-const modal = ref( null )
 </script>
 
 <template>
@@ -73,11 +102,12 @@ const modal = ref( null )
             <div class="check-status-modal__search-form">
               <input
                 ref="searchInputRef"
-                v-model="searchQuery"
+                v-model.trim="searchQuery"
                 type="text"
                 placeholder="Inter search item"
                 class="check-status-modal__search-input"
                 @keypress="handleKeyPress"
+                @input="handleInput"
               >
               <button
                 class="check-status-modal__search-btn h14"
@@ -93,18 +123,35 @@ const modal = ref( null )
                 />
               </button>
             </div>
-
             <div
-              v-if="isShowResults"
+              v-if="isHasLoading"
+              class="check-status-modal__loader d-flex al-c jc-c"
+            >
+              <AppLoader />
+            </div>
+            <div
+              v-if="!isHasLoading && isShowResults && !projectList.length"
+              class="check-status-modal__result"
+            >
+              <p class="check-status-modal__result-text h14 t-gray t-c">
+                No results found
+              </p>
+            </div>
+            <div
+              v-if="projectList.length"
               class="check-status-modal__body-content"
             >
-              <div class="check-status-modal__result d-flex column">
+              <div
+                v-for="(project, index) in projectList"
+                :key="index"
+                class="check-status-modal__result d-flex column"
+              >
                 <div class="check-status-modal__result-item d-flex al-c jc-sb">
                   <div class="check-status-modal__result-item-title h14-medium">
                     Project ID
                   </div>
                   <div class="check-status-modal__result-item-value h14 t-gray">
-                    123456789012334
+                    {{ project.project_id || 'TBA' }}
                   </div>
                 </div>
                 <div class="check-status-modal__result-item d-flex al-c jc-sb">
@@ -112,7 +159,7 @@ const modal = ref( null )
                     Auction ID
                   </div>
                   <div class="check-status-modal__result-item-value h14 t-gray">
-                    12001
+                    {{ project.auction_id_fk || 'TBA' }}
                   </div>
                 </div>
                 <div class="check-status-modal__result-item d-flex al-c jc-sb">
@@ -120,7 +167,7 @@ const modal = ref( null )
                     Name
                   </div>
                   <div class="check-status-modal__result-item-value h14 t-gray">
-                    KelVPN0x0DAc84a18e5063213cfc4400de2aA0ba6D1EBf73
+                    {{ project.project_name || 'TBA' }}
                   </div>
                 </div>
                 <div class="check-status-modal__result-item d-flex al-c jc-sb">
@@ -128,7 +175,7 @@ const modal = ref( null )
                     Status
                   </div>
                   <div class="check-status-modal__result-item-value h14 t-green">
-                    Passed
+                    {{ project.status === 1 ? 'Passed' : 'Failed' }}
                   </div>
                 </div>
               </div>
@@ -308,12 +355,25 @@ const modal = ref( null )
     }
   }
 
+  &__loader,
+  &__result {
+    margin: 24px 0;
+  }
+
+  &__result {
+    &:not(:last-child) {
+      padding-bottom: 24px;
+      border-bottom: 1px solid $black-soft;
+    }
+  }
+
   &__body-content {
     margin-top: 24px;
     background-color: $light-black;
     border-radius: 8px;
     padding: 16px;
-    gap: 8px;
+    max-height: 325px;
+    overflow-y: auto;
   }
 
   &__result-item {

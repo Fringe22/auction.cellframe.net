@@ -5,6 +5,7 @@ export const endpoints = {
     wallet_data: '/?method=GetDataWallet',
   },
   project: {
-    create: 'projects/applications'
+    create: 'projects/applications',
+    search: 'projects/search',
   },
 }

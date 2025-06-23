@@ -34,3 +34,18 @@ export interface ProjectForm {
   requested_slot_duration: number,
   logo?: File | null,
 }
+
+export interface ProjectSearch {
+  project_name: string,
+  site_url: string,
+  project_description: string,
+  participation_type: ParticipationType,
+  airdrop_amount: number,
+  airdrop_token_symbol: string,
+  contact_email: string,
+  project_id: number | null,
+  auction_id_fk: number | null,
+  status: number,
+  request_timestamp: string,
+  total_votes_sum: number,
+}
