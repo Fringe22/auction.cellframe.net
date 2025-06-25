@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const navigations = [
+const navigation = [
   {
     category: 'Get started',
     title: 'Get started',
@@ -188,7 +188,7 @@ const navigations = [
       <div class="footer__nav">
         <ul class="footer__nav-columns d-flex jc-sb w-100">
           <li
-            v-for="(column, index) in navigations"
+            v-for="(column, index) in navigation"
             :key="index"
           >
             <h3 class="footer__title-column h20">

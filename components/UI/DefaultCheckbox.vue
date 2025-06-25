@@ -15,8 +15,8 @@ const handleCheckboxChange = ( value: boolean | 'indeterminate' ) => {
   <div class="default-checkbox">
     <label class="default-checkbox__inner d-flex al-c">
       <CheckboxRoot
-        @update:model-value="handleCheckboxChange"
         class="CheckboxRoot"
+        @update:model-value="handleCheckboxChange"
       >
         <CheckboxIndicator class="CheckboxIndicator">
           <NuxtIcon name="check" filled />

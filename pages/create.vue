@@ -9,6 +9,7 @@ import UploadFile from '~/components/UI/UploadFile.vue'
 import { useModal } from '~/composables/useModal'
 import { fetchCreateProject } from '~/queries/project_service'
 import { successToast } from '~/utils/toast'
+import { useStaticStore } from '~/store/useStaticStore'
 
 import type { ProjectForm } from '~/types/project'
 import { ParticipationType } from '~/types/project'
@@ -337,6 +338,12 @@ const submitForm = async (): Promise<void> => {
   }
 }
 
+const staticPages = useStaticStore()
+
+const privacyPolicy = computed( () => {
+  return staticPages.pages.find( page => page.slug === 'privacy-policy' )
+} )
+
 onBeforeUnmount( () => {
   saveToStorage( form )
 } )
@@ -444,8 +451,8 @@ onBeforeUnmount( () => {
               <p class="h14">
                 I agree to the
                 <span class="t-accent">
-                  <NuxtLink to="/docs/privacy-policy">
-                    privacy policy
+                  <NuxtLink :to="`/docs/${privacyPolicy?.slug}`">
+                    {{ privacyPolicy?.title }}
                   </NuxtLink>
                 </span>
               </p>

@@ -1,22 +1,40 @@
-<script setup>
-const staticDocument = ref( null )
+<script setup lang="ts">
+import { fetchStaticPageBySlug } from '~/queries/static_service'
+
+const { document } = useRoute().params
+
+const slug = Array.isArray( document ) ? document[ 0 ] : document
+
+const { data: staticDocument } = await useAsyncData( 
+  `static-page-${ slug }`, 
+  async () => {
+    const staticPage = await fetchStaticPageBySlug( slug )
+
+    return staticPage
+  } )
+
+if ( staticDocument.value ) {
+  useHead( {
+    title: staticDocument.value.meta_title
+  } )
+  useSeoMeta( {
+    title: staticDocument.value.meta_title,
+    ogTitle: staticDocument.value.meta_title,
+    description: staticDocument.value.meta_description,
+    ogDescription: staticDocument.value.meta_description,
+  } )
+}
 </script>
 
 <template>
-  <div class="static-page">
-    <template v-if="staticDocument?.content">
-      <div
-        class="static-page__content"
-        v-html="staticDocument?.content"
-      />
-    </template>
-    <template v-else>
-      <div class="static-page__empty-document-nav">
-        <div class="static-page__empty-document-text h56 t-c">
-          Document not found
-        </div>
-      </div>
-    </template>
+  <div
+    v-if="staticDocument"
+    class="static-page"
+  >
+    <div
+      class="static-page__content"
+      v-html="staticDocument.content"
+    />
   </div>
 </template>
 
@@ -35,7 +53,8 @@ const staticDocument = ref( null )
     padding: 16px 16px 80px 16px;
   }
 
-  h2 strong, h2 {
+  h2 strong,
+  h2 {
     @include h28-bold();
     margin-bottom: 24px;
 
@@ -64,7 +83,8 @@ const staticDocument = ref( null )
       }
     }
 
-    p a, a {
+    p a,
+    a {
       transition: all 0.2s;
 
       &:hover {
@@ -82,11 +102,11 @@ const staticDocument = ref( null )
       margin: initial;
     }
 
-    th, td {
-      padding: .4em;
+    th,
+    td {
+      padding: 0.4em;
       border: 1px solid $primary-gray;
     }
   }
 }
-
 </style>
