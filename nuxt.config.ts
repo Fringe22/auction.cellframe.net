@@ -10,6 +10,7 @@ export default defineNuxtConfig( {
 
   plugins: [
     { src: '~/plugins/toast.js', mode: 'client' },
+    { src: '~/plugins/static.ts' },
   ],
   devtools: { enabled: true },
   app: {

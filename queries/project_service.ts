@@ -10,3 +10,13 @@ export const fetchCreateProject = async ( data: ProjectForm ) => {
 
   return response.data
 }
+
+export const fetchSearchProject = async ( query: string ) => {
+  const response = await instance().get( endpoints.project.search, {
+    params: {
+      query,
+    },
+  } )
+
+  return response.data
+}

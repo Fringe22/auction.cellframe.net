@@ -27,7 +27,7 @@ function openModal() {
 }
 
 function actionWithWallet() {
-  if ( walletStore.getWalletId ) {
+  if( walletStore.getWalletId ) {
     disconnectWallet()
   } else {
     emit( 'connectWallet' )
@@ -140,10 +140,9 @@ const walletButtonText = computed( () => {
 
 <style scoped lang="scss">
 .header {
-  position: sticky;
+  position: relative;
   top: 0;
   z-index: 10;
-  backdrop-filter: blur(6px);
   color: $white;
 
   &__logo {

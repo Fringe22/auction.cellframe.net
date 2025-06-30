@@ -8,6 +8,7 @@ import UploadFile from '~/components/UI/UploadFile.vue'
 
 import { useModal } from '~/composables/useModal'
 import { fetchCreateProject } from '~/queries/project_service'
+import { useStaticStore } from '~/store/useStaticStore'
 import { successToast } from '~/utils/toast'
 
 import type { ProjectForm } from '~/types/project'
@@ -42,7 +43,7 @@ const tabs: Tab[] = [
 
 const useLocalStorage = () => {
   const load = (): Partial<ProjectForm> => {
-    if ( !import.meta.client ) return {}
+    if( !import.meta.client ) return {}
 
     try {
       const stored = localStorage.getItem( STORAGE_KEY )
@@ -54,7 +55,7 @@ const useLocalStorage = () => {
   }
 
   const save = ( data: ProjectForm ): void => {
-    if ( !import.meta.client ) return
+    if( !import.meta.client ) return
 
     try {
       localStorage.setItem( STORAGE_KEY, JSON.stringify( data ) )
@@ -64,7 +65,7 @@ const useLocalStorage = () => {
   }
 
   const clear = (): void => {
-    if ( !import.meta.client ) return
+    if( !import.meta.client ) return
 
     try {
       localStorage.removeItem( STORAGE_KEY )
@@ -97,16 +98,16 @@ const isAgree = ref( false )
 onMounted( () => {
   const storedData = loadFromStorage()
 
-  if ( storedData.project_name ) form.project_name = storedData.project_name
-  if ( storedData.site_url ) form.site_url = storedData.site_url
-  if ( storedData.project_description ) form.project_description = storedData.project_description
-  if ( storedData.airdrop_amount ) form.airdrop_amount = storedData.airdrop_amount
-  if ( storedData.airdrop_token_symbol ) form.airdrop_token_symbol = storedData.airdrop_token_symbol
-  if ( storedData.contact_email ) form.contact_email = storedData.contact_email
-  if ( storedData.requested_slot_duration !== undefined )
+  if( storedData.project_name ) form.project_name = storedData.project_name
+  if( storedData.site_url ) form.site_url = storedData.site_url
+  if( storedData.project_description ) form.project_description = storedData.project_description
+  if( storedData.airdrop_amount ) form.airdrop_amount = storedData.airdrop_amount
+  if( storedData.airdrop_token_symbol ) form.airdrop_token_symbol = storedData.airdrop_token_symbol
+  if( storedData.contact_email ) form.contact_email = storedData.contact_email
+  if( storedData.requested_slot_duration !== undefined )
     form.requested_slot_duration = storedData.requested_slot_duration
 
-  if ( storedData.participation_type !== undefined ) {
+  if( storedData.participation_type !== undefined ) {
     form.participation_type = storedData.participation_type
     activeTab.value = storedData.participation_type as ParticipationType
   }
@@ -167,14 +168,14 @@ const descriptionMaxLength = VALIDATION_RULES.description.maxLength
 const clearAllErrors = (): void => {
   Object.keys( errors ).forEach( key => {
     const errorKey = key as keyof ValidationErrors
-    if ( typeof errors[ errorKey ] === 'string' ) {
+    if( typeof errors[ errorKey ] === 'string' ) {
       ;( errors[ errorKey ] as string ) = ''
     }
   } )
 }
 
 const clearFieldError = ( fieldName: keyof ValidationErrors ): void => {
-  if ( typeof errors[ fieldName ] === 'string' ) {
+  if( typeof errors[ fieldName ] === 'string' ) {
     ;( errors[ fieldName ] as string ) = ''
   }
 }
@@ -186,67 +187,67 @@ const validateField = ( fieldName: keyof ValidationErrors ): boolean => {
 
   switch ( fieldName ) {
     case 'project_name':
-      if ( !form.project_name.trim() ) {
+      if( !form.project_name.trim() ) {
         errors.project_name = 'Project name is required'
         isValid = false
-      } else if ( form.project_name.length < projectNameMinLength ) {
+      } else if( form.project_name.length < projectNameMinLength ) {
         errors.project_name = `Project name must contain at least ${ projectNameMinLength } characters`
         isValid = false
       }
       break
 
     case 'site_url':
-      if ( !form.site_url.trim() ) {
+      if( !form.site_url.trim() ) {
         errors.site_url = 'URL is required'
         isValid = false
-      } else if ( !validateUrl( form.site_url ) ) {
+      } else if( !validateUrl( form.site_url ) ) {
         errors.site_url = 'Enter a valid URL (e.g. https://example.com)'
         isValid = false
       }
       break
 
     case 'project_description':
-      if ( !form.project_description.trim() ) {
+      if( !form.project_description.trim() ) {
         errors.project_description = 'Description is required'
         isValid = false
-      } else if ( form.project_description.length < descriptionMinLength ) {
+      } else if( form.project_description.length < descriptionMinLength ) {
         errors.project_description = `Description must contain at least ${ descriptionMinLength } characters`
         isValid = false
-      } else if ( form.project_description.length > descriptionMaxLength ) {
+      } else if( form.project_description.length > descriptionMaxLength ) {
         errors.project_description = `Description must not exceed ${ descriptionMaxLength } characters`
         isValid = false
       }
       break
 
     case 'logo':
-      if ( !form.logo ) {
+      if( !form.logo ) {
         errors.logo = 'Project logo is required'
         isValid = false
       }
       break
 
     case 'contact_email':
-      if ( !form.contact_email ) {
+      if( !form.contact_email ) {
         errors.contact_email = 'Email is required'
         isValid = false
-      } else if ( !validateEmail( form.contact_email ) ) {
+      } else if( !validateEmail( form.contact_email ) ) {
         errors.contact_email = 'Enter a valid email address'
         isValid = false
       }
       break
 
     case 'airdrop_amount':
-      if ( !form.airdrop_amount ) {
+      if( !form.airdrop_amount ) {
         errors.airdrop_amount = 'Airdrop amount is required'
         isValid = false
-      } else if ( !validateNumber( form.airdrop_amount, VALIDATION_RULES.airdropAmount.min ) ) {
+      } else if( !validateNumber( form.airdrop_amount, VALIDATION_RULES.airdropAmount.min ) ) {
         errors.airdrop_amount = `Enter a number greater than ${ VALIDATION_RULES.airdropAmount.min }`
         isValid = false
       }
       break
 
     case 'airdrop_token_symbol':
-      if ( !form.airdrop_token_symbol ) {
+      if( !form.airdrop_token_symbol ) {
         errors.airdrop_token_symbol = 'Token name is required'
         isValid = false
       }
@@ -271,7 +272,7 @@ const validateForm = (): boolean => {
   ]
 
   fieldsToValidate.forEach( fieldName => {
-    if ( !validateField( fieldName ) ) {
+    if( !validateField( fieldName ) ) {
       isValid = false
     }
   } )
@@ -280,7 +281,7 @@ const validateForm = (): boolean => {
 }
 
 const handleFieldBlur = ( fieldName: keyof ValidationErrors ): void => {
-  if ( hasSubmissionAttempt.value ) {
+  if( hasSubmissionAttempt.value ) {
     validateField( fieldName )
   }
 }
@@ -311,7 +312,7 @@ const resetForm = (): void => {
 }
 
 const submitForm = async (): Promise<void> => {
-  if ( !validateForm() || !isAgree.value ) {
+  if( !validateForm() || !isAgree.value ) {
     return
   }
 
@@ -336,6 +337,12 @@ const submitForm = async (): Promise<void> => {
     isSubmitting.value = false
   }
 }
+
+const staticPages = useStaticStore()
+
+const privacyPolicy = computed( () => {
+  return staticPages.pages.find( page => page.slug === 'privacy-policy' )
+} )
 
 onBeforeUnmount( () => {
   saveToStorage( form )
@@ -444,8 +451,8 @@ onBeforeUnmount( () => {
               <p class="h14">
                 I agree to the
                 <span class="t-accent">
-                  <NuxtLink to="/docs/privacy-policy">
-                    privacy policy
+                  <NuxtLink :to="`/docs/${privacyPolicy?.slug}`">
+                    {{ privacyPolicy?.title }}
                   </NuxtLink>
                 </span>
               </p>
