@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import DefaultHeader from '~/components/DefaultHeader.vue'
+import TopUpButton from '~/components/UI/TopUpButton.vue'
 
 import { useDashboardConnection } from '~/composables/useDashboardConnection'
 import { useCloseModal, useModal } from '~/composables/useModal'
@@ -22,7 +23,7 @@ const modals = {
   error: defineAsyncComponent( () => import( '@/components/modals/ErrorModal.vue' ) ),
   select_wallet: defineAsyncComponent( () => import( '@/components/modals/SelectWalletModal.vue' ) ),
   bid: defineAsyncComponent( () => import( '@/components/modals/BidModal.vue' ) ),
-  loading: defineAsyncComponent( () => import( '@/components/modals/GlobalLoadingModal.vue' ) ),
+  loading: defineAsyncComponent( () => import( '@/components/modals/GlobalLoadingModal.vue' ) )
 }
 
 const closeModal = ( key: string ) => {
@@ -37,25 +38,25 @@ async function connectWalletDashboard() {
       data: {
         title: 'Connecting to Cellframe Wallet',
         loadingMessage: 'Please proceed to the Cellframe Wallet and confirm the connection',
-        callback: cancelWalletConnection,
-      },
+        callback: cancelWalletConnection
+      }
     } )
     const wallet: WalletDashboardConnect = await connect( CONNECT_TIMEOUT )
-    if ( wallet.status === RequestStatus.OK ) {
+    if( wallet.status === RequestStatus.OK ) {
       walletStore.setWalletId( wallet.data.id )
       await fetchWallets()
       successToast( 'Wallet connected successfully' )
-    } else if ( wallet.status === RequestStatus.ERROR ) {
+    } else if( wallet.status === RequestStatus.ERROR ) {
       useModal( {
         modal: 'error',
         data: {
           title: 'Connection error',
-          message: wallet.errorMsg || 'Failed to connect to the wallet',
-        },
+          message: wallet.errorMsg || 'Failed to connect to the wallet'
+        }
       } )
     }
   } catch ( error: unknown ) {
-    if ( error instanceof Error && error.name !== 'CanceledError' ) {
+    if( error instanceof Error && error.name !== 'CanceledError' ) {
       errorToast( 'Connection error' )
 
       setTimeout( () => {
@@ -74,7 +75,7 @@ async function fetchWallets() {
   try {
     const walletsWithData = await fetchWalletsWithData( walletStore.getWalletId || '' )
     walletStore.setUserWallets( walletsWithData as unknown as WalletWithData[] )
-    if ( walletsWithData.length ) {
+    if( walletsWithData.length ) {
       useModal( { modal: 'select_wallet' } )
     }
   } catch ( error ) {
@@ -83,14 +84,29 @@ async function fetchWallets() {
   }
 }
 
+function topUp() {
+  scrollTo( {
+    top: 0,
+    behavior: 'smooth'
+  } )
+}
+
+const isShowTopUpButton = ref( false )
+
+function handleScroll() {
+  isShowTopUpButton.value = window.scrollY > 100
+}
+
 onMounted( () => {
-  if ( walletStore.getWalletId ) {
+  window.addEventListener( 'scroll', handleScroll )
+  if( walletStore.getWalletId ) {
     fetchWallets()
   }
 } )
 
 onUnmounted( () => {
-  if ( isConnecting.value ) {
+  window.removeEventListener( 'scroll', handleScroll )
+  if( isConnecting.value ) {
     cancel( 'Component unmounted' )
   }
 } )
@@ -127,6 +143,11 @@ onUnmounted( () => {
       </main>
       <DefaultFooter />
     </NuxtLayout>
+    <TopUpButton
+      v-if="isShowTopUpButton"
+      class="top-up-button"
+      @click="topUp"
+    />
   </div>
 </template>
 
@@ -139,6 +160,17 @@ onUnmounted( () => {
 
   @include phone_wide {
     grid-template-rows: 80px 1fr auto;
+  }
+}
+
+.top-up-button {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+
+  @include phone_wide {
+    bottom: 16px;
+    right: 16px;
   }
 }
 </style>

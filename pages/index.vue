@@ -57,7 +57,7 @@ const activeAuctionProjectList = ref<Project[]>( [
 
 function toInvestBlock() {
   const investBlock = document.querySelector( '.active-auction-block__auctions' )
-  if ( investBlock ) {
+  if( investBlock ) {
     investBlock.scrollIntoView( { behavior: 'smooth', block: 'center' } )
   }
 }

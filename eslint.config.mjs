@@ -38,7 +38,14 @@ export default withNuxt({
     '@stylistic/arrow-parens': 'off',
     '@stylistic/space-before-function-paren': 'off',
     '@stylistic/func-call-spacing': 'off',
-
+    '@stylistic/keyword-spacing': ['error', {
+      before: true,
+      after: true,
+      overrides: {
+        if: { after: false },
+        for: { after: false },
+      },
+    }],
     '@stylistic/no-tabs': 'off',
     '@stylistic/indent': ['error', 2, {
       SwitchCase: 1,
@@ -54,7 +61,6 @@ export default withNuxt({
       flatTernaryExpressions: false,
       ignoreComments: false,
     }],
-    '@stylistic/keyword-spacing': 'off',
     'camelcase': 'off',
     'no-useless-escape': 'off',
 
