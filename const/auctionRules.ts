@@ -7,45 +7,29 @@ interface Rule {
 export const auctionRules: Rule[] = [
   {
     number: '01',
-    text:
-      'The end of the auction is signaled by the expiration' +
-      ' of a candle flame, which was intended to ensure that no ' +
-      'one could know exactly when the auction would end and make the last bid.',
+    text: 'The end of the auction is signaled by the expiration of a candle flame, which was intended to ensure that no one could know exactly when the auction would end and make the last bid.'
   },
   {
     number: '02',
-    text:
-      'Anyone can register their project to participate in our Cellslot auction. ' +
-      'Required are project name, briefing, website, and 1000 CELL tokens deposit ' +
-      '(returns after win or loss in an auction).',
+    text: 'To participate, the team must fill out an application and provide the project`s name and description, website address, and the amount of tokens allocated for the airdrop. If the project wins, these tokens will be distributed among investors. If it loses, the funds will be returned to the team.'
   },
   {
     number: '03',
-    text: 'CellSlots have a range between 1 and 8. Each range point equals to 3 month.',
-    additional_text:
-      'For example, if Alice bids 100 CELL on range 1-3, it gives 300 scores,' +
-      ' Bob bids 200 CELL on range 1-1, and it gives him 200 scores. Joe bids 50 CELL' +
-      ' on 1-8 range, and it gives 400 scores, so Joe won.',
+    text: 'CellSlots use a reward multiplier based on the token lock-up period. 1 period =  3 months (multiplier ranges from ×1 to ×8 for 1–24 months). The longer the lock-up, the higher the multiplier.',
+    additional_text: 'After the auction, the funds are converted based on the chosen multiplier.'
   },
   {
     number: '04',
-    text:
-      'A project could be crowdloan or private. In the case of crowdloan, everybody' +
-      ' can bid on it, receiving project tokens (usually governance, but that’s up to the' +
-      ' project’s owner) for locking their CELL tokens in. If it is a private bid, only the owner can bid.',
+    text: 'In a crowdloan, any participant can place a bid by locking their $CELL tokens and receiving project tokens in return (most often governance tokens, but the specific type is determined by the project owner).',
+    additional_text: 'In private offerings, only the project owner can place a bid.'
   },
   {
     number: '05',
-    text:
-      'Winner gets CellSlot NFT with a unique number. Its number can then be used to' +
-      ' connect CellChain to the Cellframe Backbone or resell it. If this is the case and' +
-      ' the new owner wants to use it to include their project on the backbone, they must ' +
-      'pass the review of the Cellframe team or the Cellframe Governance.',
+    text: 'The auction winner gains the right to connect their project to Cellchain via Cellframe Backbone OR transfer the slot to another participant.',
+    additional_text: 'When transferring the rights, the new owner must undergo verification before using the slot to deploy their project.'
   },
   {
     number: '06',
-    text:
-      'To get a slot for two years, the participant must collect at least 250.000 CELL. ' +
-      'Minimal is 3 month period (31.250 CELL).All this time, CELL will be locked.',
-  },
+    text: 'To secure a slot for two years, a participant must gather at least 250,000 $CELL.'
+  }
 ]
