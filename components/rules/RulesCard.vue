@@ -8,16 +8,16 @@ const props = defineProps( {
 </script>
 
 <template>
-  <div class="rules-card t-s">
+  <div class="rules-card t-s t-gray h14">
     <div class="rules-card__number h20-semi-bold">
       {{ props.card.number }}
     </div>
-    <div class="rules-card__description t-gray h14">
+    <div class="rules-card__description">
       {{ props.card.text }}
     </div>
     <div
       v-if="props.card.additional_text"
-      class="rules-card__additional-text h12-light t-gray"
+      class="rules-card__additional-text"
     >
       {{ props.card.additional_text }}
     </div>
