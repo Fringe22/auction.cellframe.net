@@ -28,7 +28,7 @@ function calculateTimeLeft(): TimeLeft {
   const now = new Date()
   const distance = target.getTime() - now.getTime()
 
-  if ( distance <= 0 ) {
+  if( distance <= 0 ) {
     return { days: 0, hours: 0, minutes: 0, seconds: 0 }
   }
 
@@ -49,7 +49,7 @@ onMounted( () => {
 } )
 
 onUnmounted( () => {
-  if ( intervalId ) {
+  if( intervalId ) {
     clearInterval( intervalId )
     intervalId = null
   }

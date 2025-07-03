@@ -1,13 +1,18 @@
 <script setup lang="ts">
-import CountdownTimer from '~/components/UI/CountdownTimer.vue'
-import DefaultButton from '~/components/UI/DefaultButton.vue'
 import ActiveAuctionBlock from '~/components/auction/ActiveAuctionBlock.vue'
 import AuctionStructure from '~/components/auction/AuctionStructure.vue'
 import EndedAuctionBlock from '~/components/auction/EndedAuctionBlock.vue'
 import RulesCard from '~/components/rules/RulesCard.vue'
+import AppLoader from '~/components/UI/AppLoader.vue'
+import CountdownTimer from '~/components/UI/CountdownTimer.vue'
+import DefaultButton from '~/components/UI/DefaultButton.vue'
+
+import { fetchAuctionList } from '~/queries/auction_service'
+import { useAuctionStore } from '~/store/useAuctionStore'
 
 import { homeStructuredData, seoConfigs, usePageSEO, useStructuredData } from '~/composables/useSEO'
 import { auctionRules } from '~/const/auctionRules'
+import { AuctionStatus, type Auction } from '~/types/auction'
 import type { Project } from '~/types/project'
 
 // SEO meta tags for home page
@@ -15,6 +20,8 @@ usePageSEO( seoConfigs.home )
 
 // Structured data for improved SEO
 useStructuredData( homeStructuredData )
+
+const auctionStore = useAuctionStore()
 
 const activeAuctionProjectList = ref<Project[]>( [
   {
@@ -62,9 +69,105 @@ function toInvestBlock() {
   }
 }
 
-const countDownDate = new Date( 'Jan 1, 2026 00:00:00' )
+const activeAuctionStartDate = computed( () => {
+  if( auction.value ) {
+    return new Date( auction.value.start_time )
+  }
+  return null
+} )
 
-const isLiveNow = ref( false )
+const countDownDate = computed<Date | string>( () => {
+  if( activeAuctionStartDate.value ) {
+    if( activeAuctionStartDate.value.getTime() > Date.now() ) {
+      return activeAuctionStartDate.value
+    }
+    return ''
+  }
+  return ''
+} )
+
+const isLiveNow = computed( () => {
+  if( activeAuctionStartDate.value ) {
+    return activeAuctionStartDate.value.getTime() <= Date.now()
+  }
+  return false
+} )
+
+const infoLiveText = computed( () => {
+  let text = 'Soon'
+  if( !auction.value ) {
+    return text
+  }
+  if( isLiveNow.value ) {
+    text = 'Live now!'
+  }
+  return text
+} )
+
+const auction = ref<Auction | null>( null )
+
+const isLoading = ref<boolean>( true )
+
+const endedAuctionList = ref<Auction[]>( [] )
+
+let endedAuctionsLoaded = false
+const endedAuctionBlockRef = ref<HTMLElement | null>( null )
+let observer: IntersectionObserver | null = null
+
+async function loadEndedAuctions() {
+  if( endedAuctionsLoaded ) return
+  endedAuctionsLoaded = true
+  isLoading.value = true
+  try {
+    const completedList = await fetchAuctionList( AuctionStatus.COMPLETED )
+    if( completedList.length > 0 ) {
+      endedAuctionList.value = completedList
+    }
+  } catch ( error ) {
+    console.error( error )
+  } finally {
+    isLoading.value = false
+  }
+}
+
+onMounted( async () => {
+  isLoading.value = true
+  try {
+    const pendingList = await fetchAuctionList( AuctionStatus.PENDING )
+    if( pendingList.length > 0 ) {
+      auction.value = pendingList[ 0 ]
+    }
+    const activeList = await fetchAuctionList( AuctionStatus.ACTIVE )
+    if( activeList.length > 0 ) {
+      auction.value = activeList[ 0 ]
+      auctionStore.setActiveAuction( auction.value )
+    }
+  } catch ( error ) {
+    console.error( error )
+  } finally {
+    isLoading.value = false
+  }
+
+  observer = new IntersectionObserver( ( entries ) => {
+    entries.forEach( entry => {
+      if( entry.isIntersecting ) {
+        loadEndedAuctions()
+      }
+    } )
+  }, { threshold: 0.2 } )
+
+  if( endedAuctionBlockRef.value ) {
+    observer.observe( endedAuctionBlockRef.value )
+  }
+} )
+
+onBeforeUnmount( () => {
+  if( observer && endedAuctionBlockRef.value ) {
+    observer.unobserve( endedAuctionBlockRef.value )
+  }
+  observer = null
+} )
+
 </script>
 
 <template>
@@ -83,23 +186,30 @@ const isLiveNow = ref( false )
             96 weeks.
           </span> These slots are allocated through decentralized on-chain auctions, where winning projects bond CELL tokens for the lease duration.
         </p>
-        <div
-          v-if="isLiveNow"
-          class="main-page__auction-status h60"
-        >
-          Live now!
+        <div v-if="isLoading" class="main-page__auction-status d-flex jc-c al-c">
+          <AppLoader />
         </div>
-        <div
-          v-else
-          class="main-page__timer"
-        >
-          <div class="main-page__auction-status main-page__auction-status--timer">
-            <CountdownTimer :target-date="countDownDate" />
+        <template v-else>
+          <div
+            v-if="!countDownDate || isLiveNow"
+            class="main-page__auction-status h60"
+          >
+            {{ infoLiveText }}
           </div>
-          <p class="h16-light t-accent">
-            Time to next auction
-          </p>
-        </div>
+          <div
+            v-else
+            class="main-page__timer"
+          >
+            <div class="main-page__auction-status main-page__auction-status--timer">
+              <CountdownTimer
+                :target-date="countDownDate"
+              />
+            </div>
+            <p class="h16-light t-accent">
+              Time to next auction
+            </p>
+          </div>    
+        </template>
         <div class="main-page__actions-buttons d-flex jc-sb">
           <NuxtLink
             to="/create"
@@ -121,7 +231,10 @@ const isLiveNow = ref( false )
           </DefaultButton>
         </div>
       </div>
-      <div class="main-page__auction-block">
+      <div 
+        v-if="auctionStore.activeAuction"
+        class="main-page__auction-block"
+      >
         <ActiveAuctionBlock :projects="activeAuctionProjectList" />
       </div>
       <div class="main-page__rules-block">
@@ -149,8 +262,17 @@ const isLiveNow = ref( false )
           <AuctionStructure />
         </div>
       </div>
-      <div class="main-page__auction-block">
-        <EndedAuctionBlock :projects="activeAuctionProjectList" />
+      <div
+        ref="endedAuctionBlockRef" 
+        class="main-page__auction-block"
+      >
+        <div v-if="isLoading" class="d-flex jc-c al-c">
+          <AppLoader />
+        </div>
+        <EndedAuctionBlock
+          v-else-if="endedAuctionList.length"
+          :auction="endedAuctionList[ 0 ]"
+        />
       </div>
     </div>
   </div>
@@ -176,7 +298,7 @@ const isLiveNow = ref( false )
     padding: 24px 48px;
     background: #1f1f1f;
     box-shadow: $box-shadow;
-    max-width: 361px;
+    max-width: 371px;
     width: 100%;
     border: 1px solid #ffffff4c;
 

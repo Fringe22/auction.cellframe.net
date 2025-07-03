@@ -8,6 +8,9 @@ export const endpoints = {
     create: 'projects/applications',
     search: 'projects/search',
   },
+  auction: {
+    list: 'auctions/list',
+  },
   static: {
     static_pages: 'pages/menu',
     page_by_slug: '{:slug}',

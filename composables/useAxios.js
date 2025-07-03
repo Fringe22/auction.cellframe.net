@@ -14,9 +14,9 @@ export const useDashboardAxiosInstance = () => {
     error => {
       const status = error.response ? error.response.status : null
 
-      if ( status === 401 ) {
+      if( status === 401 ) {
         console.error( 'Unauthorized request for Dashboard' )
-      } else if ( status === 500 ) {
+      } else if( status === 500 ) {
         console.error( 'Server error for Dashboard' )
       } else {
         console.log( error )
@@ -43,9 +43,9 @@ export const useAxiosInstance = () => {
     error => {
       const status = error.response ? error.response.status : null
 
-      if ( status === 401 ) {
+      if( status === 401 ) {
         console.error( 'Unauthorized' )
-      } else if ( status === 500 ) {
+      } else if( status === 500 ) {
         console.error( 'Server error' )
       } else {
         console.error( error )
