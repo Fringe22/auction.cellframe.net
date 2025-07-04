@@ -53,7 +53,7 @@ if( staticDocument.value ) {
   }
 
   h1 {
-    @include h42-bold;
+    @include h56();
     margin-bottom: 56px;
   }
 
