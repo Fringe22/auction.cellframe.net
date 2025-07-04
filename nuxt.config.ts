@@ -52,9 +52,10 @@ export default defineNuxtConfig( {
   css: [ '~/assets/styles/main.scss' ],
   runtimeConfig: {
     public: {
-      NUXT_WALLET_ENGINE_URL: process.env.NUXT_WALLET_ENGINE_URL,
-      NUXT_API_URL: process.env.NUXT_API_URL,
-      NUXT_BASE_URL: process.env.NUXT_BASE_URL,
+      NUXT_PUBLIC_ENV: process.env.NUXT_PUBLIC_ENV,
+      NUXT_PUBLIC_WALLET_ENGINE_URL: process.env.NUXT_PUBLIC_WALLET_ENGINE_URL,
+      NUXT_PUBLIC_API_URL: process.env.NUXT_PUBLIC_API_URL,
+      NUXT_PUBLIC_BASE_URL: process.env.NUXT_PUBLIC_BASE_URL,
     },
   },
   build: {
