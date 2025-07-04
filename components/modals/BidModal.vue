@@ -6,10 +6,12 @@ import DefaultInput from '~/components/UI/DefaultInput.vue'
 import { useActiveToken } from '~/composables/useActiveToken'
 import { useModal } from '~/composables/useModal'
 import { useWalletStore } from '~/store/useWalletStore'
+import { useAuctionStore } from '~/store/useAuctionStore'
 
 import type { Token } from '~/types/wallet-dashboard'
 
 const walletStore = useWalletStore()
+const auctionStore = useAuctionStore()
 
 const props = defineProps( {
   show: Boolean
@@ -22,13 +24,13 @@ function closeModal() {
 }
 
 const MIN_BID_AMOUNT = 1
-const MAX_BID_AMOUNT = 8
+const MAX_BID_AMOUNT = computed( () => auctionStore.activeAuction?.slot_duration )
 
 const modal = ref<HTMLDivElement | null>( null )
 
 const bidAmount = ref( '' )
 
-const sliderValue = ref( [ MAX_BID_AMOUNT ] )
+const sliderValue = ref( [ MAX_BID_AMOUNT.value || 0 ] )
 
 const isLoading = ref( false )
 
@@ -191,8 +193,7 @@ nextTick( () => {
   transition: 0.2s;
 
   &__overlay {
-    opacity: 0.5;
-    background: #3f3c54;
+    background: #b3a3ff3d;
     bottom: 0;
     left: 0;
     right: 0;

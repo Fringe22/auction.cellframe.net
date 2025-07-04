@@ -32,7 +32,7 @@ export interface ProjectForm {
   airdrop_token_symbol: string,
   contact_email: string,
   requested_slot_duration: number,
-  logo?: File | null,
+  logo_file?: File | null,
 }
 
 export interface ProjectSearch {
@@ -48,4 +48,6 @@ export interface ProjectSearch {
   status: number,
   request_timestamp: string,
   total_votes_sum: number,
+  logo_url: string,
+  status_display_name: string,
 }

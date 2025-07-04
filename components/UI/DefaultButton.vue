@@ -97,9 +97,9 @@ const emit = defineEmits( [ 'click' ] )
   &__color {
     &--secondary {
       background-color: $black-2;
-      color: $white;
+      color: $gray-5;
       border-radius: 16px;
-      border: 1px solid #ffffffcc;
+      border: 1px solid #767676;
     }
 
     &--primary {
@@ -167,7 +167,7 @@ const emit = defineEmits( [ 'click' ] )
 
     &--l {
       .default-button__content {
-        padding: 23px 24px;
+        padding: 15px 24px;
       }
       @include h16-semi-bold();
     }

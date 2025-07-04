@@ -26,7 +26,7 @@ function closeModal() {
 const projectList = ref<ProjectSearch[]>( [] )
 
 async function handleSearch() {
-  if ( !searchQuery.value.trim() ) {
+  if( !searchQuery.value.trim() ) {
     return
   }
 
@@ -45,16 +45,30 @@ async function handleSearch() {
 }
 
 function handleKeyPress( event: KeyboardEvent ) {
-  if ( event.key === 'Enter' ) {
+  if( event.key === 'Enter' ) {
     handleSearch()
   }
 }
 
 function handleInput() {
-  if ( !searchQuery.value.trim() ) {
+  if( !searchQuery.value.trim() ) {
     isShowResults.value = false
     projectList.value = []
   }
+}
+
+const runtimeConfig = useRuntimeConfig()
+
+const imageUrl = computed( () => {
+  return runtimeConfig.public.NUXT_BASE_URL
+} )
+
+const getIconProject = ( project: ProjectSearch ) => {
+  if( !project.logo_url ) {
+    return '/empty-icon.svg'
+  }
+
+  return `${ imageUrl.value }${ project.logo_url }`
 }
 
 const modal = ref<HTMLDivElement | null>( null )
@@ -105,7 +119,7 @@ onMounted( () => {
                 v-model.trim="searchQuery"
                 type="text"
                 placeholder="Inter search item"
-                class="check-status-modal__search-input"
+                class="check-status-modal__search-input h14"
                 @keypress="handleKeyPress"
                 @input="handleInput"
               >
@@ -167,6 +181,11 @@ onMounted( () => {
                     Name
                   </div>
                   <div class="check-status-modal__result-item-value h14 t-gray">
+                    <img
+                      :src="getIconProject( project )"
+                      :alt="project.project_name"
+                      class="check-status-modal__result-item-icon"
+                    >
                     {{ project.project_name || 'TBA' }}
                   </div>
                 </div>
@@ -175,7 +194,7 @@ onMounted( () => {
                     Status
                   </div>
                   <div class="check-status-modal__result-item-value h14 t-green">
-                    {{ project.status === 1 ? 'Passed' : 'Failed' }}
+                    {{ project.status_display_name }}
                   </div>
                 </div>
               </div>
@@ -200,8 +219,7 @@ onMounted( () => {
   transition: 0.2s;
 
   &__overlay {
-    opacity: 0.5;
-    background: #3f3c54;
+    background: #b3a3ff3d;
     bottom: 0;
     left: 0;
     right: 0;
@@ -301,7 +319,8 @@ onMounted( () => {
     transition: all 0.2s;
 
     &::placeholder {
-      color: rgba(255, 255, 255, 0.6);
+      @include h14();
+      color: $gray-5;
     }
 
     &:focus {
@@ -389,6 +408,14 @@ onMounted( () => {
     @include phone_wide {
       line-height: 17px;
     }
+  }
+
+  &__result-item-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
   }
 }
 </style>

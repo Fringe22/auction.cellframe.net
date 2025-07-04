@@ -2,6 +2,7 @@
 import AuctionAccordion from '~/components/auction/AuctionAccordion.vue'
 import DefaultButton from '~/components/UI/DefaultButton.vue'
 import { useModal } from '~/composables/useModal'
+import { useAuctionStore } from '~/store/useAuctionStore'
 import { useWalletStore } from '~/store/useWalletStore'
 
 import type { Project } from '~/types/project'
@@ -14,14 +15,33 @@ const props = defineProps( {
 } )
 
 const walletStore = useWalletStore()
+const auctionStore = useAuctionStore()
 
 function openModal() {
-  if ( !walletStore.getWalletId ) {
-    return
-  }
+  // if( !walletStore.getWalletId ) {
+  //   return
+  // }
 
   useModal( { modal: 'bid' } )
 }
+
+function formatDate( dateString: string ): string {
+  if( !dateString ) return ''
+  const date = new Date( dateString )
+  return date.toLocaleDateString( 'en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  } )
+}
+
+const startDate = computed( () => {
+  return formatDate( auctionStore.activeAuction?.start_time || '' )
+} )
+
+const endDate = computed( () => {
+  return formatDate( auctionStore.activeAuction?.end_time_formal || '' )
+} )
 </script>
 
 <template>
@@ -34,7 +54,7 @@ function openModal() {
         </span>
       </p>
       <p class="h16-light active-auction-block__date">
-        Leasing: May 25, 2025 - August 1, 2026
+        Leasing: {{ startDate }} - {{ endDate }}
       </p>
     </div>
     <div class="active-auction-block__auctions">
@@ -43,7 +63,6 @@ function openModal() {
           <ClientOnly>
             <DefaultButton
               size="xs"
-              :is-disabled="!walletStore.getWalletId"
               @click.stop="openModal"
             >
               +Bid

@@ -6,7 +6,11 @@ import type { ProjectForm } from '~/types/project'
 const instance = useAxiosInstance
 
 export const fetchCreateProject = async ( data: ProjectForm ) => {
-  const response = await instance().post( endpoints.project.create, data )
+  const response = await instance().post( endpoints.project.create, data, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  } )
 
   return response.data
 }

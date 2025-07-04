@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AxiosError } from 'axios'
 import DefaultButton from '~/components/UI/DefaultButton.vue'
 import DefaultCheckbox from '~/components/UI/DefaultCheckbox.vue'
 import DefaultInput from '~/components/UI/DefaultInput.vue'
@@ -9,7 +10,7 @@ import UploadFile from '~/components/UI/UploadFile.vue'
 import { useModal } from '~/composables/useModal'
 import { fetchCreateProject } from '~/queries/project_service'
 import { useStaticStore } from '~/store/useStaticStore'
-import { successToast } from '~/utils/toast'
+import { successToast, errorToast } from '~/utils/toast'
 
 import type { ProjectForm } from '~/types/project'
 import { ParticipationType } from '~/types/project'
@@ -90,7 +91,7 @@ const form = reactive<ProjectForm>( {
   airdrop_token_symbol: '',
   contact_email: '',
   requested_slot_duration: 1,
-  logo: null
+  logo_file: null
 } )
 
 const isAgree = ref( false )
@@ -121,7 +122,6 @@ export interface ValidationErrors {
   airdrop_amount: string | number
   airdrop_token_symbol: string
   contact_email: string
-  logo: string
 }
 
 const errors = reactive<ValidationErrors>( {
@@ -132,7 +132,6 @@ const errors = reactive<ValidationErrors>( {
   airdrop_amount: '',
   airdrop_token_symbol: '',
   contact_email: '',
-  logo: ''
 } )
 
 const isSubmitting = ref( false )
@@ -219,13 +218,6 @@ const validateField = ( fieldName: keyof ValidationErrors ): boolean => {
       }
       break
 
-    case 'logo':
-      if( !form.logo ) {
-        errors.logo = 'Project logo is required'
-        isValid = false
-      }
-      break
-
     case 'contact_email':
       if( !form.contact_email ) {
         errors.contact_email = 'Email is required'
@@ -268,7 +260,6 @@ const validateForm = (): boolean => {
     'contact_email',
     'airdrop_amount',
     'airdrop_token_symbol',
-    'logo'
   ]
 
   fieldsToValidate.forEach( fieldName => {
@@ -296,7 +287,7 @@ const resetForm = (): void => {
     airdrop_token_symbol: '',
     contact_email: '',
     requested_slot_duration: 1,
-    logo: null
+    logo_file: null
   }
 
   Object.assign( form, initialFormValues )
@@ -331,8 +322,12 @@ const submitForm = async (): Promise<void> => {
     successToast( 'Successfully submitted' )
 
     resetForm()
-  } catch ( error ) {
-    console.error( 'Error submitting form:', error )
+  } catch ( error: unknown ) {
+    if( error instanceof AxiosError && error.response?.data?.detail ) {
+      errorToast( error.response.data.detail, {} )
+    } else {
+      errorToast( 'Произошла ошибка при отправке формы', {} )
+    }
   } finally {
     isSubmitting.value = false
   }
@@ -400,10 +395,8 @@ onBeforeUnmount( () => {
         </div>
         <div class="create__form-row create__form-row--logo">
           <UploadFile
-            v-model="form.logo"
+            v-model="form.logo_file"
             hint="File format: JPG, SVG or PNG, max 48px and 1MB"
-            :error="errors.logo"
-            @blur="handleFieldBlur('logo')"
           />
         </div>
         <div class="create__form-row">
@@ -448,7 +441,7 @@ onBeforeUnmount( () => {
         <div class="create__form-row">
           <DefaultCheckbox v-model="isAgree">
             <template #label>
-              <p class="h14">
+              <p class="h14 t-gray">
                 I agree to the
                 <span class="t-accent">
                   <NuxtLink :to="`/docs/${privacyPolicy?.slug}`">

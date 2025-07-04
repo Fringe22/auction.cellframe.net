@@ -22,10 +22,5 @@ logs
 .vscode/
 .cursor/
 
-# Local env files
-.env
-.env.*
-!.env.example
-
 # ESLint cache
 .eslintcache

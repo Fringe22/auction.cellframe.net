@@ -13,7 +13,7 @@ const { data: staticDocument } = await useAsyncData(
     return staticPage
   } )
 
-if ( staticDocument.value ) {
+if( staticDocument.value ) {
   useHead( {
     title: staticDocument.value.meta_title
   } )
@@ -29,7 +29,7 @@ if ( staticDocument.value ) {
 <template>
   <div
     v-if="staticDocument"
-    class="static-page"
+    class="static-page main-page page"
   >
     <div
       class="static-page__content"
@@ -43,7 +43,6 @@ if ( staticDocument.value ) {
   max-width: 1095px;
   width: 100%;
   margin: 0 auto;
-  padding: 40px 16px 160px 16px;
 
   @include tablet {
     padding: 30px 16px 120px 16px;
@@ -51,6 +50,11 @@ if ( staticDocument.value ) {
 
   @include phone_wide {
     padding: 16px 16px 80px 16px;
+  }
+
+  h1 {
+    @include h42-bold;
+    margin-bottom: 56px;
   }
 
   h2 strong,
@@ -67,7 +71,7 @@ if ( staticDocument.value ) {
   &__content {
     @include h16-light();
 
-    p {
+    p, ul, ol, h3, h4, h5, h6 {
       margin-bottom: 16px;
 
       @include phone_wide {
@@ -86,13 +90,15 @@ if ( staticDocument.value ) {
     p a,
     a {
       transition: all 0.2s;
+      color: $accent-secondary;
 
       &:hover {
-        color: $primary;
+        color: $primary-light-action;
       }
     }
 
-    ul li {
+    ul li,
+    ol li {
       list-style: inside;
     }
 
