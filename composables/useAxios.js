@@ -33,7 +33,7 @@ export const useAxiosInstance = () => {
   const config = useRuntimeConfig()
 
   const instance = axios.create( {
-    baseURL: config.public.NUXT_API_URL,
+    baseURL: config.public.NUXT_PUBLIC_API_URL,
     headers: {},
     params: {},
   } )
