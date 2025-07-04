@@ -223,6 +223,7 @@ onBeforeUnmount( () => {
             </DefaultButton>
           </NuxtLink>
           <DefaultButton
+            v-if="auctionStore.activeAuction"
             :theme="'primary'"
             class="main-page__actions-button w-100"
             @click="toInvestBlock"
@@ -274,7 +275,7 @@ onBeforeUnmount( () => {
           <EndedAuctionBlock
             v-for="auction in endedAuctionList"
             :key="auction.id"
-            :auction-list="endedAuctionList"
+            :auction="auction"
           />
           <div v-if="endedAuctionList.length > 1" class="main-page__show-more-button-block">
             <DefaultButton

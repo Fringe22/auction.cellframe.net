@@ -441,7 +441,7 @@ onBeforeUnmount( () => {
         <div class="create__form-row">
           <DefaultCheckbox v-model="isAgree">
             <template #label>
-              <p class="h14">
+              <p class="h14 t-gray">
                 I agree to the
                 <span class="t-accent">
                   <NuxtLink :to="`/docs/${privacyPolicy?.slug}`">

@@ -48,4 +48,6 @@ export interface ProjectSearch {
   status: number,
   request_timestamp: string,
   total_votes_sum: number,
+  logo_url: string,
+  status_display_name: string,
 }

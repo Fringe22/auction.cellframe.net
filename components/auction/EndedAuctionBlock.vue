@@ -4,10 +4,28 @@ import DefaultLabel from '~/components/UI/DefaultLabel.vue'
 import type { Auction } from '~/types/auction'
 
 const props = defineProps( {
-  auctionList: {
-    type: Object as PropType<Auction[]>,
+  auction: {
+    type: Object as PropType<Auction>,
     default: () => {}
   }
+} )
+
+function formatDate( dateString: string ): string {
+  if( !dateString ) return ''
+  const date = new Date( dateString )
+  return date.toLocaleDateString( 'en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  } )
+}
+
+const startDate = computed( () => {
+  return formatDate( props.auction?.start_time || '' )
+} )
+
+const endDate = computed( () => {
+  return formatDate( props.auction?.end_time_formal || '' )
 } )
 </script>
 
@@ -15,7 +33,7 @@ const props = defineProps( {
   <div class="ended-auction-block">
     <div class="ended-auction-block__header d-flex al-c jc-c">
       <p class="ended-auction-block__title h28-bold">
-        {{ props.auctionList[0].auction_title }}
+        {{ props.auction.auction_title }}
       </p>
       <DefaultLabel
         :text="'Ended'"
@@ -23,10 +41,10 @@ const props = defineProps( {
       />
     </div>
     <p class="h14 ended-auction-block__date t-gray">
-      Leasing: May 25, 2025 - August 1, 2026
+      Leasing: {{ startDate }} - {{ endDate }}
     </p>
     <div class="ended-auction-block__auctions">
-      <AuctionAccordion :projects="props.auctionList[0].projects || []">
+      <AuctionAccordion :projects="props.auction.projects || []">
         <template #winner>
           <span class="h14-bold t-green">
             WINNER

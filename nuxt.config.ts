@@ -54,6 +54,7 @@ export default defineNuxtConfig( {
     public: {
       NUXT_WALLET_ENGINE_URL: process.env.NUXT_WALLET_ENGINE_URL,
       NUXT_API_URL: process.env.NUXT_API_URL,
+      NUXT_BASE_URL: process.env.NUXT_BASE_URL,
     },
   },
   build: {
