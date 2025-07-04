@@ -26,7 +26,7 @@ function closeModal() {
 const projectList = ref<ProjectSearch[]>( [] )
 
 async function handleSearch() {
-  if ( !searchQuery.value.trim() ) {
+  if( !searchQuery.value.trim() ) {
     return
   }
 
@@ -45,13 +45,13 @@ async function handleSearch() {
 }
 
 function handleKeyPress( event: KeyboardEvent ) {
-  if ( event.key === 'Enter' ) {
+  if( event.key === 'Enter' ) {
     handleSearch()
   }
 }
 
 function handleInput() {
-  if ( !searchQuery.value.trim() ) {
+  if( !searchQuery.value.trim() ) {
     isShowResults.value = false
     projectList.value = []
   }
@@ -105,7 +105,7 @@ onMounted( () => {
                 v-model.trim="searchQuery"
                 type="text"
                 placeholder="Inter search item"
-                class="check-status-modal__search-input"
+                class="check-status-modal__search-input h14"
                 @keypress="handleKeyPress"
                 @input="handleInput"
               >
@@ -200,8 +200,7 @@ onMounted( () => {
   transition: 0.2s;
 
   &__overlay {
-    opacity: 0.5;
-    background: #3f3c54;
+    background: #b3a3ff3d;
     bottom: 0;
     left: 0;
     right: 0;
@@ -301,7 +300,8 @@ onMounted( () => {
     transition: all 0.2s;
 
     &::placeholder {
-      color: rgba(255, 255, 255, 0.6);
+      @include h14();
+      color: $gray-5;
     }
 
     &:focus {

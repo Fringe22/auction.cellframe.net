@@ -133,8 +133,7 @@ const balanceInActiveToken = ( wallet: Wallet ) => {
   transition: 0.2s;
 
   &__overlay {
-    opacity: 0.5;
-    background: #3f3c54;
+    background: #b3a3ff3d;
     bottom: 0;
     left: 0;
     right: 0;

@@ -239,7 +239,8 @@ onBeforeUnmount( () => {
       </div>
       <div class="main-page__rules-block">
         <div class="main-page__rules-block-title h42-bold">
-          Rules of <span class="t-accent">
+          Rules of 
+          <span class="t-accent">
             Cellframe Auction
           </span>
         </div>
@@ -264,15 +265,28 @@ onBeforeUnmount( () => {
       </div>
       <div
         ref="endedAuctionBlockRef" 
-        class="main-page__auction-block"
+        class="main-page__auction-block main-page__auction-block--ended d-flex column"
       >
         <div v-if="isLoading" class="d-flex jc-c al-c">
           <AppLoader />
         </div>
-        <EndedAuctionBlock
-          v-else-if="endedAuctionList.length"
-          :auction="endedAuctionList[ 0 ]"
-        />
+        <template v-else-if="endedAuctionList.length">
+          <EndedAuctionBlock
+            v-for="auction in endedAuctionList"
+            :key="auction.id"
+            :auction-list="endedAuctionList"
+          />
+          <div v-if="endedAuctionList.length > 1" class="main-page__show-more-button-block">
+            <DefaultButton
+              :color="'secondary'"
+              :theme="'primary'"
+              :size="'l'"
+              class="main-page__show-more-button"
+            >
+              Show more
+            </DefaultButton>
+          </div>
+        </template>
       </div>
     </div>
   </div>
@@ -365,6 +379,10 @@ onBeforeUnmount( () => {
     @include phone_wide {
       margin-top: 60px;
     }
+
+    &--ended {
+      gap: 64px;
+    }
   }
 
   &__rules-block,
@@ -400,6 +418,17 @@ onBeforeUnmount( () => {
     @include phone_wide {
       grid-template-columns: repeat(1, 1fr);
     }
+  }
+
+  &__show-more-button-block {
+    max-width: 267px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  &__show-more-button {
+    width: 100%;
+    box-shadow: $box-shadow;
   }
 }
 </style>
