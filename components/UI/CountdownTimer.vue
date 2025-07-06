@@ -114,6 +114,7 @@ onUnmounted( () => {
     font-variant-numeric: tabular-nums;
     @include tablet {
       font-size: 42px;
+      line-height: 46px;
     }
   }
 

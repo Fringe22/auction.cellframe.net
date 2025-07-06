@@ -8,7 +8,7 @@ export const useWallets = () => {
     try {
       const wallets: WalletDashboardWallets = await fetchDashboardWallets( walletId )
 
-      if ( !wallets.data || wallets.data.length === 0 ) {
+      if( !wallets.data || wallets.data.length === 0 ) {
         return []
       }
 
@@ -31,7 +31,7 @@ export const useWallets = () => {
 
       const filteredWallets = walletsWithData
         .map( wallet => {
-          if ( !wallet.walletData || !Array.isArray( wallet.walletData ) || wallet.walletData.length === 0 ) {
+          if( !wallet.walletData || !Array.isArray( wallet.walletData ) || wallet.walletData.length === 0 ) {
             return null
           }
 

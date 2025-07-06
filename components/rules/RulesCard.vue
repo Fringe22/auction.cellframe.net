@@ -31,6 +31,7 @@ const props = defineProps( {
   border-radius: 8px;
 
   &__number {
+    color: $white;
     margin-bottom: 16px;
 
     @include phone_wide{
