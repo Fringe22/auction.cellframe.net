@@ -10,7 +10,7 @@ export const useDashboardConnection = () => {
   let abortController: AbortController | null = null
 
   const connect = async ( timeout = 60000 ) => {
-    if ( isConnecting.value ) {
+    if( isConnecting.value ) {
       console.warn( 'Connection already in progress' )
       return
     }
@@ -34,9 +34,9 @@ export const useDashboardConnection = () => {
     } catch ( error: any ) {
       isConnected.value = false
 
-      if ( error.name === 'AbortError' ) {
+      if( error.name === 'AbortError' ) {
         connectionError.value = 'Connection was canceled'
-      } else if ( error.message?.includes( 'timeout' ) ) {
+      } else if( error.message?.includes( 'timeout' ) ) {
         connectionError.value = 'Connection timeout'
       } else {
         connectionError.value = error.message || 'Connection error'
@@ -49,7 +49,7 @@ export const useDashboardConnection = () => {
   }
 
   const cancel = ( reason = 'Connection canceled by user' ) => {
-    if ( abortController && isConnecting.value ) {
+    if( abortController && isConnecting.value ) {
       abortController.abort( reason )
     } else {
       console.warn( 'No active connection to cancel' )
@@ -63,7 +63,7 @@ export const useDashboardConnection = () => {
   }
 
   const disconnect = () => {
-    if ( isConnecting.value ) {
+    if( isConnecting.value ) {
       cancel( 'Disconnect from dashboard' )
     }
 

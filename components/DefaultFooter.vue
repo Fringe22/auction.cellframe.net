@@ -265,8 +265,7 @@ const navigation = [
   position: relative;
   z-index: 1;
   gap: 88px;
-  color: $white;
-
+  
   &__inner {
     padding-top: 33px;
 
@@ -281,6 +280,7 @@ const navigation = [
 
   &__nav-columns {
     flex-wrap: wrap;
+    color: $gray-4;
 
     @include tablet {
       gap: 40px;
@@ -289,6 +289,7 @@ const navigation = [
   }
 
   &__title-column {
+    color: $white;
     display: block;
     margin-bottom: 24px;
   }
@@ -316,6 +317,7 @@ const navigation = [
   }
 
   &__bottom-panel-inner {
+    color: $gray-4;
     padding-bottom: 5px;
 
     @include phone_wide {

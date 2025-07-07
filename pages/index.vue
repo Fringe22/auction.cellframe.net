@@ -242,7 +242,7 @@ onBeforeUnmount( () => {
         <div class="main-page__rules-block-title h42-bold">
           Rules of 
           <span class="t-accent">
-            Cellframe Auction
+            Cellframe Auctions
           </span>
         </div>
         <div class="main-page__rules-block-cards">
@@ -257,7 +257,7 @@ onBeforeUnmount( () => {
         <div class="main-page__structure-block-title h42-bold">
           Auctions
           <span class="t-accent">
-            structure
+            Structure
           </span>
         </div>
         <div class="main-page__structure-block-rules w-100">
@@ -304,6 +304,10 @@ onBeforeUnmount( () => {
   &__auction-info {
     margin-top: 48px;
     max-width: 762px;
+
+    @include phone_wide {
+      margin-top: 24px;
+    }
   }
 
   &__auction-status {
@@ -342,6 +346,7 @@ onBeforeUnmount( () => {
 
     @include phone_wide {
       width: 100%;
+      margin-bottom: 48px;
     }
   }
 
@@ -417,7 +422,9 @@ onBeforeUnmount( () => {
     }
 
     @include phone_wide {
+      margin-top: 32px;
       grid-template-columns: repeat(1, 1fr);
+      gap: 16px;
     }
   }
 

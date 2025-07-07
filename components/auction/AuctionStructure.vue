@@ -13,8 +13,10 @@
       </div>
       <div class="auction-structure__rule-img">
         <img
-          src="/structure1.png"
+          src="/structure_1_desktop.svg"
+          srcset="/structure_1_mobile.svg 1x, /structure_1_desktop.svg 2x"
           alt="structure"
+          loading="lazy"
         >
       </div>
     </div>
@@ -31,7 +33,9 @@
       </div>
       <div class="auction-structure__rule-img">
         <img
-          src="/structure2.png"
+          src="/structure_2_desktop.svg"
+          srcset="/structure_2_mobile.svg 1x, /structure_2_desktop.svg 2x"
+          loading="lazy"
           alt="structure"
         >
       </div>
@@ -42,6 +46,10 @@
 <style scoped lang="scss">
 .auction-structure {
   gap: 64px;
+
+  @include phone_wide {
+      gap: 24px;
+    }
 
   &__rule {
     @include phone_wide {

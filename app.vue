@@ -5,6 +5,7 @@ import TopUpButton from '~/components/UI/TopUpButton.vue'
 import { useDashboardConnection } from '~/composables/useDashboardConnection'
 import { useCloseModal, useModal } from '~/composables/useModal'
 
+import { useActiveToken } from '~/composables/useActiveToken'
 import { useWallets } from '~/composables/useWallets'
 import { RequestStatus } from '~/const/requestStatus'
 import { useWalletStore } from '~/store/useWalletStore'
@@ -77,6 +78,14 @@ async function fetchWallets() {
     walletStore.setUserWallets( walletsWithData as unknown as WalletWithData[] )
     if( walletsWithData.length ) {
       useModal( { modal: 'select_wallet' } )
+    } else {
+      useModal(
+        { 
+          modal: 'error', 
+          data: {
+            title: 'Fetch Wallets', 
+            message: `No wallets found with $${ useActiveToken() } token. Please top up your wallet with tokens.` }
+        } )
     }
   } catch ( error ) {
     console.error( error )
@@ -99,6 +108,7 @@ function handleScroll() {
 
 onMounted( () => {
   window.addEventListener( 'scroll', handleScroll )
+
   if( walletStore.getWalletId ) {
     fetchWallets()
   }
