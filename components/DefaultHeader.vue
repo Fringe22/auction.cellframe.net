@@ -125,8 +125,9 @@ const walletButtonText = computed( () => {
   >
     <div class="mobile-sidebar__inner">
       <ul class="mobile-sidebar__nav-list d-flex column">
-        <li class="mobile-sidebar__nav-item h20-semi-bold">
+        <li class="mobile-sidebar__nav-item">
           <button
+            class="mobile-sidebar__nav-item-button"
             type="button"
             @click="openModal"
           >
@@ -309,6 +310,11 @@ const walletButtonText = computed( () => {
   &__nav-item {
     padding: 16px;
     justify-content: space-between;
+  }
+
+  &__nav-item-button {
+    @include h20-semi-bold;
+    font-weight: 500;
   }
 
   &__link {

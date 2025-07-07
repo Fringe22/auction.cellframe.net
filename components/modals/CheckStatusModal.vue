@@ -97,7 +97,7 @@ onMounted( () => {
       <div class="check-status-modal__container">
         <div class="check-status-modal__body">
           <div class="check-status-modal__header">
-            <p class="check-status-modal__title h16">
+            <p class="check-status-modal__title h16-semi-bold">
               Check project status
             </p>
             <button
@@ -118,13 +118,13 @@ onMounted( () => {
                 ref="searchInputRef"
                 v-model.trim="searchQuery"
                 type="text"
-                placeholder="Inter search item"
+                placeholder="Search by project name"
                 class="check-status-modal__search-input h14"
                 @keypress="handleKeyPress"
                 @input="handleInput"
               >
               <button
-                class="check-status-modal__search-btn h14"
+                class="check-status-modal__search-btn"
                 @click="handleSearch"
               >
                 <span class="check-status-modal__search-text">
@@ -133,7 +133,7 @@ onMounted( () => {
                 <NuxtIcon
                   name="search"
                   filled
-                  class="check-status-modal__search-icon"
+                  class="check-status-modal__search-icon d-flex al-c jc-c"
                 />
               </button>
             </div>
@@ -182,7 +182,7 @@ onMounted( () => {
                   </div>
                   <div class="check-status-modal__result-item-value h14 t-gray">
                     <img
-                      :src="getIconProject( project )"
+                      :src="getIconProject(project)"
                       :alt="project.project_name"
                       class="check-status-modal__result-item-icon"
                     >
@@ -335,6 +335,9 @@ onMounted( () => {
   }
 
   &__search-btn {
+    @include h14();
+    font-weight: 600;
+    line-height: 20px;
     background: $light-black;
     border: none;
     border-radius: 12px;
@@ -367,21 +370,19 @@ onMounted( () => {
   }
 
   &__search-icon {
-    font-size: 16px;
-
-    @include phone_wide {
-      font-size: 18px;
-    }
+    width: 20px;
+    height: 20px;
   }
 
-  &__loader,
-  &__result {
+  &__loader {
     margin: 24px 0;
   }
 
   &__result {
+    gap: 8px;
     &:not(:last-child) {
       padding-bottom: 24px;
+      margin-bottom: 24px;
       border-bottom: 1px solid $black-soft;
     }
   }

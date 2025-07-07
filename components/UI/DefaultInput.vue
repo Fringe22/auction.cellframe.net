@@ -101,7 +101,7 @@ defineExpose( {
   transition: border-color 0.2s ease;
 
   &--error {
-    border-color: $red;
+    border-bottom: 2px solid $red;
   }
 }
 
@@ -151,10 +151,6 @@ input:not(:placeholder-shown) + label {
   transform: translateY(-2rem);
   color: $gray-6;
   @include h12-light();
-}
-
-.input-wrapper--error label {
-  color: $red;
 }
 
 .input-wrapper--theme-dark {
