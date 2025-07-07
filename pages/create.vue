@@ -348,9 +348,9 @@ onBeforeUnmount( () => {
   <div class="page create">
     <div class="create__inner w-100">
       <div class="create__title h28-bold t-c">
-        Auction slot
+        Auction Slot
         <span class="t-accent">
-          registration
+          Registration
         </span>
       </div>
       <form
@@ -443,7 +443,7 @@ onBeforeUnmount( () => {
             <template #label>
               <p class="h14 t-gray">
                 I agree to the
-                <span class="t-accent">
+                <span class="create__form-row--doc t-accent">
                   <NuxtLink :to="`/docs/${privacyPolicy?.slug}`">
                     {{ privacyPolicy?.title }}
                   </NuxtLink>
@@ -498,6 +498,10 @@ onBeforeUnmount( () => {
     &--logo {
       margin-bottom: 16px;
     }
+
+    &--doc {
+      text-transform: capitalize;
+  }
   }
 
   &__form-row-text {
