@@ -60,7 +60,7 @@ function handleInput() {
 const runtimeConfig = useRuntimeConfig()
 
 const imageUrl = computed( () => {
-  return runtimeConfig.public.NUXT_BASE_URL
+  return runtimeConfig.public.NUXT_PUBLIC_BASE_URL
 } )
 
 const getIconProject = ( project: ProjectSearch ) => {
