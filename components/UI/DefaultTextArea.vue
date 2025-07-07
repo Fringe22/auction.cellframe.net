@@ -92,7 +92,7 @@ const handleBlur = ( event ) => {
   transition: border-color 0.2s ease;
 
   &--error {
-    border-color: $red;
+    border-bottom: 2px solid $red;
   }
 }
 
@@ -123,10 +123,6 @@ textarea:not(:placeholder-shown) + label {
   @include h12();
   transform: translateY(-1.3rem);
   color: $gray-6;
-}
-
-.textarea-container--error label {
-  color: $red;
 }
 
 .char-counter {
