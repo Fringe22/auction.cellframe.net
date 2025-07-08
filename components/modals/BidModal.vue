@@ -5,8 +5,8 @@ import DefaultInput from '~/components/UI/DefaultInput.vue'
 
 import { useActiveToken } from '~/composables/useActiveToken'
 import { useModal } from '~/composables/useModal'
-import { useWalletStore } from '~/store/useWalletStore'
 import { useAuctionStore } from '~/store/useAuctionStore'
+import { useWalletStore } from '~/store/useWalletStore'
 
 import type { Token } from '~/types/wallet-dashboard'
 
@@ -125,7 +125,7 @@ nextTick( () => {
               Your balance: {{ balanceInActiveToken }} {{ useActiveToken() }}
             </div>
             <div class="bid-modal__slider">
-              <p class="h14 t-gray">
+              <p class="bid-modal__range-value d-flex al-c h14">
                 Range:
                 <span class="t-accent">
                   {{ sliderValue[0] }}
@@ -212,7 +212,7 @@ nextTick( () => {
 
   &__body {
     position: relative;
-    background: $color-bg-quaternary;
+    background: $light-block;
     border-radius: 16px;
     width: 764px;
     padding: 0;
@@ -285,6 +285,10 @@ nextTick( () => {
   &__input {
     margin-bottom: 8px;
   }
+
+  &__range-value {
+    gap: 8px;
+  }
 }
 
 .SliderRoot {
@@ -295,6 +299,7 @@ nextTick( () => {
   touch-action: none;
   width: 100%;
   height: 20px;
+  cursor: pointer;
 }
 
 .SliderTrack {
