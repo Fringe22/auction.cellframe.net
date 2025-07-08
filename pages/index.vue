@@ -109,6 +109,11 @@ const auction = ref<Auction | null>( null )
 const isLoading = ref<boolean>( true )
 
 const endedAuctionList = ref<Auction[]>( [] )
+const displayedAuctionsCount = ref<number>( 1 )
+
+const displayedEndedAuctions = computed( () => {
+  return endedAuctionList.value.slice( 0, displayedAuctionsCount.value )
+} )
 
 let endedAuctionsLoaded = false
 const endedAuctionBlockRef = ref<HTMLElement | null>( null )
@@ -129,6 +134,8 @@ async function loadEndedAuctions() {
     isLoading.value = false
   }
 }
+
+
 
 onMounted( async () => {
   isLoading.value = true
@@ -167,6 +174,12 @@ onBeforeUnmount( () => {
   }
   observer = null
 } )
+
+function showMoreEndedAuctions() {
+  if( displayedAuctionsCount.value < endedAuctionList.value.length ) {
+    displayedAuctionsCount.value++
+  }
+}
 
 </script>
 
@@ -273,16 +286,20 @@ onBeforeUnmount( () => {
         </div>
         <template v-else-if="endedAuctionList.length">
           <EndedAuctionBlock
-            v-for="auction in endedAuctionList"
+            v-for="auction in displayedEndedAuctions"
             :key="auction.id"
             :auction="auction"
           />
-          <div v-if="endedAuctionList.length > 1" class="main-page__show-more-button-block">
+          <div 
+            v-if="displayedAuctionsCount < endedAuctionList.length" 
+            class="main-page__show-more-button-block"
+          >
             <DefaultButton
               :color="'secondary'"
               :theme="'primary'"
               :size="'l'"
               class="main-page__show-more-button"
+              @click="showMoreEndedAuctions"
             >
               Show more
             </DefaultButton>
@@ -383,7 +400,7 @@ onBeforeUnmount( () => {
     margin-top: 160px;
 
     @include phone_wide {
-      margin-top: 60px;
+      margin-top: 120px;
     }
 
     &--ended {
@@ -397,7 +414,7 @@ onBeforeUnmount( () => {
     width: 100%;
 
     @include phone_wide {
-      margin-top: 60px;
+      margin-top: 120px;
     }
   }
 

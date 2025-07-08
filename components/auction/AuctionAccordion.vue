@@ -17,29 +17,43 @@ import type { Project } from '~/types/project'
 const props = defineProps<{
   projects: Project[]
 }>()
+
+const titleList = [
+  {
+    title: 'Project name',
+    key: 'name',
+  },
+  {
+    title: 'Total Score',
+    key: 'total_score',
+  },
+  {
+    title: 'Last score',
+    key: 'last_score',
+  },
+  {
+    title: 'Range',
+    key: 'range',
+  },
+  {
+    title: 'Bidder',
+    key: 'bidder',
+  },
+  {
+    title: 'Crowdloan',
+    key: 'crowdloan',
+  },
+]
 </script>
 
 <template>
   <div class="accordion">
     <div class="accordion__accordion-table-header">
-      <div class="accordion__header-cell h12 t-gray">
-        Project name
-      </div>
-      <div class="accordion__header-cell h12 t-gray">
-        Total Score
-      </div>
-      <div class="accordion__header-cell h12 t-gray">
-        Last score
-      </div>
-      <div class="accordion__header-cell h12 t-gray">
-        Range
-      </div>
-      <div class="accordion__header-cell h12 t-gray">
-        Bidder
-      </div>
-      <div class="accordion__header-cell h12 t-gray">
-        Crowdloan
-      </div>
+      <template v-for="item in titleList" :key="item.key">
+        <div class="accordion__header-cell h12 t-gray">
+          {{ item.title }}
+        </div>
+      </template>
       <div class="accordion__header-cell h12 t-gray" />
     </div>
     <div class="accordion__accordion-table-header accordion__accordion-table-header--mobile h14">
@@ -105,7 +119,7 @@ const props = defineProps<{
                   <TooltipProvider :delay-duration="0">
                     <TooltipRoot>
                       <TooltipTrigger as-child>
-                        <button class="h16-light t-gray">
+                        <button class="h14 t-gray">
                           {{ item.bidder }}
                         </button>
                       </TooltipTrigger>
@@ -114,7 +128,7 @@ const props = defineProps<{
                           side="top"
                           align="center"
                           class="tooltip-content"
-                          style="z-index: 9999"
+                          style="z-index: 10"
                         >
                           {{ item.bidder }}
                           <TooltipArrow />
@@ -148,25 +162,33 @@ const props = defineProps<{
                       </span>
                     </li>
                     <li class="accordion__description-item d-flex al-start jc-s w-100">
-                      <span>Token Name:</span>
+                      <span class="h14-bold">
+                        Token Name:
+                      </span>
                       <span>{{ item.name }}</span>
                     </li>
                     <li class="accordion__description-item d-flex al-start jc-s w-100">
-                      <span>Score Per Token:</span>
+                      <span class="h14-bold">
+                        Score Per Token:
+                      </span>
                       <span>1</span>
                     </li>
                     <li class="accordion__description-item d-flex al-start jc-s w-100">
-                      <span>MAX Supply:</span>
+                      <span class="h14-bold">
+                        MAX Supply:
+                      </span>
                       <span>0</span>
                     </li>
                     <li class="accordion__description-item d-flex al-start jc-s w-100">
-                      <span>URL:</span>
+                      <span class="h14-bold">
+                        URL:
+                      </span>
                       <span>https://kelvpn.com</span>
                     </li>
                   </ul>
                 </div>
                 <div class="accordion__description-column d-flex column al-start">
-                  <div class="accordion__description-title t-s h14-medium">
+                  <div class="accordion__description-title t-s h14-bold">
                     Description:
                   </div>
                   <div class="t-s h14">
@@ -337,6 +359,7 @@ const props = defineProps<{
 
   &__description-item {
     gap: 8px;
+    text-align: left;
   }
 
   &__content-inner {
@@ -347,6 +370,10 @@ const props = defineProps<{
     @include phone_wide {
       display: none;
     }
+  }
+
+  &__description-title {
+    color: $white;
   }
 }
 
@@ -392,6 +419,8 @@ const props = defineProps<{
 
 .mobile-visible {
   display: none;
+  color: $gray-5;
+  @include h14();
 
   @include phone_wide {
     display: flex;
