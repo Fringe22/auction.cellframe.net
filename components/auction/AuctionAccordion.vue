@@ -217,13 +217,19 @@ const getIconProject = ( project: ProjectIntoAuction ) => {
                       <span class="h14-bold">
                         URL:
                       </span>
-                      <span><a
-                        class="link"
-                        :href="item.site_url"
-                        target="_blank"
-                      >
-                        {{ item.site_url || 'N/A' }}
-                      </a></span>
+                      <p>
+                        <a
+                          v-if="item.site_url"
+                          class="link"
+                          :href="item.site_url"
+                          target="_blank"
+                        >
+                          {{ item.site_url }}
+                        </a>
+                        <span v-else>
+                          N/A
+                        </span>
+                      </p>
                     </li>
                   </ul>
                 </div>
