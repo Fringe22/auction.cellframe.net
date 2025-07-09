@@ -214,7 +214,10 @@ function showMoreEndedAuctions() {
         v-if="auctionStore.activeAuction"
         class="main-page__auction-block"
       >
-        <ActiveAuctionBlock :projects="activeAuctionProjectList" />
+        <ActiveAuctionBlock
+          :projects="activeAuctionProjectList"
+          :slot-duration="auctionStore.activeAuction?.slot_duration"
+        />
       </div>
       <div class="main-page__rules-block">
         <div class="main-page__rules-block-title h42-bold">

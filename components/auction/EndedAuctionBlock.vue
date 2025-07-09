@@ -44,7 +44,10 @@ const endDate = computed( () => {
       Leasing: {{ startDate }} - {{ endDate }}
     </p>
     <div class="ended-auction-block__auctions">
-      <AuctionAccordion :projects="props.auction.projects || []">
+      <AuctionAccordion 
+        :projects="props.auction.projects || []"
+        :slot-duration="props.auction.slot_duration"
+      >
         <template #winner>
           <span class="h14-bold t-green">
             WINNER

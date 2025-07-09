@@ -16,7 +16,8 @@ import { useAuctionStore } from '~/store/useAuctionStore'
 import { ParticipationType, type ProjectIntoAuction } from '~/types/project'
 
 const props = defineProps<{
-  projects: ProjectIntoAuction[]
+  projects: ProjectIntoAuction[],
+  slotDuration: number
 }>()
 
 const auctionStore = useAuctionStore()
@@ -144,7 +145,7 @@ const getIconProject = ( project: ProjectIntoAuction ) => {
                 <span class="mobile-visible">
                   Range
                 </span>
-                <span>1-{{ auctionStore.activeAuction?.slot_duration }}</span>
+                <span>1-{{ props.slotDuration }}</span>
               </div>
               <div class="accordion__bidder accordion__cell">
                 <span class="mobile-visible">
