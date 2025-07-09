@@ -51,3 +51,21 @@ export interface ProjectSearch {
   logo_url: string,
   status_display_name: string,
 }
+
+export interface ProjectIntoAuction {
+  project_name: string,
+  site_url: string,
+  project_description: string,
+  participation_type: ParticipationType,
+  airdrop_amount: number,
+  airdrop_token_symbol: string,
+  contact_email: string,
+  logo_url: string,
+  id: number,
+  project_id: number | null,
+  auction_id_fk: number,
+  status: number,
+  request_timestamp: string,
+  total_votes_sum: number,
+  status_display_name: string,
+}

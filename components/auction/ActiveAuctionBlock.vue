@@ -4,19 +4,22 @@ import DefaultButton from '~/components/UI/DefaultButton.vue'
 import { useModal } from '~/composables/useModal'
 import { useAuctionStore } from '~/store/useAuctionStore'
 
-import type { Project } from '~/types/project'
+import type { ProjectIntoAuction } from '~/types/project'
 
 const props = defineProps( {
   projects: {
-    type: Array as PropType<Project[]>,
+    type: Array as PropType<ProjectIntoAuction[]>,
     default: () => [],
   },
 } )
 
 const auctionStore = useAuctionStore()
 
-function openModal() {
-  useModal( { modal: 'bid' } )
+function openModal( project: ProjectIntoAuction ) {
+  useModal( { 
+    modal: 'bid',
+    data: { project }
+  } )
 }
 
 function formatDate( dateString: string ): string {
@@ -53,12 +56,12 @@ const endDate = computed( () => {
     </div>
     <div class="active-auction-block__auctions">
       <AuctionAccordion :projects="props.projects">
-        <template #action>
+        <template #action="{ project }">
           <ClientOnly>
             <DefaultButton
               class="active-auction-block__bid-button"
               size="xs"
-              @click.stop="openModal"
+              @click.stop="openModal(project)"
             >
               + Bid
             </DefaultButton>

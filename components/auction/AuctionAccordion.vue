@@ -12,11 +12,14 @@ import {
   TooltipRoot,
   TooltipTrigger,
 } from 'reka-ui'
-import type { Project } from '~/types/project'
+import { useAuctionStore } from '~/store/useAuctionStore'
+import { ParticipationType, type ProjectIntoAuction } from '~/types/project'
 
 const props = defineProps<{
-  projects: Project[]
+  projects: ProjectIntoAuction[]
 }>()
+
+const auctionStore = useAuctionStore()
 
 const titleList = [
   {
@@ -44,6 +47,20 @@ const titleList = [
     key: 'crowdloan',
   },
 ]
+
+const runtimeConfig = useRuntimeConfig()
+
+const imageUrl = computed( () => {
+  return runtimeConfig.public.NUXT_PUBLIC_BASE_URL
+} )
+
+const getIconProject = ( project: ProjectIntoAuction ) => {
+  if( !project.logo_url ) {
+    return '/empty-icon.svg'
+  }
+
+  return `${ imageUrl.value }${ project.logo_url }`
+}
 </script>
 
 <template>
@@ -85,31 +102,49 @@ const titleList = [
                   Project name
                 </span>
                 <div class="accordion__project d-flex al-c">
-                  <NuxtIcon
-                    name="kelvpn"
-                    filled
-                    class="d-flex accordion__name"
-                  />
-                  <span>{{ item.name }}</span>
+                  <img
+                    :src="getIconProject( item )"
+                    alt=""
+                    class="accordion__project-logo"
+                  >
+                  <TooltipProvider :delay-duration="0">
+                    <TooltipRoot>
+                      <TooltipTrigger as-child class="accordion__project-name-text">
+                        <button class="h14 t-gray">
+                          {{ item.project_name }}
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipPortal>
+                        <TooltipContent
+                          side="top"
+                          class="tooltip-content"
+                          style="z-index: 10"
+                        >
+                          {{ item.project_name }}
+                          <TooltipArrow />
+                        </TooltipContent>
+                      </TooltipPortal>
+                    </TooltipRoot>
+                  </TooltipProvider>
                 </div>
               </div>
               <div class="accordion__total-score accordion__cell d-flex al-c">
                 <span class="mobile-visible">
                   Total Score
                 </span>
-                <span>{{ item.total_score }}</span>
+                <span>{{ item.total_votes_sum }} / {{ auctionStore.targetAmount }}</span>
               </div>
               <div class="accordion__last-score accordion__cell">
                 <span class="mobile-visible">
                   Last score
                 </span>
-                <span>{{ item.last_score }}</span>
+                <span>{{ '-' }}</span>
               </div>
               <div class="accordion__range accordion__cell">
                 <span class="mobile-visible">
                   Range
                 </span>
-                <span>{{ item.range }}</span>
+                <span>1-{{ auctionStore.activeAuction?.slot_duration }}</span>
               </div>
               <div class="accordion__bidder accordion__cell">
                 <span class="mobile-visible">
@@ -120,17 +155,16 @@ const titleList = [
                     <TooltipRoot>
                       <TooltipTrigger as-child>
                         <button class="h14 t-gray">
-                          {{ item.bidder }}
+                          {{ '-' }}
                         </button>
                       </TooltipTrigger>
                       <TooltipPortal>
                         <TooltipContent
                           side="top"
-                          align="center"
                           class="tooltip-content"
                           style="z-index: 10"
                         >
-                          {{ item.bidder }}
+                          {{ '-' }}
                           <TooltipArrow />
                         </TooltipContent>
                       </TooltipPortal>
@@ -142,11 +176,11 @@ const titleList = [
                 <span class="mobile-visible">
                   Crowdloan
                 </span>
-                <span>{{ item.crowdloan ? 'Yes' : 'No' }}</span>
+                <span>{{ item.participation_type === ParticipationType.CROWDLOAN ? 'Yes' : 'No' }}</span>
               </div>
 
               <div class="accordion__action">
-                <slot name="action" />
+                <slot name="action" :project="item" />
               </div>
             </AccordionTrigger>
           </AccordionHeader>
@@ -156,34 +190,40 @@ const titleList = [
                 <div class="accordion__description-column">
                   <ul class="d-flex column al-start h14">
                     <li class="accordion__description-item d-flex al-start jc-s w-100">
-                      <span>{{ item.name }}</span>
+                      <span>{{ item.project_name }}</span>
                       <span class="word-break-all">
-                        @0x0DAc84a18e5063213cfc4400de2aA0ba6D1EBf73
+                        {{ item.project_id || 'N/A' }}
                       </span>
                     </li>
                     <li class="accordion__description-item d-flex al-start jc-s w-100">
                       <span class="h14-bold">
                         Token Name:
                       </span>
-                      <span>{{ item.name }}</span>
+                      <span>{{ item.project_name }}</span>
                     </li>
                     <li class="accordion__description-item d-flex al-start jc-s w-100">
                       <span class="h14-bold">
                         Score Per Token:
                       </span>
-                      <span>1</span>
+                      <span>N/A</span>
                     </li>
                     <li class="accordion__description-item d-flex al-start jc-s w-100">
                       <span class="h14-bold">
                         MAX Supply:
                       </span>
-                      <span>0</span>
+                      <span>N/A</span>
                     </li>
                     <li class="accordion__description-item d-flex al-start jc-s w-100">
                       <span class="h14-bold">
                         URL:
                       </span>
-                      <span>https://kelvpn.com</span>
+                      <span><a
+                        class="link"
+                        :href="item.site_url"
+                        target="_blank"
+                      >
+                        {{ item.site_url || 'N/A' }}
+                      </a></span>
                     </li>
                   </ul>
                 </div>
@@ -192,7 +232,7 @@ const titleList = [
                     Description:
                   </div>
                   <div class="t-s h14">
-                    {{ item.description }}
+                    {{ item.project_description }}
                   </div>
                 </div>
               </div>
@@ -329,6 +369,21 @@ const titleList = [
 
   &__project {
     gap: 8px;
+    max-width: 100%;
+  }
+
+  &__project-logo {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  &__project-name-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 3px;
   }
 
   &__cell {
