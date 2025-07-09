@@ -11,6 +11,10 @@ const props = defineProps( {
     type: Array as PropType<ProjectIntoAuction[]>,
     default: () => [],
   },
+  slotDuration: {
+    type: Number,
+    default: 0,
+  },
 } )
 
 const auctionStore = useAuctionStore()
@@ -55,7 +59,10 @@ const endDate = computed( () => {
       </p>
     </div>
     <div class="active-auction-block__auctions">
-      <AuctionAccordion :projects="props.projects">
+      <AuctionAccordion 
+        :projects="props.projects"
+        :slot-duration="props.slotDuration"
+      >
         <template #action="{ project }">
           <ClientOnly>
             <DefaultButton
