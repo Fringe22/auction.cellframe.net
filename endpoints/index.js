@@ -9,7 +9,7 @@ export const endpoints = {
     search: 'projects/search',
   },
   auction: {
-    list: 'auctions/list',
+    list: 'auctions/list-full',
   },
   static: {
     static_pages: 'pages/menu',

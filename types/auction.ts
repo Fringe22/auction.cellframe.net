@@ -1,3 +1,5 @@
+import type { ProjectIntoAuction } from './project'
+
 export const AuctionStatus = {
   'DRAFT': 1,
   'PENDING': 2,
@@ -25,5 +27,5 @@ export interface Auction {
   winner_ids: number[] | null,
   created_at: string,
   updated_at: string,
-  projects?: [],
+  projects?: ProjectIntoAuction[],
 }

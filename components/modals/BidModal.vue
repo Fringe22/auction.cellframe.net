@@ -14,7 +14,14 @@ const walletStore = useWalletStore()
 const auctionStore = useAuctionStore()
 
 const props = defineProps( {
-  show: Boolean
+  show: Boolean,
+  data: {
+    type: Object,
+    default: () => ( {
+      title: 'Bid to',
+      message: '',
+    } ),
+  },
 } )
 
 const emit = defineEmits( [ 'close' ] )
@@ -92,7 +99,7 @@ nextTick( () => {
         <div class="bid-modal__body">
           <div class="bid-modal__header">
             <p class="bid-modal__title h16">
-              Bid to KelVPN
+              Bid to {{ props.data.project.project_name }}
             </p>
             <button
               class="bid-modal__close-btn"

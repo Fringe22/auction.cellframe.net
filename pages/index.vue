@@ -13,7 +13,6 @@ import { useAuctionStore } from '~/store/useAuctionStore'
 import { homeStructuredData, seoConfigs, usePageSEO, useStructuredData } from '~/composables/useSEO'
 import { auctionRules } from '~/const/auctionRules'
 import { AuctionStatus, type Auction } from '~/types/auction'
-import type { Project } from '~/types/project'
 
 // SEO meta tags for home page
 usePageSEO( seoConfigs.home )
@@ -23,44 +22,12 @@ useStructuredData( homeStructuredData )
 
 const auctionStore = useAuctionStore()
 
-const activeAuctionProjectList = ref<Project[]>( [
-  {
-    id: 0,
-    name: 'KelVPN',
-    description:
-      'KelVPN is a decentralized, quantum-resistant VPN service that provides the highest level of protection for your network connection, including protection from quantum threats.',
-    image: 'kelvpn',
-    link: 'https://cellframe.net/',
-    total_score: '48 008 / 250 000',
-    last_score: 240000,
-    range: '1-8',
-    bidder: '0x3aaa...2d58',
-    crowdloan: true,
-    contract: '0x0DAc84a18e5063213cfc4400de2aA0ba6D1EBf73',
-    token_name: 'KelVPN',
-    max_supply: 0,
-    score_per_token: 1,
-    url: 'https://kelvpn.com/',
-  },
-  {
-    id: 1,
-    name: 'Parachain 1',
-    description:
-      'lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ut lacus vitae nibh malesuada tincidunt.',
-    image: 'kelvpn',
-    link: 'https://Parachain.net/',
-    total_score: '48 008 / 250 000',
-    last_score: 240000,
-    range: '1-8',
-    bidder: '0x3aaa...2d58',
-    crowdloan: true,
-    contract: '0x0DAc84a18e5063213cfc4400de2aA0ba6D1EBf73',
-    token_name: 'Parachain',
-    max_supply: 0,
-    score_per_token: 1,
-    url: 'https://Parachain.com/',
-  },
-] )
+const activeAuctionProjectList = computed( () => {
+  if( auction.value ) {
+    return auction.value.projects
+  }
+  return []
+} )
 
 function toInvestBlock() {
   const investBlock = document.querySelector( '.active-auction-block__auctions' )
@@ -134,8 +101,6 @@ async function loadEndedAuctions() {
     isLoading.value = false
   }
 }
-
-
 
 onMounted( async () => {
   isLoading.value = true
