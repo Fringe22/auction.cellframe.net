@@ -3,7 +3,7 @@ import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRo
 </script>
 
 <template>
-  <TooltipProvider :delay-duration="0">
+  <TooltipProvider :delay-duration="50">
     <TooltipRoot>
       <TooltipTrigger
         as-child
@@ -14,7 +14,7 @@ import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRo
       <TooltipPortal>
         <TooltipContent
           class="tooltip-content"
-          style="z-index: 9999"
+          style="z-index: 10"
         >
           <slot name="content" />
           <TooltipArrow />

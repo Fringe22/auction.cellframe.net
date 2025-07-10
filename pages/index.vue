@@ -7,11 +7,10 @@ import AppLoader from '~/components/UI/AppLoader.vue'
 import CountdownTimer from '~/components/UI/CountdownTimer.vue'
 import DefaultButton from '~/components/UI/DefaultButton.vue'
 
-import { fetchAuctionList } from '~/queries/auction_service'
-import { useAuctionStore } from '~/store/useAuctionStore'
-
 import { homeStructuredData, seoConfigs, usePageSEO, useStructuredData } from '~/composables/useSEO'
 import { auctionRules } from '~/const/auctionRules'
+import { fetchAuctionList } from '~/queries/auction_service'
+import { useAuctionStore } from '~/store/useAuctionStore'
 import { AuctionStatus, type Auction } from '~/types/auction'
 
 // SEO meta tags for home page
@@ -21,69 +20,124 @@ usePageSEO( seoConfigs.home )
 useStructuredData( homeStructuredData )
 
 const auctionStore = useAuctionStore()
+const isWaitingApproval = ref<boolean>( false )
+const checkInterval = ref<NodeJS.Timeout | null>( null )
+const statusTransition = ref<boolean>( true )
+const isLoading = ref<boolean>( true )
+const auction = ref<Auction | null>( null )
+const endedAuctionList = ref<Auction[]>( [] )
+const displayedAuctionsCount = ref<number>( 1 )
+const endedAuctionBlockRef = ref<HTMLElement | null>( null )
 
 const activeAuctionProjectList = computed( () => {
-  if( auction.value ) {
-    return auction.value.projects
-  }
-  return []
+  return auction.value?.projects || []
 } )
-
-function toInvestBlock() {
-  const investBlock = document.querySelector( '.active-auction-block__auctions' )
-  if( investBlock ) {
-    investBlock.scrollIntoView( { behavior: 'smooth', block: 'center' } )
-  }
-}
 
 const activeAuctionStartDate = computed( () => {
-  if( auction.value ) {
-    return new Date( auction.value.start_time )
-  }
-  return null
+  return auction.value ? new Date( auction.value.start_time ) : null
 } )
 
-const countDownDate = computed<Date | string>( () => {
-  if( activeAuctionStartDate.value ) {
-    if( activeAuctionStartDate.value.getTime() > Date.now() ) {
-      return activeAuctionStartDate.value
-    }
-    return ''
+const countDownDate = computed<Date | null>( () => {
+  if( !activeAuctionStartDate.value ) {
+    return null
   }
-  return ''
+
+  const now = Date.now()
+  const targetTime = activeAuctionStartDate.value.getTime()
+  const timeLeft = targetTime - now
+
+  if( timeLeft <= 1000 ) {
+    return null
+  }
+
+  return activeAuctionStartDate.value
+} )
+
+const isCountdownActive = computed( () => {
+  const isActive = countDownDate.value !== null
+  return isActive
+} )
+
+watch( isCountdownActive, async ( isActive ) => {
+  if( !isActive ) {
+    await checkMempooledAuction()
+  }
 } )
 
 const isLiveNow = computed( () => {
-  if( activeAuctionStartDate.value ) {
-    return activeAuctionStartDate.value.getTime() <= Date.now()
+  if( !activeAuctionStartDate.value || auction.value?.status !== AuctionStatus.ACTIVE ) {
+    return false
   }
-  return false
+  
+  const now = Date.now()
+  const targetTime = activeAuctionStartDate.value.getTime()
+  return targetTime <= now
 } )
 
 const infoLiveText = computed( () => {
-  let text = 'Soon'
-  if( !auction.value ) {
-    return text
-  }
   if( isLiveNow.value ) {
-    text = 'Live now!'
+    return 'Live now!'
   }
-  return text
+  
+  if( isWaitingApproval.value ) {
+    return 'In processing'
+  }
+  
+  return 'Soon'
 } )
 
-const auction = ref<Auction | null>( null )
+async function checkActiveAuction() {
+  try {
+    const activeList = await fetchAuctionList( AuctionStatus.ACTIVE )
+    if( activeList.length > 0 ) {
+      statusTransition.value = false
+      await nextTick()
+      auction.value = activeList[ 0 ]
+      auctionStore.setActiveAuction( auction.value )
+      isWaitingApproval.value = false
+      if( checkInterval.value ) {
+        clearInterval( checkInterval.value )
+        checkInterval.value = null
+      }
+      statusTransition.value = true
+    }
+  } catch ( error ) {
+    errorToast( 'Failed to fetch auction data. Please try again later.' )
+    console.error( error )
+  }
+}
 
-const isLoading = ref<boolean>( true )
+async function startPolling() {
+  if( !checkInterval.value ) {
+    checkInterval.value = setInterval( checkActiveAuction, 60000 )
+  }
+}
 
-const endedAuctionList = ref<Auction[]>( [] )
-const displayedAuctionsCount = ref<number>( 1 )
+async function checkMempooledAuction() {
+  try {
+    const mempooledList = await fetchAuctionList( AuctionStatus.MEMPOOLED )
+    if( mempooledList.length > 0 ) {
+      auction.value = mempooledList[ 0 ]
+      isWaitingApproval.value = true
+      await startPolling()
+    } else {
+      isWaitingApproval.value = false
+      auction.value = null
+    }
+  } catch ( error ) {
+    errorToast( 'Failed to fetch auction data. Please try again later.' )
+    console.error( error )
+    isWaitingApproval.value = false
+  }
+}
 
-const displayedEndedAuctions = computed( () => {
-  return endedAuctionList.value.slice( 0, displayedAuctionsCount.value )
+watch( countDownDate, async ( newVal ) => {
+  if( !newVal ) {
+    await checkMempooledAuction()
+  }
 } )
 
 let endedAuctionsLoaded = false
-const endedAuctionBlockRef = ref<HTMLElement | null>( null )
 let observer: IntersectionObserver | null = null
 
 async function loadEndedAuctions() {
@@ -102,19 +156,32 @@ async function loadEndedAuctions() {
   }
 }
 
+async function onTimerEnd() {
+  await checkMempooledAuction()
+}
+
 onMounted( async () => {
   isLoading.value = true
   try {
-    const pendingList = await fetchAuctionList( AuctionStatus.PENDING )
-    if( pendingList.length > 0 ) {
-      auction.value = pendingList[ 0 ]
-    }
     const activeList = await fetchAuctionList( AuctionStatus.ACTIVE )
     if( activeList.length > 0 ) {
       auction.value = activeList[ 0 ]
       auctionStore.setActiveAuction( auction.value )
+    } else {
+      const pendingList = await fetchAuctionList( AuctionStatus.PENDING )
+      if( pendingList.length > 0 ) {
+        auction.value = pendingList[ 0 ]
+      } else {
+        const mempooledList = await fetchAuctionList( AuctionStatus.MEMPOOLED )
+        if( mempooledList.length > 0 ) {
+          auction.value = mempooledList[ 0 ]
+          isWaitingApproval.value = true
+          await startPolling()
+        }
+      }
     }
   } catch ( error ) {
+    errorToast( 'Failed to fetch auction data. Please try again later.' )
     console.error( error )
   } finally {
     isLoading.value = false
@@ -134,6 +201,11 @@ onMounted( async () => {
 } )
 
 onBeforeUnmount( () => {
+  if( checkInterval.value ) {
+    clearInterval( checkInterval.value )
+    checkInterval.value = null
+  }
+  
   if( observer && endedAuctionBlockRef.value ) {
     observer.unobserve( endedAuctionBlockRef.value )
   }
@@ -143,6 +215,17 @@ onBeforeUnmount( () => {
 function showMoreEndedAuctions() {
   if( displayedAuctionsCount.value < endedAuctionList.value.length ) {
     displayedAuctionsCount.value++
+  }
+}
+
+const displayedEndedAuctions = computed( () => {
+  return endedAuctionList.value.slice( 0, displayedAuctionsCount.value )
+} )
+
+function toInvestBlock() {
+  const investBlock = document.querySelector( '.active-auction-block__auctions' )
+  if( investBlock ) {
+    investBlock.scrollIntoView( { behavior: 'smooth', block: 'center' } )
   }
 }
 
@@ -170,23 +253,29 @@ function showMoreEndedAuctions() {
         <template v-else>
           <div
             v-if="!countDownDate || isLiveNow"
+            key="status"
             class="main-page__auction-status h60"
+            :class="{ 'main-page__auction-status--waiting': isWaitingApproval }"
           >
-            {{ infoLiveText }}
+            <span v-if="statusTransition" :key="infoLiveText">
+              {{ infoLiveText }}
+            </span>
           </div>
           <div
             v-else
+            key="timer"
             class="main-page__timer"
           >
             <div class="main-page__auction-status main-page__auction-status--timer">
               <CountdownTimer
-                :target-date="countDownDate"
+                :target-date="countDownDate || ''"
+                @timer-end="onTimerEnd"
               />
             </div>
             <p class="h16-light t-accent">
               Time to next auction
             </p>
-          </div>    
+          </div>
         </template>
         <div class="main-page__actions-buttons d-flex jc-sb">
           <NuxtLink
@@ -200,24 +289,28 @@ function showMoreEndedAuctions() {
               Apply Project
             </DefaultButton>
           </NuxtLink>
-          <DefaultButton
-            v-if="auctionStore.activeAuction"
-            :theme="'primary'"
-            class="main-page__actions-button w-100"
-            @click="toInvestBlock"
-          >
-            Invest
-          </DefaultButton>
+          <Transition name="fade-scale">
+            <DefaultButton
+              v-if="auctionStore.activeAuction"
+              :theme="'primary'"
+              class="main-page__actions-button w-100"
+              @click="toInvestBlock"
+            >
+              Invest
+            </DefaultButton>
+          </Transition>
         </div>
       </div>
       <div 
         v-if="auctionStore.activeAuction"
         class="main-page__auction-block"
       >
-        <ActiveAuctionBlock
-          :projects="activeAuctionProjectList"
-          :slot-duration="auctionStore.activeAuction?.slot_duration"
-        />
+        <ClientOnly>
+          <ActiveAuctionBlock
+            :projects="activeAuctionProjectList"
+            :slot-duration="auctionStore.activeAuction?.slot_duration"
+          />
+        </ClientOnly>
       </div>
       <div class="main-page__rules-block">
         <div class="main-page__rules-block-title h42-bold">
@@ -252,27 +345,29 @@ function showMoreEndedAuctions() {
         <div v-if="isLoading" class="d-flex jc-c al-c">
           <AppLoader />
         </div>
-        <template v-else-if="endedAuctionList.length">
-          <EndedAuctionBlock
-            v-for="auction in displayedEndedAuctions"
-            :key="auction.id"
-            :auction="auction"
-          />
-          <div 
-            v-if="displayedAuctionsCount < endedAuctionList.length" 
-            class="main-page__show-more-button-block"
-          >
-            <DefaultButton
-              :color="'secondary'"
-              :theme="'primary'"
-              :size="'l'"
-              class="main-page__show-more-button"
-              @click="showMoreEndedAuctions"
+        <ClientOnly>
+          <template v-if="endedAuctionList.length">
+            <EndedAuctionBlock
+              v-for="auction in displayedEndedAuctions"
+              :key="auction.id"
+              :auction="auction"
+            />
+            <div 
+              v-if="displayedAuctionsCount < endedAuctionList.length" 
+              class="main-page__show-more-button-block"
             >
-              Show more
-            </DefaultButton>
-          </div>
-        </template>
+              <DefaultButton
+                color="secondary"
+                theme="primary"
+                size="l"
+                class="main-page__show-more-button"
+                @click="showMoreEndedAuctions"
+              >
+                Show more
+              </DefaultButton>
+            </div>
+          </template>
+        </ClientOnly>
       </div>
     </div>
   </div>
@@ -323,6 +418,10 @@ function showMoreEndedAuctions() {
 
     @include phone_wide {
       padding: 16px 0;
+    }
+
+    &--waiting {
+      max-width: 485px;
     }
   }
 
@@ -424,4 +523,5 @@ function showMoreEndedAuctions() {
     box-shadow: $box-shadow;
   }
 }
+
 </style>

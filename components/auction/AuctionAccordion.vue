@@ -108,7 +108,7 @@ const getIconProject = ( project: ProjectIntoAuction ) => {
                     alt=""
                     class="accordion__project-logo"
                   >
-                  <TooltipProvider :delay-duration="0">
+                  <TooltipProvider :delay-duration="300">
                     <TooltipRoot>
                       <TooltipTrigger as-child class="accordion__project-name-text">
                         <button class="h14 t-gray">
