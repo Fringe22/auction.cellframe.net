@@ -14,6 +14,8 @@ const props = withDefaults( defineProps<Props>(), {
   targetDate: () => new Date( Date.now() + 30 * 24 * 60 * 60 * 1000 ),
 } )
 
+const emit = defineEmits( [ 'timer-end' ] )
+
 const timeLeft = ref<TimeLeft>( {
   days: 0,
   hours: 0,
@@ -21,7 +23,15 @@ const timeLeft = ref<TimeLeft>( {
   seconds: 0,
 } )
 
+const isTimerEnded = ref( false )
 let intervalId: NodeJS.Timeout | null = null
+
+const showOnlySeconds = computed( () => {
+  return timeLeft.value.days === 0 && 
+    timeLeft.value.hours === 0 && 
+    timeLeft.value.minutes === 0 && 
+    timeLeft.value.seconds > 0
+} )
 
 function calculateTimeLeft(): TimeLeft {
   const target = new Date( props.targetDate )
@@ -29,6 +39,14 @@ function calculateTimeLeft(): TimeLeft {
   const distance = target.getTime() - now.getTime()
 
   if( distance <= 0 ) {
+    if( !isTimerEnded.value ) {
+      isTimerEnded.value = true
+      emit( 'timer-end' )
+      if( intervalId ) {
+        clearInterval( intervalId )
+        intervalId = null
+      }
+    }
     return { days: 0, hours: 0, minutes: 0, seconds: 0 }
   }
 
@@ -40,13 +58,21 @@ function calculateTimeLeft(): TimeLeft {
   return { days, hours, minutes, seconds }
 }
 
-onMounted( () => {
+watch( () => props.targetDate, () => {
+  isTimerEnded.value = false
   timeLeft.value = calculateTimeLeft()
-
-  intervalId = setInterval( () => {
-    timeLeft.value = calculateTimeLeft()
-  }, 1000 )
-} )
+  
+  if( intervalId ) {
+    clearInterval( intervalId )
+    intervalId = null
+  }
+  
+  if( !isTimerEnded.value ) {
+    intervalId = setInterval( () => {
+      timeLeft.value = calculateTimeLeft()
+    }, 1000 )
+  }
+}, { immediate: true } )
 
 onUnmounted( () => {
   if( intervalId ) {
@@ -58,30 +84,40 @@ onUnmounted( () => {
 
 <template>
   <div class="countdown-timer">
-    <div class="countdown-timer__block">
-      <div class="countdown-timer__number">
-        {{ timeLeft.days }}
+    <template v-if="!showOnlySeconds">
+      <div class="countdown-timer__block">
+        <div class="countdown-timer__number">
+          {{ timeLeft.days }}
+        </div>
+        <div class="countdown-timer__label h20-rubik">
+          {{ timeLeft.days === 1 ? 'Day' : 'Days' }}
+        </div>
       </div>
-      <div class="countdown-timer__label h20-rubik">
-        {{ timeLeft.days === 1 ? 'Day' : 'Days' }}
-      </div>
-    </div>
 
-    <div class="countdown-timer__block">
-      <div class="countdown-timer__number">
-        {{ timeLeft.hours }}
+      <div class="countdown-timer__block">
+        <div class="countdown-timer__number">
+          {{ timeLeft.hours }}
+        </div>
+        <div class="countdown-timer__label h20-rubik">
+          {{ timeLeft.hours === 1 ? 'Hour' : 'Hours' }}
+        </div>
       </div>
-      <div class="countdown-timer__label h20-rubik">
-        {{ timeLeft.hours === 1 ? 'Hour' : 'Hours' }}
-      </div>
-    </div>
 
-    <div class="countdown-timer__block">
+      <div class="countdown-timer__block">
+        <div class="countdown-timer__number">
+          {{ timeLeft.minutes }}
+        </div>
+        <div class="countdown-timer__label h20-rubik">
+          {{ timeLeft.minutes === 1 ? 'Minute' : 'Minutes' }}
+        </div>
+      </div>
+    </template>
+    <div v-else class="countdown-timer__block countdown-timer__block--seconds">
       <div class="countdown-timer__number">
-        {{ timeLeft.minutes }}
+        {{ timeLeft.seconds }}
       </div>
       <div class="countdown-timer__label h20-rubik">
-        {{ timeLeft.minutes === 1 ? 'Minute' : 'Minutes' }}
+        {{ timeLeft.seconds === 1 ? 'Second' : 'Seconds' }}
       </div>
     </div>
   </div>
@@ -106,6 +142,11 @@ onUnmounted( () => {
 
     @include phone_wide {
       min-width: 50px;
+    }
+
+    &--seconds {
+      grid-column: 1 / -1;
+      justify-self: center;
     }
   }
 

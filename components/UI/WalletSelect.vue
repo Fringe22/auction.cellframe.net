@@ -8,7 +8,7 @@ import {
   SelectRoot,
   SelectTrigger,
   SelectValue,
-  SelectViewport,
+  SelectViewport
 } from 'reka-ui'
 import DefaultCopyButton from '~/components/UI/DefaultCopyButton.vue'
 import DefaultTooltip from '~/components/UI/DefaultTooltip.vue'
@@ -38,7 +38,7 @@ const flattenedWallets = computed( () => {
         address: networkData.address,
         fullName: `${ networkData.network }  —  ${ walletItem.name }`,
         originalWallet: walletItem,
-        networkData,
+        networkData
       } )
     } )
   } )
@@ -47,14 +47,14 @@ const flattenedWallets = computed( () => {
 } )
 
 const shortAddress = computed( () => {
-  if ( !wallet.value?.address ) {
+  if( !wallet.value?.address ) {
     return ''
   }
   return `${ wallet.value.address.slice( 0, 4 ) }...${ wallet.value.address.slice( -4 ) }`
 } )
 
 const selectedWalletDisplay = computed( () => {
-  if ( !wallet.value ) {
+  if( !wallet.value ) {
     return ''
   }
   return `${ wallet.value.network } — ${ wallet.value.walletName }`
@@ -78,7 +78,7 @@ const handleTriggerClick = ( event: Event ) => {
   const target = event.target as HTMLElement
   const copyButton = target.closest( '.copy-button' )
 
-  if ( copyButton ) {
+  if( copyButton ) {
     event.preventDefault()
     event.stopPropagation()
     return false
@@ -86,7 +86,7 @@ const handleTriggerClick = ( event: Event ) => {
 }
 
 const findCurrentWalletInFlattened = () => {
-  if ( !walletStore.currentUserWallet ) {
+  if( !walletStore.currentUserWallet ) {
     return null
   }
 
@@ -95,7 +95,7 @@ const findCurrentWalletInFlattened = () => {
 
 const initializeWallet = () => {
   const currentWallet = findCurrentWalletInFlattened()
-  if ( currentWallet ) {
+  if( currentWallet ) {
     wallet.value = currentWallet
   }
 }
@@ -105,17 +105,17 @@ watch(
   () => {
     initializeWallet()
   },
-  { immediate: true },
+  { immediate: true }
 )
 
 watch(
   flattenedWallets,
   () => {
-    if ( walletStore.currentUserWallet && !wallet.value ) {
+    if( walletStore.currentUserWallet && !wallet.value ) {
       initializeWallet()
     }
   },
-  { immediate: true },
+  { immediate: true }
 )
 </script>
 
@@ -130,30 +130,33 @@ watch(
     >
       <div
         v-if="wallet"
-        class="selected-wallet"
+        class="selected-wallet d-flex al-c"
       >
         {{ selectedWalletDisplay }}
-        <DefaultTooltip>
-          <template #trigger>
-            <span>| {{ shortAddress }}</span>
-          </template>
-          <template #content>
-            {{ wallet?.address }}
-          </template>
-        </DefaultTooltip>
+        <span> | </span>
+        <div class="selected-wallet-address d-flex al-c">
+          <DefaultTooltip>
+            <template #trigger>
+              <span>{{ shortAddress }}</span>
+            </template>
+            <template #content>
+              {{ wallet?.address }}
+            </template>
+          </DefaultTooltip>
+          <DefaultCopyButton
+            v-if="wallet?.address"
+            class="selected-wallet-copy-button"
+            :copy-text="wallet.address"
+          />
+          <NuxtIcon
+            name="chevron"
+            filled
+          />
+        </div>
       </div>
       <SelectValue
         v-else
         placeholder="Select a wallet..."
-      />
-
-      <DefaultCopyButton
-        v-if="wallet?.address"
-        :copy-text="wallet.address"
-      />
-      <NuxtIcon
-        name="chevron"
-        filled
       />
     </SelectTrigger>
 
@@ -185,6 +188,23 @@ watch(
 </template>
 
 <style lang="scss" scoped>
+.selected-wallet-address {
+  transition: all ease-out 0.2s;
+  gap: 4px;
+
+  &:hover {
+    cursor: pointer;
+    color: $primary-light-action;
+    .selected-wallet-copy-button {
+      color: $primary-light-action;
+    }
+  }
+}
+
+.selected-wallet-copy-button {
+  margin-right: 6px;
+}
+
 .SelectTrigger {
   display: inline-flex;
   align-items: center;
@@ -195,6 +215,7 @@ watch(
   @include h14;
   background-color: $light-black;
   outline: none;
+  transition: all ease-out 0.2s;
 }
 
 .SelectTrigger:hover {
@@ -207,6 +228,7 @@ watch(
 
 .selected-wallet {
   color: $white;
+  gap: 5px;
   @include h14;
 }
 
