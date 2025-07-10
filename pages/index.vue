@@ -53,17 +53,6 @@ const countDownDate = computed<Date | null>( () => {
   return activeAuctionStartDate.value
 } )
 
-const isCountdownActive = computed( () => {
-  const isActive = countDownDate.value !== null
-  return isActive
-} )
-
-watch( isCountdownActive, async ( isActive ) => {
-  if( !isActive ) {
-    await checkMempooledAuction()
-  }
-} )
-
 const isLiveNow = computed( () => {
   if( !activeAuctionStartDate.value || auction.value?.status !== AuctionStatus.ACTIVE ) {
     return false
@@ -107,21 +96,32 @@ async function checkActiveAuction() {
   }
 }
 
-async function startPolling() {
+async function startPolling( pollingFunction: () => Promise<void> ) {
   if( !checkInterval.value ) {
-    checkInterval.value = setInterval( checkActiveAuction, 60000 )
+    checkInterval.value = setInterval( pollingFunction, 20000 )
   }
+}
+
+async function stopPolling() {
+  if( checkInterval.value ) {
+    clearInterval( checkInterval.value )
+    checkInterval.value = null
+  }
+}
+
+async function restartPolling( pollingFunction: () => Promise<void> ) {
+  await stopPolling()
+  await startPolling( pollingFunction )
 }
 
 async function checkMempooledAuction() {
   try {
+    isWaitingApproval.value = true
     const mempooledList = await fetchAuctionList( AuctionStatus.MEMPOOLED )
     if( mempooledList.length > 0 ) {
       auction.value = mempooledList[ 0 ]
-      isWaitingApproval.value = true
-      await startPolling()
+      await restartPolling( checkActiveAuction )
     } else {
-      isWaitingApproval.value = false
       auction.value = null
     }
   } catch ( error ) {
@@ -130,12 +130,6 @@ async function checkMempooledAuction() {
     isWaitingApproval.value = false
   }
 }
-
-watch( countDownDate, async ( newVal ) => {
-  if( !newVal ) {
-    await checkMempooledAuction()
-  }
-} )
 
 let endedAuctionsLoaded = false
 let observer: IntersectionObserver | null = null
@@ -158,6 +152,7 @@ async function loadEndedAuctions() {
 
 async function onTimerEnd() {
   await checkMempooledAuction()
+  await restartPolling( checkMempooledAuction )
 }
 
 onMounted( async () => {
@@ -176,7 +171,7 @@ onMounted( async () => {
         if( mempooledList.length > 0 ) {
           auction.value = mempooledList[ 0 ]
           isWaitingApproval.value = true
-          await startPolling()
+          await restartPolling( checkActiveAuction )
         }
       }
     }
