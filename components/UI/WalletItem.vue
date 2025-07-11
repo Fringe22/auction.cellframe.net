@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from 'reka-ui'
+import DefaultTooltip from '~/components/UI/DefaultTooltip.vue'
 import { copyToast } from '~/utils/toast'
 
 interface WalletItemProps {
@@ -18,10 +18,10 @@ const emit = defineEmits( [ 'click' ] )
 const isCopying = ref( false )
 
 const shortenedAddress = computed( () => {
-  if ( !props.address ) {
+  if( !props.address ) {
     return ''
   }
-  if ( props.address.length <= 8 ) {
+  if( props.address.length <= 8 ) {
     return props.address
   }
   return `${ props.address.slice( 0, 4 ) }...${ props.address.slice( -4 ) }`
@@ -34,7 +34,7 @@ const formattedBalance = computed( () => {
 } )
 
 const copyToClipboard = async () => {
-  if ( !props.address || isCopying.value ) {
+  if( !props.address || isCopying.value ) {
     return
   }
 
@@ -61,29 +61,20 @@ const copyToClipboard = async () => {
       <span class="h16-semi-bold">
         {{ walletName }}
       </span>
-      <TooltipProvider :delay-duration="0">
-        <TooltipRoot>
-          <TooltipTrigger as-child>
-            <button
-              class="wallet-address h16-light t-gray"
-              :disabled="isCopying"
-              @click.stop.prevent="copyToClipboard"
-            >
-              {{ shortenedAddress }}
-            </button>
-          </TooltipTrigger>
-          <TooltipPortal>
-            <TooltipContent
-              side="top"
-              class="tooltip-content"
-              style="z-index: 9999"
-            >
-              {{ fullAddress }}
-              <TooltipArrow />
-            </TooltipContent>
-          </TooltipPortal>
-        </TooltipRoot>
-      </TooltipProvider>
+      <DefaultTooltip>
+        <template #trigger>
+          <button
+            class="wallet-address h16-light t-gray"
+            :disabled="isCopying"
+            @click.stop.prevent="copyToClipboard"
+          >
+            {{ shortenedAddress }}
+          </button>
+        </template>
+        <template #content>
+          {{ fullAddress }}
+        </template>
+      </DefaultTooltip>
     </div>
     <div class="wallet-balance">
       {{ formattedBalance }}

@@ -204,7 +204,7 @@ const navigation = [
                   v-if="item.isExternal"
                   :href="item.href"
                   target="_blank"
-                  class="link d-flex al-c"
+                  class="link-footer d-flex al-c"
                 >
                   <template v-if="item.icon">
                     <div class="social-icon d-flex al-c jc-c">
@@ -219,7 +219,7 @@ const navigation = [
                 </a>
                 <NuxtLink
                   v-else
-                  class="link d-flex al-c"
+                  class="link-footer d-flex al-c"
                   :to="item.href"
                 >
                   {{ item.title }}
@@ -333,7 +333,7 @@ const navigation = [
   height: 16px;
 }
 
-.link {
+.link-footer {
   gap: 10px;
   transition: all 0.2s ease;
 

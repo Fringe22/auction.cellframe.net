@@ -4,14 +4,9 @@ import {
   AccordionHeader,
   AccordionItem,
   AccordionRoot,
-  AccordionTrigger,
-  TooltipArrow,
-  TooltipContent,
-  TooltipPortal,
-  TooltipProvider,
-  TooltipRoot,
-  TooltipTrigger,
+  AccordionTrigger
 } from 'reka-ui'
+import DefaultTooltip from '~/components/UI/DefaultTooltip.vue'
 import { useAuctionStore } from '~/store/useAuctionStore'
 import { ParticipationType, type ProjectIntoAuction } from '~/types/project'
 
@@ -108,25 +103,18 @@ const getIconProject = ( project: ProjectIntoAuction ) => {
                     alt=""
                     class="accordion__project-logo"
                   >
-                  <TooltipProvider :delay-duration="300">
-                    <TooltipRoot>
-                      <TooltipTrigger as-child class="accordion__project-name-text">
-                        <button class="h14 t-gray">
-                          {{ item.project_name }}
-                        </button>
-                      </TooltipTrigger>
-                      <TooltipPortal>
-                        <TooltipContent
-                          side="top"
-                          class="tooltip-content"
-                          style="z-index: 10"
-                        >
-                          {{ item.project_name }}
-                          <TooltipArrow />
-                        </TooltipContent>
-                      </TooltipPortal>
-                    </TooltipRoot>
-                  </TooltipProvider>
+                  <DefaultTooltip>
+                    <template #trigger>
+                      <div class="accordion__project-name-text">
+                        {{ item.project_name }}
+                      </div>
+                    </template>
+                    <template #content>
+                      <p>
+                        {{ item.project_name }}
+                      </p>
+                    </template>
+                  </DefaultTooltip>
                 </div>
               </div>
               <div class="accordion__total-score accordion__cell d-flex al-c">
@@ -152,25 +140,16 @@ const getIconProject = ( project: ProjectIntoAuction ) => {
                   Bidder
                 </span>
                 <ClientOnly>
-                  <TooltipProvider :delay-duration="0">
-                    <TooltipRoot>
-                      <TooltipTrigger as-child>
-                        <button class="h14 t-gray">
-                          {{ '-' }}
-                        </button>
-                      </TooltipTrigger>
-                      <TooltipPortal>
-                        <TooltipContent
-                          side="top"
-                          class="tooltip-content"
-                          style="z-index: 10"
-                        >
-                          {{ '-' }}
-                          <TooltipArrow />
-                        </TooltipContent>
-                      </TooltipPortal>
-                    </TooltipRoot>
-                  </TooltipProvider>
+                  <DefaultTooltip>
+                    <template #trigger>
+                      <div class="h14">
+                        {{ '-' }}
+                      </div>
+                    </template>
+                    <template #content>
+                      {{ '-' }}
+                    </template>
+                  </DefaultTooltip>
                 </ClientOnly>
               </div>
               <div class="accordion__crowdloan accordion__cell">
@@ -190,31 +169,31 @@ const getIconProject = ( project: ProjectIntoAuction ) => {
               <div class="accordion__description w-100 h14 t-gray">
                 <div class="accordion__description-column">
                   <ul class="d-flex column al-start h14">
-                    <li class="accordion__description-item d-flex al-start jc-s w-100">
+                    <li class="accordion__description-item d-flex al-c jc-s w-100">
                       <span>{{ item.project_name }}</span>
                       <span class="word-break-all">
                         {{ item.project_id || 'N/A' }}
                       </span>
                     </li>
-                    <li class="accordion__description-item d-flex al-start jc-s w-100">
+                    <li class="accordion__description-item d-flex al-c jc-s w-100">
                       <span class="h14-bold">
                         Token Name:
                       </span>
                       <span>{{ item.project_name }}</span>
                     </li>
-                    <li class="accordion__description-item d-flex al-start jc-s w-100">
+                    <li class="accordion__description-item d-flex al-c jc-s w-100">
                       <span class="h14-bold">
                         Score Per Token:
                       </span>
                       <span>N/A</span>
                     </li>
-                    <li class="accordion__description-item d-flex al-start jc-s w-100">
+                    <li class="accordion__description-item d-flex al-c jc-s w-100">
                       <span class="h14-bold">
                         MAX Supply:
                       </span>
                       <span>N/A</span>
                     </li>
-                    <li class="accordion__description-item d-flex al-start jc-s w-100">
+                    <li class="accordion__description-item d-flex al-c jc-s w-100">
                       <span class="h14-bold">
                         URL:
                       </span>
@@ -390,7 +369,9 @@ const getIconProject = ( project: ProjectIntoAuction ) => {
   &__project-name-text {
     overflow: hidden;
     text-overflow: ellipsis;
-    padding-right: 3px;
+    padding-right: 44px;
+    max-width: 100%;
+    width: 100%;
   }
 
   &__cell {
