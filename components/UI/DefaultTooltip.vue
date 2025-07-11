@@ -1,58 +1,117 @@
 <script setup lang="ts">
-import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from 'reka-ui'
+import { PopoverArrow, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
+
+const isOpen = ref( false )
+const isHoveringContent = ref( false )
+const isHoveringTrigger = ref( false )
+const triggerTimer = ref<number | null>( null )
+const contentTimer = ref<number | null>( null )
+
+onBeforeUnmount( () => {
+  if( triggerTimer.value ) window.clearTimeout( triggerTimer.value )
+  if( contentTimer.value ) window.clearTimeout( contentTimer.value )
+} )
+
+const handleTriggerMouseEnter = () => {
+  if( triggerTimer.value ) window.clearTimeout( triggerTimer.value )
+  isHoveringTrigger.value = true
+  isOpen.value = true
+}
+
+const handleTriggerMouseLeave = () => {
+  isHoveringTrigger.value = false
+  if( triggerTimer.value ) window.clearTimeout( triggerTimer.value )
+  triggerTimer.value = window.setTimeout( () => {
+    if( !isHoveringContent.value ) {
+      isOpen.value = false
+    }
+  }, 50 )
+}
+
+const handleContentMouseEnter = () => {
+  if( contentTimer.value ) window.clearTimeout( contentTimer.value )
+  isHoveringContent.value = true
+}
+
+const handleContentMouseLeave = () => {
+  isHoveringContent.value = false
+  if( contentTimer.value ) window.clearTimeout( contentTimer.value )
+  contentTimer.value = window.setTimeout( () => {
+    if( !isHoveringTrigger.value ) {
+      isOpen.value = false
+    }
+  }, 50 )
+}
 </script>
 
 <template>
-  <TooltipProvider :delay-duration="50">
-    <TooltipRoot>
-      <TooltipTrigger
-        as-child
-        class="tooltip-trigger"
+  <PopoverRoot v-model:open="isOpen">
+    <PopoverTrigger
+      class="PopoverTrigger"
+      aria-label="Update dimensions"
+      @mouseenter="handleTriggerMouseEnter"
+      @mouseleave="handleTriggerMouseLeave"
+    >
+      <slot name="trigger" />
+    </PopoverTrigger>
+    <PopoverPortal>
+      <PopoverContent
+        :avoid-collisions="true"
+        side="bottom"
+        :side-offset="5"
+        class="PopoverContent d-flex al-c t-c jc-c"
+        style="z-index: 9999999"
+        @mouseenter="handleContentMouseEnter"
+        @mouseleave="handleContentMouseLeave"
       >
-        <slot name="trigger" />
-      </TooltipTrigger>
-      <TooltipPortal>
-        <TooltipContent
-          class="tooltip-content"
-          style="z-index: 10"
-        >
+        <div>
           <slot name="content" />
-          <TooltipArrow />
-        </TooltipContent>
-      </TooltipPortal>
-    </TooltipRoot>
-  </TooltipProvider>
+        </div>
+        <PopoverArrow class="PopoverArrow" />
+      </PopoverContent>
+    </PopoverPortal>
+  </PopoverRoot>
 </template>
 
-<style scoped lang="scss">
-.tooltip-trigger {
-  cursor: pointer;
-
-  &:hover {
-    color: $primary-light-action;
-  }
+<style lang="scss">
+.PopoverTrigger {
+  // width: 100%;
+  max-width: inherit;
+  width: inherit;
 }
-.TooltipContent {
+.PopoverContent {
+  @include h14();
   border-radius: 4px;
   padding: 10px 15px;
+  max-width: 260px;
+  width: max-content;
+  background-color: $black-soft;
+  border: 1px solid $light-black;
+  word-wrap: break-word;
+  word-break: break-all;
   box-shadow:
     hsl(206 22% 7% / 35%) 0px 10px 38px -10px,
     hsl(206 22% 7% / 20%) 0px 10px 20px -15px;
-  user-select: none;
+  animation-duration: 400ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, opacity;
 }
-.TooltipContent[data-state='delayed-open'][data-side='top'] {
+
+.PopoverContent[data-state='open'][data-side='top'] {
   animation-name: slideDownAndFade;
 }
-.TooltipContent[data-state='delayed-open'][data-side='right'] {
+.PopoverContent[data-state='open'][data-side='right'] {
   animation-name: slideLeftAndFade;
 }
-.TooltipContent[data-state='delayed-open'][data-side='bottom'] {
+.PopoverContent[data-state='open'][data-side='bottom'] {
   animation-name: slideUpAndFade;
 }
-.TooltipContent[data-state='delayed-open'][data-side='left'] {
+.PopoverContent[data-state='open'][data-side='left'] {
   animation-name: slideRightAndFade;
+}
+
+.PopoverArrow {
+  fill: $black-1;
 }
 
 @keyframes slideUpAndFade {
