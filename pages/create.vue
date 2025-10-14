@@ -10,7 +10,7 @@ import UploadFile from '~/components/UI/UploadFile.vue'
 import { useModal } from '~/composables/useModal'
 import { fetchCreateProject } from '~/queries/project_service'
 import { useStaticStore } from '~/store/useStaticStore'
-import { successToast, errorToast } from '~/utils/toast'
+import { errorToast, successToast } from '~/utils/toast'
 
 import type { ProjectForm } from '~/types/project'
 import { ParticipationType } from '~/types/project'
@@ -139,6 +139,12 @@ const hasSubmissionAttempt = ref( false )
 
 watch( activeTab, newVal => {
   form.participation_type = newVal
+} )
+
+watch( () => form.site_url, ( newValue ) => {
+  if( newValue && newValue.includes( ' ' ) ) {
+    form.site_url = newValue.replace( /\s+/g, '' )
+  }
 } )
 
 const validateEmail = ( email: string ): boolean => {
@@ -413,7 +419,7 @@ onBeforeUnmount( () => {
           <div class="create__form-row--ticker">
             <div class="create__form-row">
               <DefaultInput
-                id="airdrop"
+                id="token_symbol"
                 v-model.trim="form.airdrop_token_symbol"
                 label="Token name (Ticker)"
                 type="text"
